@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying preprint when using this algorithm."
+message: "Please cite the accompanying preprint when using these algorithms."
 type: software
-title: "A Polynomial-Time Algorithm for Equitable Coloring under the Strict Ore Degree Bound"
+title: "Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "2.0.0"
 date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/zxcipo753/kkms-polynomial-time-ore-equitable-coloring"
@@ -19,9 +19,10 @@ keywords:
   - Ore degree
   - graph algorithms
   - clique factors
+  - Chen-Lih-Wu conjecture
 preferred-citation:
   type: unpublished
-  title: "A Polynomial-Time Algorithm for Equitable Coloring under the Strict Ore Degree Bound"
+  title: "Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -30,6 +31,7 @@ preferred-citation:
     - family-names: Wu
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
+  version: "2.0.0"
   year: 2026
   month: 12
   url: "https://github.com/zxcipo753/kkms-polynomial-time-ore-equitable-coloring"

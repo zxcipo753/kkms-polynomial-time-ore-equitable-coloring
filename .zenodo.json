@@ -1,27 +1,30 @@
 {
-  "title": "A Polynomial-Time Algorithm for Equitable Coloring under the Strict Ore Degree Bound",
+  "title": "Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-12",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
   "language": "eng",
-  "description": "<p>For every finite simple graph on n vertices and every positive integer k, we construct a proper equitable k-coloring whenever the degrees at the ends of each edge sum to at most 2k - 1. The deterministic algorithm uses O(n<sup>7</sup>) word operations and O(n<sup>2</sup>) words of space, uniformly in k. This resolves the algorithmic conjecture of Kierstead, Kostochka, Mydlarz and Szemeredi.</p><p>A quadratic penalty controls cuts with a part shorter than a color class. For two full parts, charges on tight edges bound the number of reserved vertices, and a reciprocal degree count completes an independent class with prescribed quotas. For a short part, incidence trees permit replacements that preserve the degree bounds on the remainder. A removable k-clique gives a second reduction. All decisions precede recursion on disjoint vertex sets.</p><p>When n = ks, complementation yields a polynomial-time construction of a factor of s-vertex cliques under the nonedge degree-sum bound 2(n - k) - 1. The complete graph on k + 1 vertices and the star on 2k vertices show that edge degree sum 2k cannot guarantee an equitable k-coloring.</p>",
+  "description": "<p>For every positive integer k, an n-vertex simple graph in which the endpoint degrees of each edge sum to at most 2k − 1 admits an equitable k-coloring. We construct one deterministically in O(n<sup>3</sup>) word operations and O(n<sup>2</sup>) words of space, uniformly in k. This resolves the algorithmic conjecture of Kierstead, Kostochka, Mydlarz and Szemerédi. For n = ks, complementation gives the same bounds for constructing a K<sub>s</sub>-factor when every nonedge has degree sum at least 2(n − k) − 1.</p><p>The algorithm completes a shared color class across a cut by meeting two prescribed quotas. When a side is smaller than one class, incidence trees identify replacements that preserve the degree bound for recursion. Initializing with independent vertices of highest degree bounds the work on short sides. Each edge crossing a final full cut contributes at only one node of the recursion tree.</p><p>For every n ≥ 1 and r ≥ 3, we decide equitable r-colorability under the degree-sum bound 2r deterministically in O(n<sup>3</sup>) time and O(n<sup>2</sup>) space. A K<sub>r+1</sub> component prevents proper coloring. Otherwise failure occurs precisely when there is one complete bipartite component of order 2r with odd shores and the remaining order is divisible by r with every proper r-coloring of the remainder having equal class sizes.</p><p>The rigidity criterion of Kierstead and Kostochka reduces the test to a decomposition into basic graphs. Each fixed nonclique template needs only one pass over potential roots. At a vertex of degree r, the neighbor omitted by an r-clique must belong to every missing pair in the neighborhood. Intersecting these pairs gives at most two candidates per vertex, and one list suffices for all subsequent clique deletions. The Ore equality existence theorem supplies equitable colorings of ordinary components outside the constructive cases.</p><p>Construction takes O(n<sup>20</sup>) time and O(n<sup>4</sup>) space for three colors under the Ore bound, for four colors with maximum degree at most four, and for arbitrary r when the ordinary components reduce to the stated base cases. A separate procedure constructs a unit imbalance from an equal coloring of any nonrigid remainder, enabling compensation across disconnected components. General construction at equality remains open.</p>",
   "keywords": [
     "equitable coloring",
     "Ore degree",
     "graph algorithms",
-    "clique factors"
+    "clique factors",
+    "Chen-Lih-Wu conjecture"
   ]
 }

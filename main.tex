@@ -1,15 +1,15 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[textwidth=6.32in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[textwidth=6.42in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype,booktabs,array,enumitem,fancyhdr,xcolor,tikz}
+\usepackage{microtype,booktabs,array,enumitem,fancyhdr,xcolor}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \definecolor{navy}{RGB}{25,54,82}
 \definecolor{teal}{RGB}{12,91,84}
 \usepackage[colorlinks,linkcolor=navy,citecolor=teal,urlcolor=navy,bookmarksnumbered]{hyperref}
 \hypersetup{
- pdftitle={A Polynomial-Time Algorithm for Equitable Coloring under the Strict Ore Degree Bound},
+ pdftitle={Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms},
  pdfauthor={Qian Peng and Peiwei Wu},
- pdfsubject={Constructive equitable coloring and clique factors},
+ pdfsubject={Equitable coloring, clique factors and the Ore degree},
  pdfkeywords={equitable coloring, Ore degree, graph algorithms, clique factors, 05C15, 05C85}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -17,7 +17,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\cl}[1]{N[#1]}
 \newcommand{\ind}{\mathbf{1}}
-\newcommand{\Color}{\textsc{Color}}
+\newcommand{\alg}[1]{\texttt{#1}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\secname}[1]{Section~\ref{#1}}
 \newcommand{\program}{\texttt{verify\_kkms\_ore\_polytime.py}}
@@ -25,80 +25,172 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\scshape Qian Peng and Peiwei Wu}
-\fancyhead[R]{\footnotesize\scshape Equitable coloring under the strict Ore bound}
+\fancyhead[R]{\footnotesize\scshape Equitable coloring at the Ore threshold}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \raggedbottom
-\emergencystretch=1.4em
+\emergencystretch=2em
 \clubpenalty=10000
 \widowpenalty=10000
 \allowdisplaybreaks[1]
 
-\title{\bfseries A Polynomial-Time Algorithm for Equitable Coloring\\
-under the Strict Ore Degree Bound}
+\title{\bfseries Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 12, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ be a finite simple graph on $n\ge1$ vertices and $k\ge1$ an
-integer. Under the strict Ore bound
-$\Theta(G)=\max_{uv\in E(G)}(d_G(u)+d_G(v))<2k$, we find a proper
-equitable $k$-coloring deterministically in $O(n^7)$ time and $O(n^2)$
-space. The bounds are uniform in $k$, for all orders, with no
-connectivity or divisibility requirement. This resolves a conjecture of Kierstead,
-Kostochka, Mydlarz and Szemer\'edi.
-The algorithm finds a cut and settles all exchanges before recursing on
-disjoint vertex sets. A reciprocal degree count supplies prescribed numbers
-of vertices from two parts. When a part is too small for one color class,
-trees in an incidence graph identify the vertices that can be replaced.
-For $n=ks$, we can equivalently find a $K_s$-factor in any graph
-whose nonedges have degree sum at least $2(n-k)-1$.
-The graphs $K_{k+1}$ and $K_{1,2k-1}$ show sharpness at $\Theta(G)=2k$.
+If the degrees at the ends of every edge of an $n$-vertex graph sum
+to less than $2k$, we construct an equitable $k$-coloring in deterministic
+$O(n^3)$ time and $O(n^2)$ space, uniformly in $k$. This resolves a
+conjecture of Kierstead, Kostochka, Mydlarz and Szemer\'edi. We bound
+the work of a recursive cut search by counting edges separated at its
+final cuts and controlling the total gain before the last visit to a
+part too small for one class. For every $n\ge1$ and $r\ge3$, under
+degree sums at most $2r$ we decide equitable $r$-colorability
+deterministically in $O(n^3)$ time and $O(n^2)$ space. We combine
+the existence theorem for ordinary components with the rigidity theory
+of Kierstead and Kostochka. Intersecting the missing pairs in a
+degree-$r$ neighborhood identifies the possible omissions for an
+$r$-clique in one pass. We construct
+colorings in $O(n^{20})$ time and $O(n^4)$ space for $r=3$, for $r=4$ with maximum degree
+at most four, and whenever explicit reductions suffice. This includes
+balancing exceptional complete bipartite components against the rest
+of a disconnected graph. General construction at equality remains open.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A proper $k$-coloring partitions the vertices of a graph into $k$ independent
-sets, some possibly empty. It is \emph{equitable} if their sizes differ by
-at most one. The Hajnal--Szemer\'edi theorem~\cite{HS} guarantees such a
-coloring when $\Delta(G)<k$. Kierstead and Kostochka~\cite{KKore} showed
-that it suffices for the \emph{average} of the degrees at the ends of each
-edge to be less than $k$. Under this condition a single vertex can have
-$2k-2$ neighbors. Choosing even one member of a color class can therefore
-exclude almost twice as many other vertices as in the maximum-degree
-theorem.
-
-Write $[k]=\{1,\ldots,k\}$ and define the Ore degree by
+An equitable $k$-coloring of a finite simple graph partitions its vertices
+into $k$ independent sets whose sizes differ by at most one. Empty sets
+count. The Hajnal--Szemer\'edi theorem~\cite{HS} guarantees such a
+coloring if every degree is less than $k$. Kierstead and
+Kostochka~\cite[Theorem~1]{KKore} proved that it suffices to bound the
+\emph{average} degree of the two ends of each edge by the same strict
+inequality. Write $[k]=\{1,\ldots,k\}$ and
 \[
  \Theta(G)=\max_{uv\in E(G)}\bigl(d_G(u)+d_G(v)\bigr),
- \qquad \Theta(G)=0\quad\text{if }E(G)=\varnothing.
+ \qquad \Theta(G)=0\quad\text{if }E(G)=\varnothing .
 \]
-We give a polynomial construction at the full threshold of the
-Kierstead--Kostochka theorem.
+Under $\Theta(G)<2k$ one vertex can have $2k-2$ neighbors. Choosing
+it for a class can exclude almost twice as many candidates as under
+the maximum-degree hypothesis. Allowing the sum to reach $2k$ has a
+second effect. There are connected graphs that cannot be colored
+equitably but can be balanced against another component.
 
-\begin{theorem}\label{thm:main}
-For every finite simple graph $G$ on $n\ge1$ vertices and every integer
-$k\ge1$ with $\Theta(G)<2k$, a deterministic algorithm returns a map
-$c\colon V(G)\to[k]$ such that
+\subsection{Results}
+
+\begin{theorem}[Strict Ore bound]\label{thm:main}
+For every $n\ge1$, every integer $k\ge1$ and every simple graph $G$
+of order $n$ with $\Theta(G)\le2k-1$, a deterministic algorithm finds
+a map $c\colon V(G)\to[k]$ satisfying
 \[
  c(u)\ne c(v)\quad(uv\in E(G)),\qquad
  |c^{-1}(i)|\in\{\lfloor n/k\rfloor,\lceil n/k\rceil\}\quad(i\in[k]).
 \]
-It uses $O(n^7)$ word operations and $O(n^2)$ words of space, with absolute
-constants on a word RAM with $O(\log(n+2))$-bit words.
+It uses $O(n^3)$ word operations and $O(n^2)$ words of space,
+uniformly in $k$.
 \end{theorem}
 
-Both $k$ and the class size may grow with $n$. The output lists one
-label per vertex. Section~\ref{sec:uniform} specifies the input convention
-for arbitrarily large $k$.
+This proves Conjecture~5 of Kierstead, Kostochka, Mydlarz and
+Szemer\'edi (KKMS)~\cite{KKMS}, also posed in the REGS list~\cite{REGS},
+by Cheng, Li, Sun and Wang~\cite[Conjecture~1.4]{CLSW} and by Chang,
+DeBiasio, Kierstead, Wei and Yan~\cite[Conjecture~4.1]{CDKWY}.
+Sections~\ref{sec:cut}--\ref{sec:cost} give a self-contained proof.
+
+For equality we use $r$ for the number of colors, with $r\ge3$.
+Call a component \emph{exceptional} if it is $K_{r+1}$ or an
+\emph{odd-shore biclique} $K_{m,2r-m}$ with $m$ odd and $1\le m<2r$.
+All other components are \emph{ordinary}. A graph is \emph{admissible}
+if $\Theta\le2r$ and it has no exceptional component. At order divisible
+by $r$, call an $r$-colorable graph \emph{rigid} if every proper
+$r$-coloring has equal class sizes. The graph of order zero is rigid.
+
+\begin{theorem}[Exact decision at equality]\label{thm:decision}
+For every $n\ge1$ and $r\ge3$, equitable $r$-colorability of an
+$n$-vertex simple graph with $\Theta(G)\le2r$ can be decided
+deterministically in $O(n^3)$ time and $O(n^2)$ space. A component
+$K_{r+1}$ forces a negative answer. Otherwise remove the $t$ odd-shore
+biclique components, leaving $R$. The answer is negative exactly when
+\[
+              t=1,\qquad r\mid |V(R)|,\qquad R\text{ is rigid}.
+\]
+This includes all graphs of maximum degree at most $r$.
+\end{theorem}
+
+The rigidity test uses the structure theorems of Kierstead and
+Kostochka~\cite{KK09,KK10} without finding a coloring. To justify
+positive answers beyond the construction domains below, we use
+the equitable existence theorem of Wu and Peng~\cite{WPore}.
+For $\Delta\le r$ the Chen--Lih--Wu result~\cite{PWclw} suffices.
+Section~\ref{sec:test} separates these inputs.
+
+\begin{theorem}[Construction at equality]\label{thm:construction}
+Let $n\ge1$, $r\ge3$ and $\Theta(G)\le2r$. In each of the following
+domains a deterministic algorithm constructs an equitable $r$-coloring
+or correctly decides that none exists, using $O(n^{20})$ time and
+$O(n^4)$ space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $r=3$.
+\item $r=4$ and $\Delta(G)\le4$.
+\item For arbitrary $r$, each ordinary component reaches a base case
+under the reductions of Section~\ref{sec:reduce}. In particular it
+suffices that each ordinary component have order at most $2r$ or
+Ore degree less than $2r$.
+\end{enumerate}
+The algorithm includes compensation for any number of exceptional
+bicliques. Alternatively it can report an exceptional component by
+listing its clique or its two shores.
+\end{theorem}
+
+An odd-shore report certifies the component only. For example, two
+copies of $K_{1,2r-1}$ together have an equitable $r$-coloring.
+Outside the stated domains the decision remains exact. On a positive
+instance the construction also tries a polynomial search for repairs.
+If that search is exhausted it signals \alg{ConstructionGap}.
+Section~\ref{sec:limitexample} exhibits a connected twelve-vertex graph
+of maximum degree four on which even arbitrary recoloring of the
+original deficient and surplus classes together with any one other
+class cannot restore equality.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Deterministic guarantees. The space column counts words.
+The last three rows include the exact negative test. Condition (iii)
+is that of Theorem~\ref{thm:construction}.}\label{tab:summary}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Promise & Output & Word time & Space\\
+\midrule
+$\Theta\le2k-1$, $k\ge1$ & Coloring & $O(n^3)$ & $O(n^2)$\\
+$\Theta\le2r$, $r\ge3$ & Decision & $O(n^3)$ & $O(n^2)$\\
+$\Theta\le6$, $r=3$ & Coloring or no & $O(n^{20})$ & $O(n^4)$\\
+$\Delta\le4$, $r=4$ & Coloring or no & $O(n^{20})$ & $O(n^4)$\\
+$\Theta\le2r$, reducible as in (iii) & Coloring or no & $O(n^{20})$ & $O(n^4)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Model and input.}
+Use a word RAM with $O(\log(n+2))$-bit words, arithmetic on indices
+and degrees, and a constant number of words for any fixed power of $n$.
+An input edge list contains each unordered pair at most once.
+We return one label per vertex. Compare the palette with $n$ before
+palette arithmetic. At or above $n$, distinct labels suffice and empty
+classes remain implicit. For a canonical binary field read a prefix
+until its value reaches $n$ or the field ends. This uses $O(\log(n+2))$
+bit reads and at most a word of accumulation up to a constant factor.
+An encoding requiring full consumption adds its own reading cost.
+All choices use deterministic scans. Indexed tables suffice throughout.
+
+\subsection{Consequences of the strict bound}
 
 \begin{corollary}\label{cor:factor}
 Let $n=ks$ for positive integers $k,s$. If every pair of distinct
 nonadjacent vertices $u,v$ of an $n$-vertex graph $J$ satisfies
 $d_J(u)+d_J(v)\ge 2(n-k)-1$, then a $K_s$-factor of $J$ can be found
-deterministically in $O(n^7)$ time and $O(n^2)$ space.
+deterministically in $O(n^3)$ time and $O(n^2)$ space.
 \end{corollary}
 \begin{proof}
 For $G=\overline J$, each edge $uv$ satisfies
@@ -107,23 +199,42 @@ The $k$ classes supplied by Theorem~\ref{thm:main} are disjoint $s$-cliques
 covering $V(J)$. Complementation takes $O(n^2)$ time and space.
 \end{proof}
 
-\begin{proposition}\label{prop:sharp}
-For every $k\ge1$ the bound in Theorem~\ref{thm:main} is sharp, even
-among connected graphs and, separately, among trees of order $2k$.
-\end{proposition}
+\begin{corollary}[Directed Ore condition OHS~1]\label{cor:digraph}
+Let $D$ be a loopless digraph on $n$ vertices, $k\ge2$, and put
+$\mu(v)=\min\{d_D^+(v),d_D^-(v)\}$. If $\mu(x)+\mu(y)<2k$ on every
+arc $xy$, an equitable partition into $k$ acyclic induced subdigraphs
+can be found in polynomial time. The equitable coloring step takes
+$O(n^3)$ time.
+\end{corollary}
 \begin{proof}
-Every edge of $K_{k+1}$ and of $K_{1,2k-1}$ has degree sum $2k$.
-The clique requires $k+1$ colors. In the star every class would have
-size two and the center has no possible partner.
+Use the reduction of Chang et al.~\cite[Lemma~2.2 and Theorem~1.6]{CDKWY}.
+Start with any vertex order. If more than $\mu(v)$ backward arcs meet
+$v$, move it to the better end. Placing it first leaves $d_D^-(v)$
+such arcs and placing it last leaves $d_D^+(v)$, with all other arcs
+unchanged. Each move strictly decreases the total, so at most $|E(D)|$
+moves suffice. The backward arcs form a feedback arc set whose underlying
+simple graph has degrees at most $\mu(v)$. Apply Theorem~\ref{thm:main}
+to this graph. Within each color class all arcs go forward.
 \end{proof}
 
-\subsection{The algorithmic question}
+\begin{proposition}[Sharpness]\label{prop:sharp}
+For every $k\ge1$ the bound in Theorem~\ref{thm:main} is sharp even on
+connected graphs, and even on trees of order $2k$.
+\end{proposition}
+\begin{proof}
+Every edge of $K_{k+1}$ and every edge of $K_{m,2k-m}$ has degree
+sum $2k$. The clique needs another color. On the biclique each class
+would have to be a pair within a single shore, impossible for odd $m$.
+Taking $m=1$ gives the star $K_{1,2k-1}$.
+\end{proof}
+
+\subsection{Related work and the two algorithms}
 
 Hajnal and Szemer\'edi~\cite{HS} proved their theorem in 1970.
 The 2008 short proof of Kierstead and Kostochka~\cite[Theorem~3.2]{KKshort}
 gives an $O(n^5)$ algorithm. Mydlarz and Szemer\'edi independently
 found a polynomial algorithm~\cite[p.~218]{KKMS}. In 2010,
-Kierstead, Kostochka, Mydlarz and Szemer\'edi (KKMS) gave an $O(kn^2)$
+Kierstead, Kostochka, Mydlarz and Szemer\'edi gave an $O(kn^2)$
 algorithm for $\Delta(G)<k$~\cite[Theorem~4]{KKMS}.
 
 The difficulty in the 2008 Ore theorem~\cite[Theorem~1]{KKore} is
@@ -135,76 +246,49 @@ the palette bounds the depth of recursion but gives no polynomial bound
 on the number of calls. See also Kierstead, Kostochka and Xiang~\cite{KKX},
 just before Conjecture~1.
 
-KKMS~\cite[Conjecture~5]{KKMS} asked for a polynomial algorithm under the
-Ore hypothesis. The question appears in the REGS problem
-list~\cite{REGS} and as Conjecture~1.4 of Cheng, Li, Sun and Wang~\cite{CLSW}.
 For each fixed $c>0$, Cheng et al.~\cite[Theorem~1.5 and Section~8.1]{CLSW}
-settled it for $k\ge cn$ and sufficiently large $n$. Their theorem also
+settled the strict algorithmic question for $k\ge cn$ and sufficiently large $n$. Their theorem also
 treats the decision problem at $\Theta(G)\le 2k$ in this range. In the
 complement they construct clique factors with the clique order bounded
 in terms of $c$. Dai, Gan, Han and Hu~\cite{DGH} describe a related
 parameterized algorithm for $k=\lceil n/r\rceil$ with $r\ge3$ fixed,
 large $n$, and an additive parameter in the Ore bound.
-Theorem~\ref{thm:main} resolves the KKMS conjecture with a single exponent
-for all $k$.
+Our exponent is independent of both $k$ and the clique order.
 
-\subsection{Two obstacles to splitting the palette}
+The strict construction starts with DeBiasio's cut proof of the
+maximum-degree theorem~\cite[Lemma~2.1 and Appendix~A]{DB}. It finishes
+all exchanges before descending to disjoint children. A cut may leave
+a remainder on each side. We select a single class meeting both quotas,
+reserving vertices to lower internal degree sums. A part smaller than
+one class requires a different argument, since the remaining graph must
+then satisfy the strict bound for one fewer color.
+An independent initial set of largest degrees controls the number of
+visits to such cuts. Peeling certain cliques before the search lets us
+sum this cost over the tree. We also use DeBiasio's observation that
+an edge separated at a final full cut pays at only one node.
 
-Our starting point is Louis DeBiasio's cut proof of the maximum-degree
-theorem~\cite[Lemma~2.1 and Appendix~A]{DB}, which also gives an
-$O(kn^2)$ algorithm. On $ks$ vertices DeBiasio splits the graph into
-two nonempty parts and divides each size by the target class size,
-$|V_i|=s q_i+r_i$ with $0\le r_i<s$. The $q_i$ colors on side $i$
-leave $r_i$ vertices to place. The remainders sum to zero or $s$.
-In the latter case they must form one independent class across the cut.
+At equality the known existence results include three colors under the
+Ore bound~\cite[Theorem~12]{KKore} and four under the maximum-degree
+bound~\cite[Theorem~37]{KK12}. In the Chen--Lih--Wu
+problem~\cite{CLW}, $\Delta\le r$ forces both shores
+of an exceptional biclique to have size $r$, so the parity exception
+occurs only for odd $r$. For ordinary proper coloring in this range
+Brooks' theorem~\cite{B} leaves just $K_{r+1}$.
 
-DeBiasio uses the potential $s\,e(V_0,V_1)-|V_0||V_1|$, where $e$
-counts crossing edges. Moving independent sets across the cut bounds
-the number of vertices that need places in the shared class to lower
-the internal degrees. DeBiasio traces the method to Lov\'asz and Catlin.
-Two difficulties arise when we pass to degree sums.
+Our equality algorithm inserts edges into an equal partition. A conflict
+can always be repaired at the cost of at most one unit of imbalance.
+For three colors a bounded change to one class leaves a two-color
+orientation problem. For four colors under the degree bound we sometimes
+need a three-color construction, but at most once per edge. A separate
+problem arises when a biclique needs precisely one unit of imbalance
+from an already balanced remainder. Section~\ref{sec:compensate}
+constructs this deviation while carrying a coloring through a single
+sequence of smaller graphs. The exponents for equality in
+Table~\ref{tab:summary} are conservative bounds.
 
-\paragraph{Choices on opposite sides interact.}
-For $k=3$ and $s=2$, take independent parts $\{x,a,b\}$ and $\{u,v,w\}$
-with edges $xu,xv,xw,au,bv$. The largest degree sum is five and each
-part is already colorable with one color. The quotas are one and one.
-Choosing $x$ first leaves no partner, whereas $\{a,v\}$ works.
-The selection must account for the distribution of the exclusions as
-well as their total.
+\section{Strict Ore coloring by recursive cuts}\label{sec:cut}
 
-\paragraph{An entire side may have to change.}
-For $k=2$ take three disjoint copies of $K_{1,2}$ and an isolated vertex.
-Here $s=5$ and every edge has degree sum three. The three centers form
-an independent part shorter than one class. Only the isolate can be
-added while retaining all three centers. Replacing one center by its two
-leaves and adding the isolate gives a class of five, with the other five
-vertices independent as well.
-
-\paragraph{Outline of the construction.}
-We make all choices that determine the children of a call before coloring
-either child. Four steps make this possible.
-\begin{enumerate}[label=(\roman*)]
-\item A quadratic penalty for a side of size below $s$ makes the potential
-linear in that size at a fixed crossing count. We allow two kinds of
-moves of gain zero and use degree parity to bound every run of ties.
-\item When both sides have at least $s$ vertices, the only internal edges
-that may violate a child's bound are tight edges on one side. We reserve
-low vertices for the shared class and charge each extra reservation to
-a distinct high vertex. The charged vertices can move together if the
-reservations become too numerous.
-\item A selection procedure maintains separate lower bounds for the two
-candidate sets. If one set consists entirely of high vertices, it is
-independent. Charging reciprocals of current degrees then finds a vertex
-on the other side whose deletion preserves both quotas.
-\item On a short side, a count of closed neighborhoods locates an incidence
-tree where a center can be replaced by two neighbors. We protect critical
-neighbors by keeping a representative of a group, with a backup if the
-last representative is displaced. A final exchange procedure repairs
-the coverage of high vertices. In the clique case we peel off a $k$-clique
-and put it back after a single recursive call.
-\end{enumerate}
-
-\subsection{Reduction and recursive algorithm}\label{sec:reduction}
+\subsection{Reduction and order of the steps}\label{sec:reduction}
 
 Say that a graph satisfies the \emph{$j$-bound} if its edge degree sums
 are at most $2j-1$, where $j$ is a positive integer. This property passes
@@ -244,65 +328,109 @@ Put $d(x)=d_G(x)$, $d_U(x)=|N(x)\cap U|$, and
 $\cl{U}=U\cup\bigcup_{x\in U}N(x)$. For independent $U$ put
 $N(U)=\cl{U}\setminus U$. A vertex is \emph{low} if $d(x)<k$ and
 \emph{high} otherwise. This distinction stays fixed within the node.
-We order vertices once, append the padding vertices in order, and use
-the first eligible choice in each scan. The arguments allow all ties
-to be settled this way.
+Each scan takes the first eligible choice in its own deterministic list.
+The initial list follows the vertex labels with padding vertices last.
+Filtering preserves order, charges are listed in insertion order and
+centers within an incidence component are listed in discovery order.
+The proofs allow any such tie breaking.
 
-If $s=1$, use all colors once. If $k=1$, the graph is edgeless since an
-edge has degree sum at least two. If $k,s\ge2$ and $\Delta(G)\le k-2$,
-Lemma~\ref{lem:greedy} supplies an independent $s$-set. Its deletion
-leaves all edge sums at most $2k-4<2(k-1)$.
-All further cut searches thus start with $k,s\ge2$ and
-$\Delta(G)\ge k-1$.
+Write $k_0$ for the initial palette and $s_0=\lceil n/k_0\rceil$ on
+the padded branch, so $N=k_0s_0$. Every node receives an interval of
+$k$ labels. At $s=1$ use them once each. At $k=1$ the graph has no
+edges. For $k,s\ge2$ the first step is always the following test.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\small
-\hrule height .8pt
-\smallskip
-\textbf{Algorithm 1}\quad $\Color(V,k,s)$ on a graph of order $ks$
-satisfying the $k$-bound
-\smallskip\hrule\smallskip
-\begin{tabular}{@{}r@{\quad}l@{}}
- 1 & Compute degrees in $G[V]$.\\
- 2 & \textbf{if} $s=1$ \textbf{then return} the singleton classes.\\
- 3 & \textbf{if} $k=1$ \textbf{then return} the single class $V$.\\
- 4 & \textbf{if} $\Delta(G[V])\le k-2$ \textbf{then}\\
- 5 & \quad Find an independent $s$-set $S$ by Lemma~\ref{lem:greedy}.\\
- 6 & \quad \textbf{return} $S$ and $\Color(V\setminus S,k-1,s)$.\\
- 7 & Run the search of \secname{sec:cut} for $V_i,q_i,r_i$ and, if both parts are full, $T$.\\
- 8 & \textbf{if} $q_0,q_1>0$ \textbf{then}\\
- 9 & \quad If $r_0=r_1=0$, put $S=\varnothing$. Otherwise complete $T$ to $S$ by \secname{sec:quota}.\\
-10 & \quad \textbf{return} $\Color(V_i\setminus S,q_i,s)$ for $i=0,1$, together with $S$ if nonempty.\\
-11 & Apply \secname{sec:short} to the part of size less than $s$.\\
-12 & \textbf{if} it returns a clique $K$ \textbf{then}\\
-13 & \quad \textbf{return} the extension of $\Color(V\setminus K,k,s-1)$ across $K$.\\
-14 & \textbf{return} the class $S$ found in \secname{sec:short} and $\Color(V\setminus S,k-1,s)$.
-\end{tabular}
-\smallskip\hrule height .8pt
-\end{minipage}
-\end{center}
+\begin{lemma}[Peeling before the cut]\label{lem:peel}
+In $O(p^2)$ deterministic time one can find a $K_k$ with exactly
+one edge to the rest, if one exists. Deleting it gives a single child
+with parameters $(k,s-1)$ whose coloring always extends.
+\end{lemma}
+\begin{proof}
+Group vertices of degree $k-1$ by identical closed neighborhoods.
+Start with one block and, for each vertex $v$, split every block
+according to membership of $v$ in each closed neighborhood. Each
+pass costs $O(p)$ and uses no hashing. In a block of size $k-1$,
+the common closed neighborhood consists of the block and one further
+vertex $x$. If $d(x)=k$ this is the desired clique. Conversely, the
+$k-1$ vertices away from the attachment in such a clique have the
+clique as their common closed neighborhood. They form an entire block
+since the attachment has degree $k$. Mark the block in a reusable
+membership array, scan one representative's row for its unique
+neighbor outside the block, then clear the marks. This takes $O(p+k)$
+per block. Even with a list, testing membership only for the $k-1$
+neighbors of the representative would cost $O(p+k^2)$ per block.
+There are at most $p/(k-1)$ candidate blocks.
 
-Children at a split receive disjoint palettes, and a class set aside gets
-its own color. A child obtained by deleting a clique retains the entire
-palette. We prove the local guarantees first, then combine them by
-induction in \secname{sec:cost}.
+The child inherits the $k$-bound. On return use every label once on
+the clique, choosing for $x$ a label different from its external
+neighbor's label. There are at least two choices before this exclusion.
+\end{proof}
 
-\section{Finding a cut}\label{sec:cut}
+If no clique is peeled and $\Delta\le k-2$, take an independent
+$s$-set by Lemma~\ref{lem:greedy} and recurse on the rest with
+$(k-1,s)$. The remaining degree sums are at most $2k-4$.
+At a node where neither reduction applies, run the search below.
+On a short stop we take one class
+and again recurse with $(k-1,s)$. On a full stop we split the palette
+between two children, possibly first setting aside one class. Such
+a class always takes the first available label. Child intervals at a
+split are disjoint. We specify all selections before coloring a child.
 
-For a cut into nonempty parts $V_0,V_1$, put
-$p_i=|V_i|=s q_i+r_i$, with $0\le r_i<s$. Call a part \emph{full} if
-$p_i\ge s$ and \emph{short} otherwise. At most one part is short.
-Start with a vertex of maximum degree alone on one side. Define
+\subsection{The potential and its initial value}
+
+For nonempty sides $V_0,V_1$, put $p_i=|V_i|=sq_i+r_i$, $0\le r_i<s$.
+A side is \emph{full} if $p_i\ge s$ and \emph{short} otherwise.
+When both sides are full, $q_i$ labels on each side leave $r_i$
+vertices to place. If $r_0+r_1=s$, these must share one label.
+Two examples illustrate the choices involved. Neither cut is assumed
+to be terminal.
+
+\paragraph{Choices on opposite sides interact.}
+For $k=3$ and $s=2$, take independent parts $\{x,a,b\}$ and $\{u,v,w\}$
+with edges $xu,xv,xw,au,bv$. The largest degree sum is five and each
+part is already colorable with one color. The quotas are one and one.
+Choosing $x$ first leaves no partner, whereas $\{a,v\}$ works.
+The selection must account for the distribution of the exclusions as
+well as their total.
+
+\paragraph{A short side may need a replacement.}
+For $k=2$ take three disjoint copies of $K_{1,2}$ and an isolated vertex.
+Here $s=5$ and every edge has degree sum three. The three centers form
+an independent part shorter than one class. Only the isolate can be
+added while retaining all three centers. Replacing one center by its two
+leaves and adding the isolate gives a class of five, with the other five
+vertices independent as well. In this cut rule~3 of
+\secname{sec:stopping} can already exchange a center for its leaves.
+
+We modify the cut potential of DeBiasio~\cite{DB} by a penalty on a
+short side. Write $e(U,W)$ for the number of edges between disjoint
+sets and $e(U)$ for the number within $U$. Put $z_+=\max(z,0)$ and
+define
 \begin{equation}\label{eq:potential}
- D(a)=-\max\{s-a,0\}^2,\qquad
- \Phi=s\,e(V_0,V_1)-p_0p_1+D(p_0)+D(p_1).
+ \begin{aligned}
+ \Phi&=s\,e(V_0,V_1)-p_0p_1-\sum_{i=0}^1(s-p_i)_+^2,\\
+ h(x)&=2d_{V_i}(x)-d(x)+k-2q_i\qquad(x\in V_i).
+ \end{aligned}
 \end{equation}
-A round inspects the cut, makes one of the changes below or stops.
-After each change we recompute all cut data. For $x\in V_i$ use the score
-\[
-              h(x)=2d_{V_i}(x)-d(x)+k-2q_i.
-\]
+A round inspects the current cut and either changes it or stops.
+After every change the next round uses the updated sides and scores.
+If $A$ is either side and $1\le |A|\le s$, then
+\begin{equation}\label{eq:seed}
+ \Phi=s\left(\sum_{x\in A}(d(x)-k+2)-2e(A)\right)-s^2 .
+\end{equation}
+Indeed the other side is full, and the penalty cancels the quadratic
+term in $-|A|(ks-|A|)$.
+
+Initialize $V_1$ with the $s$ highest-degree high vertices, taking all
+high vertices if fewer exist. If there are none, take a maximum-degree
+singleton, of degree $k-1$ by the greedy test. This seed is independent.
+Its potential $\Phi_0$ satisfies
+\begin{equation}\label{eq:cap}
+ \Phi_0\ge s-s^2,\qquad
+ \Phi-\Phi_0\le s^2 \quad\text{whenever }\min(p_0,p_1)\le s .
+\end{equation}
+For the second inequality, the high vertices in $A$ contribute at most
+the initial sum in \eqref{eq:seed}, and each low vertex adds at most
+one. This comparison still holds if the short side changes identity.
 
 \begin{lemma}\label{lem:score}
 Moving an independent set $U\subsetneq V_i$ of size $u$ to the opposite
@@ -325,13 +453,15 @@ Adding the two scores and using $d(x)+d(y)\le2k-1$ gives \eqref{eq:edge}.
 
 \subsection{Two full parts}\label{sec:full}
 
-First make any strictly improving singleton move. Its gain is exactly
+Scan the vertices for a strictly improving singleton move. For $x\in V_i$
+the gain is
 \begin{equation}\label{eq:single}
                   s h(x)-2r_i+1-\ind_{\{p_i=s\}},
 \end{equation}
 since moving out of a part of size $s$ creates a penalty of one.
-Every singleton move is feasible because $s\ge2$.
-If none improves the cut, integrality gives
+Every singleton move is feasible because $s\ge2$. At the first positive
+gain, move that vertex and start a new round immediately. Only if the
+entire scan fails do we continue with the same cut. Integrality then gives
 \begin{equation}\label{eq:hbound}
  h(x)\le
  \begin{cases}
@@ -358,6 +488,18 @@ bound every internal edge sum by $2q$. Call an edge \emph{tight} if
 its internal degree sum is exactly $2q$. Deleting an internal neighbor of either
 end reduces the sum, even if both ends remain.
 
+Set $u=2r-s+1\le r$. Greedily mark independent low vertices of score
+one, then mark high vertices of score one having no marked low neighbor.
+High vertices are independent. \emph{Stop as soon as $u$ marks have
+been made.} If this happens, move the marked vertices and restart.
+Both sides stay full and \eqref{eq:gain} gives gain
+$u(s-2r+u)=u$. This successful step never scans the tight edges.
+
+Only if there are fewer than $u$ marks do we scan the tight edges.
+The low marks then form a maximal independent set $M$ among low
+vertices of score one. The program reproduces $M$ in the same order
+when making the reservation.
+
 \begin{lemma}[Reservations and charges]\label{lem:reserve}
 On the exceptional side one can construct independent sets $T,U$ of
 equal size, with $T$ low and $h=1$ throughout $U$, such that
@@ -369,8 +511,7 @@ in $V_{1-i}$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Greedily form a maximal independent set $M$ among the low vertices of
-score one. Initialize $T=U=M$. Scan the tight edges once. Whenever both
+Initialize $T=U=M$. Scan the tight edges once. Whenever both
 ends of a tight edge lie outside $\cl{T}$, add its low end to $T$ and
 its high end to $U$.
 
@@ -381,7 +522,11 @@ is low by the $k$-bound, and has score zero by \eqref{eq:edge},
 $\cl{T}$. Each new high end lies outside $\cl{M}$ and is distinct from
 all previously charged high ends, since each of those already has a
 neighbor in $T$. High vertices are independent. Thus $T$ and $U$ are
-each independent, with $T\cap U=M$ and $|T|=|U|$.
+each independent. Every charged high vertex was marked in the failed
+batch, since it misses $M$. In particular
+\[
+ T\cap U=M,\qquad |T|=|U|\le 2r-s<r .
+\]
 
 The set $\cl{T}$ only grows. At the end, every tight edge either has
 lost an endpoint or has an endpoint that loses a neighbor on deletion
@@ -400,10 +545,7 @@ $d_{V_i}(x)\le q-1$. Since $h(x)=0$,
 $d_{V_{1-i}}(x)=d_{V_i}(x)+k-2q\le b$.
 \end{proof}
 
-If $|U|>2r-s$, move $u=2r-s+1$ members of $U$ across the cut and
-restart. We have $u\le r$ since $r<s$, so both sides stay full.
-The penalties vanish before and after the move, and \eqref{eq:gain}
-gives gain $u(s-2r+u)=u>0$. Otherwise stop and retain $T$.
+Stop with this reservation.
 
 \begin{proposition}\label{prop:full}
 At a stop with two full parts, $T$ is an independent set of low vertices. Each
@@ -461,8 +603,9 @@ We justify the third rule by induction on rounds. Assume that all
 earlier moves had nonnegative gain and the first two rules have failed.
 If $a>1$, failure of the first rule gives $h(x)\le1$ throughout $A$.
 If $A=\{x\}$, its potential is at least the initial potential.
-Evaluating \eqref{eq:shortphi} at $a=1$ in both cuts yields
-$d(x)\ge\Delta(G)\ge k-1$, so $h(x)=k-d(x)\le1$ here too.
+By \eqref{eq:seed} and \eqref{eq:cap} this implies
+$s(d(x)-k+2)-s^2\ge s-s^2$, hence $d(x)\ge k-1$ and
+$h(x)=k-d(x)\le1$ here too.
 An edge in $A$ would have score sum at least five by
 \eqref{eq:edge} with $q_i=0$, which is impossible. Thus $A$ is
 independent and $d(x)=k-h(x)\ge k-1$ for each $x\in A$.
@@ -475,30 +618,70 @@ those that first produce a singleton. Failure of the second rule gives the
 bound on $B$, and failure of the third gives the clique property.
 \end{proof}
 
-\subsection{Bounding the number of ties}
+\subsection{Counting rounds through a short interval}
+
+Counting ties separately between successive improvements loses a
+factor of $p$. Instead we track vertices of degree $k-1$ for as long
+as the same side stays short. Each exchange puts two such vertices on
+that side, and no tied move can remove them.
 
 \begin{lemma}\label{lem:rounds}
-A cut search takes at most $(2p^2+1)(3p+1)\le16p^3$ rounds, including
-its terminal inspection.
+A cut search at a node of order $p=ks$ takes at most $16p^2$ rounds,
+including its terminal inspection. At most $12s^2$ rounds start with a
+short side.
 \end{lemma}
 \begin{proof}
-We have $-p^2\le\Phi\le p^2$. Indeed, a nonisolated vertex has a
-neighbor of degree at least one, so every degree is at most $2k-2$.
-Hence $s|E(G)|\le sp(k-1)<p^2$. The product $p_0p_1$ is at most
-$p^2/4$, and the only possible nonzero penalty has magnitude at most
-$s^2\le p^2/4$. Thus at most $2p^2$ moves have strictly positive gain.
+Fix any finite prefix of the search and let $\Gamma$ be the total
+positive gain. Every nonisolated vertex has degree at most $2k-2$,
+so $s|E(G)|\le sp(k-1)<p^2$. Also $p_0p_1\le p^2/4$ and the only
+possible nonzero penalty has magnitude at most $s^2\le p^2/4$.
+Thus $-p^2\le\Phi\le p^2$. Since no move decreases $\Phi$, we have
+$\Gamma\le2p^2$.
 
-Only the first and third rules for a short side can tie. During
-consecutive ties the short side retains its identity until it becomes
-full, at which point the run of ties ends. A tied removal has $h(x)=2$,
-so $d(x)=2d_A(x)+k-2$ has the parity of $k$. It cannot remove a vertex
-of degree $k-1$. Each exchange adds two such vertices and removes none.
-Thus a run contains at most $p$ exchanges. If there are $e$ exchanges,
-there are at most $p+e$ removals, since only an exchange can increase
-the short size in this run, and then by one. This bounds the run by
-$3p$ moves. Allowing such a run before each positive move and before
-the final inspection gives the first bound. The second follows from
-$2p^2+1\le3p^2$ and $3p+1\le4p$.
+A \emph{short interval} is a maximal block of consecutive moves each
+of which starts with a short side. Follow that side through the last move,
+even if its final size is $s$. Its identity cannot change within the
+interval, since the opposite side stays full. A batch from two full
+sides leaves both full. The only way to start another short interval
+is a singleton leaving a side of size $s$, with positive gain
+$s h(x)\ge s$ by \eqref{eq:single}. There are at most $1+\Gamma/s$
+intervals. By \eqref{eq:shortphi} each positive move within one also
+gains at least $s$.
+
+In one interval let $I,R,E$ count single additions, single removals
+and exchanges, respectively, and let $P$ count positive moves among
+them. Every exchange removes a center of degree $k$ and adds two
+vertices of degree $k-1$. A tied removal has $h(x)=2$, so
+$d(x)=2d_A(x)+k-2$ has the parity of $k$. Only a positive removal
+can therefore take out a vertex of degree $k-1$. At most $s$ such
+vertices remain at the end. Comparing their initial and final counts,
+and then comparing the sizes of the side, gives
+\[
+       2E\le s+P,\qquad R\le s+I+E .
+\]
+Every single addition improves the cut, so $I\le P$ and
+$R+I+E\le s+2I+2E\le 2s+3P$. This also holds for a partial interval.
+
+Moves starting with two full sides have positive integral gain, so
+there are at most $\Gamma$ of them. Summing the interval bounds, using
+$\sum P\le\Gamma/s$ and allowing one final inspection, gives at most
+\begin{equation}\label{eq:roundbound}
+  1+\Gamma+2s(1+\Gamma/s)+3\Gamma/s
+  \le 1+p+9p^2\le16p^2
+\end{equation}
+rounds, since $2\le s\le p/2$. The bound on every prefix proves
+termination as well.
+
+For the stronger estimate consider the start of the \emph{last short
+round}, if one occurs. By \eqref{eq:cap} the entire gain up to that
+instant is at most $s^2$. Thus at most $1+s$ short intervals have
+started. At most $s+1$ positive short moves occur, allowing one for
+the round itself. The interval estimate, including a possible final
+inspection, bounds the number of short rounds by
+\[
+                 2s(1+s)+3(s+1)+1\le12s^2 .
+\]
+Gains after this visit need not satisfy the short-side bound.
 \end{proof}
 
 \section{Completing the two quotas}\label{sec:quota}
@@ -563,89 +746,80 @@ of Lemma~\ref{lem:slack} and try the low-vertex step on $i=1-j$.
 When it fails, $X_i$ consists entirely of high vertices. We will choose
 from $X_j$ first, leaving enough vertices in $X_i$ for its whole demand.
 
-\subsection{An independent side}\label{sec:independent}
+\subsection{Counting crossing edges}\label{sec:independent}
+
+The stopping test gives more information than the two internal Ore
+bounds. For an edge $xy$ with $x\in V_i$, $y\in V_j$ and $i\ne j$,
+use $q_i+q_j=k-1$ in the score definition. At most one side can have
+a positive score by \eqref{eq:hbound}, so
+\begin{equation}\label{eq:cross}
+ 2\bigl(d_{V_i}(x)+d_{V_j}(y)\bigr)
+ =h(x)+h(y)+d(x)+d(y)-2
+ \le 1+(2k-1)-2=2k-2 .
+\end{equation}
+If $x$ has no crossing edge, then $h(x)=d(x)+k-2q_i\le1$, so
+$d(x)\le2q_i-k+1\le k-3$. Thus every internal degree is at most
+$k-1$, and deletion preserves this upper bound.
+
+Now let $X=X_i$ consist entirely of high vertices, and set $Y=X_j$.
+The set $X$ is independent. A vertex of $Y$ adjacent to $X$ is low
+in the node by the $k$-bound. A vertex of $Y$ with no such neighbor
+has only internal neighbors in $X\cup Y$. Consequently
+\begin{equation}\label{eq:residual}
+                 d_{X\cup Y}(y)\le k-1\qquad(y\in Y).
+\end{equation}
+The auxiliary routine \alg{from\_independent} also accepts some
+artificial inputs on which $Y$ has demand $t$ and contains at least $t$ vertices
+of residual degree at least $k$. There the high vertices of $Y$ are
+independent and miss $X$ when $X$ is high in the node, so they and
+any required members of $X$ suffice. Equation~\eqref{eq:residual}
+excludes this branch in the coloring algorithm.
+We use the residual bound to control the total cost of every choice from $Y$.
+The remaining issue is how much of that cost can fall on $X$.
 
 \begin{lemma}[Independent side]\label{lem:independent}
-Let $X,Y$ be disjoint sets in the current graph satisfying the $k$-bound.
-Suppose every member of $X$ is high in this graph and $G[Y]$ satisfies
-the $b$-bound for $1\le b<k$. For positive demands $r,t$, put $m=r+t$
-and $h=|X|$. If
+Let $X,Y$ be disjoint sets in a graph satisfying the $k$-bound.
+Suppose $X$ is independent, $G[Y]$ satisfies the $b$-bound for
+$1\le b<k$, and \eqref{eq:residual} holds. For positive demands $r,t$,
+write $m=r+t$ and $w=|X|$. If
 \begin{equation}\label{eq:capacity}
-            h\ge m,\qquad h+|Y|\ge km,\qquad |Y|>b(t-1),
+             w\ge m,\qquad w+|Y|\ge km,\qquad |Y|>b(t-1),
 \end{equation}
-one can find an independent set of $r$ vertices of $X$ and $t$ of $Y$
-by repeated degree comparisons.
+one can select an independent set of $r$ vertices of $X$ and $t$ of $Y$.
 \end{lemma}
 \begin{proof}
-At each step let $d'$ denote degree in the current $G[X\cup Y]$.
-Write $g$ for the number of vertices of $Y$ with $d'\ge k$.
-These vertices and all of $X$ are high in the node, hence mutually
-independent. If $g\ge t$, take any $t$ of them from $Y$ and any $r$
-members of $X$. Otherwise we select one $y\in Y$, delete its closed
-neighborhood from both sets and decrease $t$ by one.
+Select one $y\in Y$, delete its closed neighborhood from both sets
+and decrease $t$ by one. By \eqref{eq:residual} this costs at most
+$k$ vertices in total. All degree hypotheses persist. We show how
+to leave at least $m-1$ vertices in $X$ and more than $b(t-2)$ in $Y$.
 
 \smallskip
-\noindent\emph{Case 1. $h\ge m+k-2$.}
-Take a vertex $y$ of minimum degree in $G[Y]$. Its degree there is
-at most $b-1$ by Lemma~\ref{lem:greedy}. If $y$ is high in the node,
-it has no neighbor in $X$, and if it is low, $d'(y)\le k-1$ directly.
-Thus $d'(y)<k$ in either event. We retain at least
-$h-(k-1)\ge m-1$ vertices in $X$ and lose at most $b$ from $Y$ and
-at most $k$ overall. This preserves \eqref{eq:capacity} with the
-reduced demands whenever $t$ stays positive.
+\noindent\emph{Case 1. $w\ge m+k-2$.}
+Choose a vertex of minimum degree in $G[Y]$. By Lemma~\ref{lem:greedy}
+this degree is at most $b-1$. We lose at most $b$ vertices from $Y$
+and at most $k-1$ from $X$, where $w-(k-1)\ge m-1$.
 
 \smallskip
-\noindent\emph{Case 2. $m\le h<m+k-2$.}
-We seek a vertex $y$ with
+\noindent\emph{Case 2. $m\le w<m+k-2$.}
+Here $|Y|\ge km-w\ge(k-1)(m-1)+2$, so even a loss of $k$ leaves at
+least $(k-1)(m-2)+1>b(t-2)$ vertices in $Y$, since $m\ge t+1$.
+It suffices to find $y\in Y$ with
 \begin{equation}\label{eq:seek}
-                    d'(y)<k,\qquad d_X(y)\le h-m+1 .
+                         d_X(y)\le w-m+1 .
 \end{equation}
-This leaves at least $m-1$ vertices in $X$ and costs at most $k$ in
-total. Before deletion $|Y|\ge km-h\ge(k-1)(m-1)+2$, so afterwards
-at least $(k-1)(m-2)+1>b(t-2)$ vertices of $Y$ remain.
-Here $m\ge2$, $m\ge t+1$ and $b\le k-1$.
+Otherwise each $y\in Y$ has at least $a=w-m+2$ neighbors in $X$,
+where $2\le a\le k-1$. On any crossing edge the $k$-bound then gives
+$d_Y(x)\le 2k-1-a$ at its end $x\in X$. The same bound holds when
+$d_Y(x)=0$. Counting the edges between the sets from both ends yields
+\[
+        a(km-w)\le a|Y|\le e(X,Y)\le w(2k-1-a).
+\]
+Hence $akm\le w(2k-1)<2wk$, contradicting
+$am-2w=(m-2)(w-m)\ge0$. Thus a scan for \eqref{eq:seek} succeeds.
 
-To prove existence, suppose that all $\ell=|Y|-g$ vertices of $Y$
-with $d'<k$ have at least $a=h-m+2$ neighbors in $X$. Thus
-$2\le a\le k-1$. For each of these $\ell$ vertices $y$, let $j_y$
-count its neighbors among the $g$ vertices of $Y$ with $d'\ge k$.
-All edges from the latter vertices in $G[X\cup Y]$ go to the
-$\ell$ vertices, so $\sum_y j_y\ge kg$. Each of the $\ell$ vertices
-has $d'(y)\ge a+j_y$. For every edge from such a $y$ to $x\in X$,
-the degree bound in the induced graph implies
-\[
-              d'(x)\le 2k-1-a-j_y=P-j_y,\qquad P=2k-1-a .
-\]
-
-Count each such edge with weight $1/d'(x)$. Each $x$ contributes at
-most one in total, regardless of how many vertices of $Y$ it excludes.
-On every counted edge $P-j_y\ge d'(x)\ge1$, and for $0\le j<P$,
-\[
-           \frac{1}{P-j}\ \ge\ \frac1P+\frac{j}{P^2}.
-\]
-Summing first at $Y$ gives
-\[
- h\ \ge\ \sum_{y}\sum_{x\in X\cap N(y)}\frac1{d'(x)}
-    \ \ge\ a\sum_y\frac1{P-j_y}
-    \ \ge\ \frac aP\left(\ell+\frac{kg}{P}\right).
-\]
-Since $\ell\ge km-h-g$ and $P\le2k$, we obtain
-\begin{equation}\label{eq:forced}
- hP\ge a\left(km-h-g+\frac{kg}{P}\right)
-       \ge a(km-h-g/2).
-\end{equation}
-Adding $ah$ and using $g<t<m$ yields
-$h(2k-1)>am(k-\tfrac12)$, or $2h>am$. This contradicts
-\[
-             am-2h=(m-2)(h-m)\ge0 .
-\]
-Thus the scan for \eqref{eq:seek} succeeds. Reciprocals enter only in
-this count. The scan itself uses integers.
-
-In both cases we repeat with the reduced sets if $t$ remains positive.
-When $t$ reaches zero, at least $r$ members of $X$ remain. Taking any
-$r$ of them completes the selection. All earlier choices are compatible
-because we deleted their closed neighborhoods.
+Repeat with the reduced sets and demands while $t>0$. At $t=0$,
+at least $r$ vertices of $X$ remain. Any $r$ of them complete the
+selection, since the earlier choices excluded their closed neighborhoods.
 \end{proof}
 
 \begin{proposition}\label{prop:quota}
@@ -659,8 +833,10 @@ $T$ and follow Lemma~\ref{lem:slack} until a demand vanishes or the
 chosen side $X_i$ has no low vertex. In the former case finish with
 Lemma~\ref{lem:greedy} if any demand remains. In the latter case set
 $(X,Y,r,t,b)=(X_i,X_j,f_i,f_j,q_j)$. Equations~\eqref{eq:initial}
-(the total bound) and~\eqref{eq:need} give \eqref{eq:capacity}, so
-Lemma~\ref{lem:independent} applies. Each ordinary step reduces $m$,
+(the maintained total bound) and~\eqref{eq:need} imply
+\eqref{eq:capacity}. Independence follows from the high degrees in
+$X_i$, and \eqref{eq:cross} gives \eqref{eq:residual} as above.
+Lemma~\ref{lem:independent} now applies. Each ordinary step reduces $m$,
 and each completion meets the outstanding demands. The final graph
 on side $i$ is induced in $G[V_i\setminus T]$, so the degree bound
 follows from Proposition~\ref{prop:full}.
@@ -713,9 +889,16 @@ $(k-2)+(k-1)=2k-3$.
 
 First we meet (a), postponing choices from $H$ because they can exclude
 many candidates. Once the class is full, exchanges enforce (b) while
-preserving (a). One case gives a clique that we can delete and restore.
+preserving (a). The preliminary peel will rule out one obstruction to making a replacement.
 
 \subsection{Incidence components and the selection count}\label{sec:incidence}
+
+The selection will change, but we keep the following invariant at each
+pass. \emph{Every degree-$(k-1)$ vertex of $B$ is covered by $L$, a
+fixed choice, a retained center or a represented group.} A group is a
+set of neighbors of a removed center. It is represented when at least
+one member is selected. We will choose the groups so that any member
+provides the required coverage.
 
 Form a bipartite graph with left side $C$, right side $N(C)\subseteq B$
 and all edges between them. Determine its components once, before
@@ -744,7 +927,8 @@ $2(|D|-1)<2|D|$ incidences are nonprivate, so some center has at most
 one of them. This also covers $|D|=1$.
 \end{proof}
 
-Keep an independent selection
+During the selection loop, before any final fill from the pool $P$,
+write the independent selection as
 \[
        Z=F\mathbin{\dot\cup}R\mathbin{\dot\cup}W,\qquad
        (F,R,W)=(L,C,\varnothing)\quad\text{initially}.
@@ -769,20 +953,22 @@ independent completion since $P\subseteq A$.
 \begin{equation}\label{eq:untouched}
                      N(D)\cap\cl{F\cup W}=\varnothing .
 \end{equation}
-Apply \secname{sec:opening} to it. Either return a clique or increase
-$|Z|$ by one and repeat.
+Apply \secname{sec:opening} to it. Increase $|Z|$ by one and repeat.
 \end{enumerate}
 
-The coverage invariant we need for step 3 is
+A conditional consequence of the invariant is
 \begin{equation}\label{eq:coverage}
    V\setminus\cl{Z}\subseteq P\setminus\cl{Z}=E
        \qquad\text{whenever step 1 is unavailable}.
 \end{equation}
-It holds initially. The only vertices of $A$ outside $Z$ are in $H$,
-each degree-$k$ vertex in $B$ has a neighbor in $L$, and every
-degree-$(k-1)$ vertex there has a neighbor in $L\cup C$ by the proof
-of Lemma~\ref{lem:criterion}. Step 1 only adds coverage.
-We verify preservation by step 3 in \secname{sec:opening}.
+Initially $A\setminus Z=H=P$. Each degree-$k$ vertex in $B$ has a
+neighbor in $L$, and each degree-$(k-1)$ vertex there has a neighbor
+in $L\cup C$ by Lemma~\ref{lem:criterion}. Thus only vertices of degree
+at most $k-2$ in $B$ could be uncovered outside $P$. Their presence
+would enable step~1. Adding one such vertex only increases coverage.
+A replacement in step~3 may free new candidates for step~1. In
+\secname{sec:opening} we show that the invariant survives and that
+\eqref{eq:coverage} again holds whenever step~1 fails.
 
 \begin{lemma}\label{lem:count}
 Assume \eqref{eq:coverage} and the stated rules for using components.
@@ -834,24 +1020,12 @@ a neighbor in $H$ by the $k$-bound. Hence $x$ is its only neighbor
 in $A$. Proposition~\ref{prop:shortstop} gives the clique assertion.
 \end{proof}
 
-\begin{lemma}[Clique removal]\label{lem:clique}
-If $Q$ is a clique, then $K=Q\cup\{x\}$ is a $k$-clique with exactly one
-edge to $V\setminus K$, incident with $x$. Any coloring of $G[V\setminus K]$
-with $k$ independent classes of size $s-1$ extends to one with classes
-of size $s$.
-\end{lemma}
-\begin{proof}
-Each member of $Q$ sees the other $|Q|-1$ members and $x$, giving
-$k-1\le |Q|\le d(y)\le k-1$ for every $y\in Q$. These vertices have
-no other neighbors. The center has degree $k$, hence just one external
-neighbor. Use each color once on $K$, giving $x$ a color different
-from that neighbor's color. There are at least two colors.
-\end{proof}
-
-In this case discard the provisional selection and delete $K$ from
-the entire current graph. The remaining $k(s-1)$ vertices inherit
-the $k$-bound. In all other cases remove $x$ from $R$, mark $D$ used,
-and make one of the following replacements.
+If $Q$ were a clique, every $y\in Q$ would have
+$k-1\le|Q|\le d(y)\le k-1$. Thus $Q\cup\{x\}$ would be a $K_k$
+with just one external edge, incident with $x$. Lemma~\ref{lem:peel}
+would have found a pendant clique before the search began.
+Consequently $Q$ contains a nonedge. Remove $x$ from $R$, mark $D$
+used and make one of the following replacements.
 
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \emph{A nonadjacent pair in $Q$ meets $Q^*$.}
@@ -874,9 +1048,8 @@ Thus any representative covers $x$ and all of $Q^*$.
 
 \begin{proposition}\label{prop:opening}
 Each replacement preserves independence, increases $|Z|$ by one,
-adds at least one member to $W$ and preserves \eqref{eq:coverage}.
-The groups are disjoint. The first phase returns either a clique as in
-Lemma~\ref{lem:clique} or a set $Z$ of size $s$.
+adds at least one member to $W$ and preserves the coverage invariant.
+The groups are disjoint. The first phase returns a set $Z$ of size $s$.
 \end{proposition}
 \begin{proof}
 Both new vertices had only $x$ as a neighbor in $Z$ by
@@ -889,50 +1062,14 @@ If it is private, it lies in $Q^*$ and is now covered by the fixed
 choice in (i) or by a representative in (ii). Otherwise it has another
 center in $D$, and that center stays in $R$ permanently because $D$
 is used only once. Degree-$k$ vertices in $B$ remain covered by $L$.
-Each removed center is either covered by a fixed vertex or a group,
+This proves the invariant. Each removed center is either covered by
+a fixed vertex or a group,
 or belongs to $P$. Thus any uncovered vertex outside $P$ would have to
 be in $B$ with degree at most $k-2$, in which case step 1 is available.
 This proves \eqref{eq:coverage}. Lemma~\ref{lem:count} now ensures
 that the procedure continues whenever needed. Each continuing pass
 increases $|Z|$, so it must finish.
 \end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[
- point/.style={circle,draw=navy,fill=white,inner sep=0pt,minimum size=15pt,
-               font=\small,text=navy},
- chosen/.style={point,draw=teal,fill=teal!12,very thick},
- line width=.65pt,draw=navy]
- \node[point] (x) at (1.44,1.93) {$x$};
- \node[point] (b) at (4.95,1.93) {$x'$};
- \foreach \t/\i in {u/0,v/1,w/2,y/3,z/4}{
-    \node[point] (\t) at (.8*\i,0) {$\t$};
-    \draw (x)--(\t);
- }
- \draw (z)--(b);
- \foreach \i in {5,6,7,8}{
-    \node[point] (p\i) at (.8*\i,0) {};
-    \draw (b)--(p\i);
- }
- \node[font=\small] at (3.2,-.73) {(a) Incidences with the centers};
- \begin{scope}[xshift=10.22cm]
- \node[point] (X) at (-1.35,.85) {$x$};
- \node[point,very thick] (Y) at (1.35,.85) {$y$};
- \node[chosen] (U) at (0,2.23) {$u$};
- \node[chosen] (V) at (0,1.54) {$v$};
- \node[point] (W) at (0,0) {$w$};
- \draw (X)--(Y);
- \foreach \pt in {U,V,W}{\draw (X)--(\pt)--(Y);}
- \node[font=\small] at (0,-.73) {(b) Edges on $\{x\}\cup Q$};
- \end{scope}
-\end{tikzpicture}
-\caption{A group for $k=5$. The centers share $z$. On the left,
-$Q=\{u,v,w,y\}$ is private to $x$. On the right, $Q^*=\{y\}$ and
-the pair $u,v$ can replace $x$. If the group loses its last representative,
-all four neighbors of $y$ are absent, so $y$ can be inserted.}
-\label{fig:group}
-\end{figure}
 
 \subsection{Repairing the pool and restoring a group}\label{sec:pool}
 
@@ -941,10 +1078,15 @@ $P$ in step 2. Keep $F\cup R$ fixed. For each recorded group require
 at least one representative in $Z$. The importance of recording the
 whole group is that the two vertices inserted at its creation may both
 be displaced. Equation~\eqref{eq:backup} gives an insertion that is
-safe exactly when needed, as illustrated in Figure~\ref{fig:group}.
+safe exactly when needed, even after a final fill
+from $P$. For instance, at $k=5$ let $Q=\{u,v,w,y\}$ with $y$ adjacent
+to $u,v,w$ and $x$. If the first two representatives $u,v$ are both
+lost and the group is empty, none of the four neighbors of $y$ is
+present.
 
 \begin{lemma}\label{lem:spare}
-If $\mathcal Q$ denotes the family of groups, then
+If $\mathcal Q$ denotes the family of groups, the following count
+holds even though $F$ can now contain vertices outside $A$.
 \begin{equation}\label{eq:account}
                 |F|+|R|+|P|+|\mathcal Q|=|A|<s .
 \end{equation}
@@ -1004,38 +1146,29 @@ guarantees hold at termination, proving the two requirements.
 \end{proof}
 
 \begin{proposition}\label{prop:short}
-At a stop with a short part, the procedure returns either an independent
-$s$-set whose deletion leaves the $(k-1)$-bound, or a $k$-clique whose
-deletion leaves the $k$-bound and whose coloring can be restored using
-each color once.
+At a short stop the procedure returns an independent $s$-set whose
+deletion leaves the $(k-1)$-bound.
 \end{proposition}
 \begin{proof}
-Apply Proposition~\ref{prop:opening}. The class case follows from
-Lemmas~\ref{lem:pool} and~\ref{lem:criterion}, and the clique case
-from Lemma~\ref{lem:clique} and heredity.
+Apply Proposition~\ref{prop:opening}, Lemma~\ref{lem:pool} and the
+coverage criterion of Lemma~\ref{lem:criterion}.
 \end{proof}
 
-\section{Correctness and operation counts}\label{sec:cost}
+\section{Correctness and the cubic bound}\label{sec:cost}
 
 \begin{proposition}\label{prop:correct}
-Algorithm~1 constructs $k$ independent classes of size $s$ at every
-node of order $p=ks$ satisfying the $k$-bound.
+Each strict node of order $ks$ returns $k$ independent classes of size $s$.
 \end{proposition}
 \begin{proof}
-Induct on $p$. The base cases and the greedy reduction were verified
-in \secname{sec:reduction}. In the remaining cases the cut search
-terminates by Lemma~\ref{lem:rounds}.
-
-With two full parts, Proposition~\ref{prop:quota} leaves orders $s q_i$
-with $1\le q_i<k$. Color $V_0\setminus S$ and $V_1\setminus S$ by induction with
-disjoint palettes. If $r_0+r_1=0$ this uses $k$ colors.
-Otherwise it uses $k-1$ colors, and $S$ takes the last one. Thus all
-edges between different blocks have differently colored ends.
-With one short part, Proposition~\ref{prop:short} gives either a class
-and a child of order $(k-1)s$, or a clique and a child of order
-$k(s-1)$. Both orders are positive and smaller than $p$. In the first
-case use a fresh color on the class. In the second extend the child's
-coloring by Lemma~\ref{lem:clique}.
+Induct on the order. The base cases, peel and greedy step were
+justified in Section~\ref{sec:reduction}. The cut search terminates
+by Lemma~\ref{lem:rounds}. At a full stop Proposition~\ref{prop:quota}
+leaves two smaller instances with parameters $(q_0,s),(q_1,s)$ and the
+corresponding strict bounds. Their disjoint palettes use $k$ labels
+when the remainders vanish and $k-1$ when one label is set aside.
+At a short stop Proposition~\ref{prop:short} leaves a smaller instance
+with parameters $(k-1,s)$ and the required strict bound. In each case
+a class set aside is independent and uses a fresh label.
 
 For an implementation with one global array of labels, consider a
 clique awaiting restoration. Any previously colored vertex outside
@@ -1048,7 +1181,7 @@ center. If it forbids the first label, swapping the first two labels
 of the clique suffices, even through a chain of restorations.
 \end{proof}
 
-\subsection{Counting the work}\label{sec:counts}
+\subsection{Summing the searches}
 
 Use an adjacency matrix of order $N$ as in Lemma~\ref{lem:padding}.
 A \emph{probe} is a call to the matrix-entry accessor after construction.
@@ -1060,245 +1193,2019 @@ A simultaneous completion in Lemma~\ref{lem:independent} counts once
 per selected vertex. Filling from $E$ is part of that short-side pass.
 These measures are separate.
 
+Write $\mathcal I$ for the internal nodes that do not peel a clique,
+including those using the greedy shortcut. Sums over these nodes use
+their local values of $k,s,p$.
+
+\begin{lemma}\label{lem:sum}
+There are at most $2N$ nodes. Moreover,
+\[
+ \sum_{\mathcal I}s\le2N,\qquad
+ \sum_{\mathcal I}s^2\le2N^2,\qquad
+ \sum_{\mathcal I}sp^2\le2N^3 .
+\]
+The sum of the potential gains in all searches is at most $3N^2$.
+\end{lemma}
+\begin{proof}
+Charge a unary node to a deleted vertex and a leaf to one of its
+vertices. The charges are distinct, and the number of binary nodes is
+one less than the number of leaves. For the weighted count put
+$W(k,s)=(2k-1)s$. Subtract the sum of the child weights from the
+parent weight. A peel gives $2k-1$, a unary palette reduction gives
+$2s$, and a split gives $s$ or $3s$ according as $q_0+q_1=k$ or $k-1$.
+Thus each node in $\mathcal I$ contributes at least $s$. Telescoping
+and dropping leaf weights gives $\sum_{\mathcal I}s\le W(k_0,s_0)\le2N$.
+Use $s,p\le N$ for the remaining inequalities. This is why a peel
+precedes any work charged to the class size.
+
+By \eqref{eq:cap} a short stop has gain at most $s^2$.
+A full stop has gain at most $s\,e(V_0,V_1)+s^2$. Each edge crossing
+a final full cut either meets the reserved class or goes to different
+children at that split. Hence it cannot cross another final full cut,
+and $s$ never increases on descent. Writing $G_0$ for the padded graph,
+\begin{equation}\label{eq:finaledges}
+ \sum_{\text{full stops}}s\,e(V_0,V_1)
+ \le s_0|E(G_0)|\le s_0 N(k_0-1)\le N^2 .
+\end{equation}
+The middle inequality uses $\Delta(G_0)\le2k_0-2$.
+Adding the $s^2$ terms proves the gain bound.
+\end{proof}
+
+A successful full round pays for every shifted vertex from its gain.
+Thus there are at most $3N^2$ full shifts and at most that many
+successful full rounds. Lemmas~\ref{lem:rounds} and~\ref{lem:sum}
+give at most $12\sum_{\mathcal I}s^2\le24N^2$ short rounds. Adding
+at most $2N$ terminal full inspections gives at most $32N^2$ rounds.
+Each short move shifts at most three vertices, so the total number of
+shifts is at most $80N^2$. At a node of $\mathcal I$ a greedy or
+quota selection uses at most $s$ steps. A short selection uses at most
+$s+1$ passes plus $2|P|$ insertions, with $|P|<s$. Even allowing $6s$
+steps per node gives at most $12N$ in all.
+
+\subsection{Maintaining the cut}
+
+In addition to the node degree of $v$, store its degree into $V_1$,
+the bitwise exclusive-or of its neighbor indices in $V_1$, and the
+exclusive-or of all its neighbor indices in the node. The last two
+give the corresponding value for $V_0$ by cancellation. When a side
+degree is one this value is the unique contact, including when its
+index is zero. A flip of $x$ updates counts by one and toggles the
+index $x$ for each neighbor, at a cost of one row scan. A round
+rebuilds the side lists, both quotients, scores and potential in
+$O(N)$ time. In particular a change of quotient is reflected in
+every score. The two expressions for the crossing count are checked
+against each other.
+
+A successful batch of $u$ needs at most $Nu$ probes for marking low
+neighbors and $Nu$ for checking independence. A failed batch and its
+reservation and charge checks cost $O(N^2)$ only at a terminal
+inspection. In a short round, place the eligible vertices of $B$
+in lists indexed by their unique neighbor in $A$. Verification of
+these indices takes at most $N$ probes. There are fewer than $s$
+possible centers, each of degree $k$ with at most $k$ candidates.
+The lists are disjoint. Searching them for nonedges takes at most
+$sk^2$ pair tests. The crucial sum is
+\begin{equation}\label{eq:privatecost}
+ \sum_{\text{short rounds}}sk^2
+ \le 12\sum_{\mathcal I}s^3k^2
+ =12\sum_{\mathcal I}sp^2\le24N^3 .
+\end{equation}
+
 \begin{table}[htbp]
-\centering
-\caption{Worst-case counts for one input of padded order $N$. The
-probe count includes the algorithm's internal checks.}
+\centering\small
+\caption{Strict counters for one input of padded order $N$.
+A full shift is counted at the side sizes before the move.
+The $1024N^3$ ceiling bounds a weighted sum of events. The proof
+accounts separately for all word operations.}
 \label{tab:cost}
-\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lr@{}}
 \toprule
 Quantity & Upper bound\\
 \midrule
-Coloring nodes, including leaves & $2N$\\
-Cut rounds, including terminal inspections & $32N^4$\\
-Successful changes of cut & $32N^4$\\
-Vertex shifts across cuts & $32N^5$\\
-Selection steps & $12N^2$\\
-Adjacency matrix probes & $256N^7$\\
+Nodes and sum of widths over $\mathcal I$, each & $2N$\\
+Final weighted crossing count & $N^2$\\
+Full shifts $\le$ total gain & $3N^2$\\
+Short rounds & $24N^2$\\
+Moves $\le$ rounds & $32N^2$\\
+Vertex shifts (at least the number of moves) & $80N^2$\\
+Selection steps & $12N$\\
+Private pair tests $\le$ short-round charge & $24N^3$\\
+Probes & $512N^3$\\
+Charged work & $1024N^3$\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\begin{lemma}\label{lem:nodes}
-The first five bounds in Table~\ref{tab:cost} hold.
+\begin{lemma}\label{lem:probe}
+All bounds of Table~\ref{tab:cost} hold for the matrix implementation,
+including its internal checks.
 \end{lemma}
 \begin{proof}
-Charge each unary node to a vertex deleted before its child, and each
-leaf to one of its vertices. These charges are disjoint since siblings
-have disjoint vertex sets. If there are $u$ unary nodes and $\ell$
-leaves, then $u+\ell\le N$. There are $\ell-1$ binary nodes, as is
-seen by counting tree edges. Restoring a clique belongs to its unary
-node. Thus there are at most $2N$ nodes. Lemma~\ref{lem:rounds}
-allows at most $16N^3$ rounds per node, and a round makes at most one
-change with at most $N$ shifts.
+It remains to count probes and charged work. Use $32N^2$ probes per
+node for work outside the per-round and per-selection accounts. Node
+degrees and the Ore check take at most two quadratic scans. Refinement
+and its final block tests take at most two more, as the number of
+blocks tested is at most $p$. Initializing the two exclusive-or arrays
+and counts takes two. At a stop allow five for batch failure, rebuilding
+the low marks, testing tight edges, marking neighborhoods once per
+reservation and checking the charges. Initial exclusions, the
+independent-side check, incidence lists, output independence and the
+extension row fit in six more. These allowances sum to less than 32.
 
-The two-quota procedure selects at most $s$ vertices. The short-side
-loop grows the class on every continuing pass, so it takes at most
-$s+1$ passes. Repair takes at most $2|P|$ insertions, including backups.
-The greedy branch takes at most $s$ selections. Even summing these
-bounds gives at most $6N$ steps per node, hence at most $12N^2$ in all.
-\end{proof}
+Use $16N^2$ probes per selection step. A quota step needs at most two
+degree scans, a candidate scan and two exclusion scans. A short pass
+uses at most eight quadratic scans for independence, free candidates,
+pool candidates, coverage, component tests and the two pair searches.
+Indeed the component tests examine at most $|B||C|$ pairs since the
+center blocks are disjoint. Allow two more scans for a pool inspection,
+charging a successful inspection to its insertion and the last one to
+the terminating pass.
 
-\begin{lemma}\label{lem:probes}
-The matrix implementation uses at most $6N^3$ probes per cut round
-and at most $32N^3$ additional probes per coloring node. Its other
-work is $O(N^3)$ per round and $O(N^3)$ per node outside the rounds.
-\end{lemma}
-\begin{proof}
-On the direct branch $k\ge n$ there are no probes. Assume $N\ge2$.
-We count the tests made by the construction, including its local
-certificate checks. The separate experiments of \secname{sec:verification}
-are outside these counts.
-
-\paragraph{One round.}
-Internal degrees take at most $N^2$ probes. On a short side, checking
-independence costs at most $N^2$, forming the private lists costs at
-most $N^2$ and testing pairs at all centers costs at most $N^3$.
-On two full sides, the tight-edge scan, marking the closed neighborhoods
-and checking independence of the charged set each use at most $N^2$.
-Each reservation marks its neighbors only once. These estimates give
-the stated $6N^3$ bound.
-
-\paragraph{Work outside the search.}
-Node degrees, the Ore test, the output independence check and a possible
-clique extension together use at most $4N^2$ probes. For the quota and
-greedy procedures allow $3N^2$ for initial exclusions and independence
-checks. Each of at most $N$ selection iterations uses at most $5N^2$
-for residual degrees, internal degrees, contacts across the cut and
-deleting closed neighborhoods. A scan for \eqref{eq:seek} tests each
-pair in $Y\times X$ at most once in that iteration.
-
-Forming the incidence components costs at most $N^2$ probes. In each
-of at most $N+1$ short-side passes allow $8N^2$ for independence,
-the two free sets, coverage by $F\cup W$, component scans and the
-two pair searches. In particular, the sum of $|D|$ over all components
-scanned in a pass is at most $N$, so testing every vertex of $B$
-against their centers costs at most $N^2$ in total. Each of at most
-$N+1$ pool inspections costs at most $2N^2$, including the search for
-a unique neighbor. Even adding the estimates for alternative branches
-gives at most
+Now add $N$ per short round, $N$ per shift, $2N$ extra per full shift
+and the pair tests in \eqref{eq:privatecost}. The number of calls to
+\alg{Graph.edge} after matrix construction is bounded by
 \[
-        4N^2+3N^2+5N^3+N^2+10(N+1)N^2
-             =15N^3+18N^2\le32N^3 .
+     (32\cdot2+16\cdot12+24+80+2\cdot3+24)N^3 <512N^3 .
 \]
-Lists and membership arrays implement the same scans with constant work
-per tested pair or triple. Constructing the lists of incident centers,
-marking vertices, maintaining the stack and scanning the disjoint
-groups take at most quadratic additional work in any round or selection
-iteration. There are $O(N)$ such selection iterations per node.
+Let $P_0,B_0,D_0,A_0$ count probes, rounds, shifts and nodes.
+The work counter checked by \alg{Counts.validate} satisfies
+\[
+ P_0+N(B_0+D_0)+N^2\left(A_0+\sum_{\mathcal I}s\right)
+ \le (512+32+80+2+2)N^3\le1024N^3 .
+\]
+The weights in this expression are accounting charges. They do not
+count individual RAM instructions. The next proof includes the
+uncounted operations in the cubic word bound.
 \end{proof}
-
-\begin{proposition}\label{prop:resources}
-The overall probe count is at most $256N^7$. The algorithm takes
-$O(N^7)$ word operations and $O(N^2)$ words of storage.
-\end{proposition}
-\begin{proof}
-Lemmas~\ref{lem:nodes} and~\ref{lem:probes} give
-\begin{equation}\label{eq:probebound}
-           32N^4\cdot6N^3+2N\cdot32N^3\le256N^7 .
-\end{equation}
-The remaining work has the same asymptotic bound, including $O(N^2)$
-for constructing the matrix.
-
-For each right vertex of the incidence graph, link its first incident
-center to all the others. Two centers are connected by these links
-exactly when they are connected through right vertices in the incidence
-graph. The links and private lists take $O(N^2)$ entries, and the group
-lists together contain at most $N$ vertices. A depth-first implementation
-discards the local search data before descending. Pending child sets and
-cliques awaiting restoration are pairwise disjoint, and their records
-need only their vertices and palette data. Together with the matrix
-and the current workspace this uses $O(N^2)$ words.
-\end{proof}
-
-\subsection{Uniformity in the palette}\label{sec:uniform}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Combine Lemma~\ref{lem:padding}, Proposition~\ref{prop:correct} and
-Proposition~\ref{prop:resources}, using $N<2n$. Every quantity used
-after the reduction, including the counters, is polynomially bounded in
-$N$ and fits in a constant number of $O(\log(n+2))$-bit words.
-The model allows word arithmetic on indices and degrees. All choices
-are deterministic scans.
+The remaining scans and updates take $O(N)$ work per round or shift,
+constant work per private pair test and $O(N^2)$ per node or
+selection. For instance, the initial degree ordering can use buckets.
+To form incidence components link the first center at each right
+vertex to all other centers there. These links preserve connectivity
+and require at most quadratic total length. Group and spare tests
+use membership flags and disjoint lists. The bounds just proved give
+$O(N^3)$ word operations, including construction of the matrix.
 
-Only $\min(k,n)$ is needed. If $k$ is supplied as an arbitrarily long
-canonical binary field, read it last and stop when its prefix reaches
-$n$ or the field ends. Until then the accumulated value is less than
-$n$, so this takes $O(\log(n+2))$ bit reads. At the threshold the
-algorithm returns distinct labels. The integer interface likewise
-tests $k\ge n$ before using $k$ in arithmetic. No array or output list
-of length greater than $n$ is needed to represent the input palette.
-A format requiring a scan of all redundant bits incurs its separate
-input-reading cost.
+Depth-first processing discards the cut workspace before descending.
+Pending sibling sets and pendant cliques are pairwise disjoint.
+One matrix, the label array, the current workspace and the pending
+lists fit in $O(N^2)$ words. The direct branch has no probes.
+Otherwise Lemma~\ref{lem:padding} and Proposition~\ref{prop:correct}
+give the required coloring with $N<2n$. All counters and potentials
+fit in a constant number of words, independently of the input palette.
+\end{proof}
+
+\section{Admissibility, perfect pairs and reductions at equality}\label{sec:reduce}
+
+From now on $r\ge3$ and $\Theta(G)\le2r$. At order $rs$ an
+\emph{equal} coloring has all $r$ classes of size $s$. A \emph{near}
+coloring is proper with one class $S$ of size $s-1$, one class $L$
+of size $s+1$, and the rest of size $s$. We call $S$ the short class,
+$L$ the large class and the remaining classes full. We first construct
+equal colorings of padded ordinary components. Sections~\ref{sec:test}
+and~\ref{sec:compensate} explain how to combine the results.
+
+\begin{lemma}[Saturation]\label{lem:saturation}
+Admissibility is hereditary under both vertex and edge deletion.
+\end{lemma}
+\begin{proof}
+In either exceptional graph each edge already has degree sum $2r$
+and every vertex is incident with an edge. An extra incidence anywhere
+would violate the bound, even on the one-vertex shore of a star.
+Consequently any copy as a subgraph is already a whole component.
+Deletions cannot create such a copy, and degrees only decrease.
+\end{proof}
+
+Components and both kinds of exception can be recognized by quadratic
+scans. For a candidate biclique take the neighborhood of one vertex
+as one shore and the rest of the component as the other. Check the
+order, parity and every adjacency row. For an ordinary component of
+order at most $r$ use distinct labels. Otherwise pad it to a multiple
+of $r$ by a disjoint clique of order less than $r$, as in
+Lemma~\ref{lem:padding}. The new graph is admissible. In order, try
+the following steps on this graph and on each smaller graph obtained.
+\begin{enumerate}
+\item At order $r$ use singleton classes, at order $2r$ use
+Lemma~\ref{lem:pair}, and at a strict bound use Theorem~\ref{thm:main}.
+These are the base cases.
+\item Reduce at a vertex of degree $2r-2$ if possible.
+Otherwise reduce at an $r$-clique if one exists.
+\item If neither applies, invoke edge insertion in Section~\ref{sec:insert}.
+\end{enumerate}
+Each reduction records a lift and makes only one smaller problem, of
+order $r(s-1)$. Restore in reverse order and then discard the padding.
+For definiteness choose the first eligible vertex, edge or list in
+the scans below. The reduction domain in Theorem~\ref{thm:construction}
+uses this procedure, with no search over histories.
+
+\subsection{Short augmentations at order twice the palette}
+
+\begin{lemma}\label{lem:pair}
+On an admissible graph of order $2r$ one can construct an equal
+coloring by $r$ augmentations in the complement, each of length at
+most five.
+\end{lemma}
+\begin{proof}
+In the complement $J$ every nonedge has degree sum at least $2r-2$.
+Grow a matching, first using an edge between unmatched vertices if
+one exists. Otherwise take any two unmatched vertices $x,y$. Try all
+alternating paths $x,u,u',y$ with $uu'$ matched, in both orientations.
+If none works, each matched edge receives at most two incidences
+from $x,y$ together. All unmatched vertices are independent, so
+\[
+        2r-2\le d_J(x)+d_J(y)\le 2|\text{matching}|\le2r-2 .
+\]
+Only $x,y$ remain unmatched, and every matched pair receives exactly
+two incidences.
+
+Partition the matched vertices into $A,B,C,D$ according as they see
+only $x$, only $y$, both or neither. Absence of a length-three
+augmentation forces the matching to pair $A$ internally, $B$ internally
+and $C$ with $D$. Any edge $uv$ from $A\cup D$ to $B\cup D$ joins
+distinct matched pairs and gives the augmentation $x,u',u,v,v',y$,
+where primes denote mates.
+
+If no such edge exists and $z\in D$, then $d_J(z)\le |C|$.
+Applying the nonedge inequality to $xz$ gives
+$|A|+2|C|\ge2r-2=|A|+|B|+2|C|$, so $B$ is empty. Likewise $A$ is
+empty. Now $D\cup\{x,y\}$ is an independent $(r+1)$-set in $J$,
+contrary to admissibility in $G$. If $D$ is empty so is $C$, and
+$A\cup\{x\},B\cup\{y\}$ have odd orders and no edges between them in
+$J$. In $G$ they give an exceptional biclique by saturation.
+Thus the scans always augment. The final matched pairs are the classes.
+\end{proof}
+
+\subsection{Lifting by lists}
+
+We use the following elementary form of Hall's condition. For a family
+of lists, distinct representatives exist if every subfamily has at
+least as many available elements in its union as it has lists.
+Indeed, add one list at a time. Search from the new list along
+permitted incidences and back from used elements to their matched
+lists. A free element gives an augmenting path. If the search fails
+the reached lists include the new list and exactly one matched list
+per reached element, violating the condition. This is the procedure
+\alg{distinct}. A direct lift of $r$ vertices gives them distinct
+colors from $[r]$, excluding the colors at their respective external
+neighbors. Such a lift preserves every difference of class sizes.
+
+\begin{lemma}[High degree]\label{lem:fold}
+An admissible graph has maximum degree at most $2r-2$. A vertex of
+degree $2r-2$ permits a reduction by $r$ vertices preserving
+admissibility, with a lift of every equal coloring.
+\end{lemma}
+\begin{proof}
+Degree $2r-1$ forces a star with all neighbors of degree one, and
+higher degree is impossible. At $d(x)=2r-2$ all neighbors have degree
+at most two. If two are adjacent, delete $x$ and $r-1$ neighbors
+including these two. Give $x$ a color absent among its $r-1$ remaining
+neighbors. In the remaining $r-1$ colors each deleted neighbor
+excludes at most one, and the adjacent pair excludes none. Hall's
+condition follows. Equivalently the simultaneous direct lists used
+by the program have a distinct choice.
+
+Otherwise pair the independent neighborhood in vertex order. Delete
+$x$, identify each pair and suppress parallel edges. There are
+$r-1$ representatives, each of degree at most two, independent of
+one another. Other degrees do not increase. Edge sums at representatives
+are at most $2+(2r-2)$ and all other sums retain the bound.
+A forbidden graph of minimum degree at least three cannot use a
+representative, and the maximum degree excludes the forbidden star.
+All remaining odd-shore exceptions have minimum degree at least three.
+A copy avoiding the representatives would have existed before.
+
+In the lift retain the assigned color of each representative on one
+member of its pair. Make one list for an extra occurrence on the other
+member of each pair, and one for $x$. The center avoids the at most
+$r-1$ assigned colors. A pair excludes a color only if both members
+have an external neighbor of that color. Thus each pair excludes at
+most one color and cannot exclude its assigned color. Any proper
+subfamily containing a pair has union of size at least $r-1$.
+The center list is nonempty. If all pairs exclude the same color,
+that color is absent from the assigned colors and available at $x$.
+Otherwise the pair lists alone cover all colors. Hall's condition
+holds. Orient each pair to realize its extra occurrence on a member
+where it is allowed. The assigned color is safe on either member,
+and the color chosen for $x$ differs from every extra and assigned
+color. This adds one occurrence of each color.
+\end{proof}
+
+\begin{lemma}[Clique and ports]\label{lem:ports}
+An $r$-clique $Q$ can be found if present by testing neighborhoods
+with at most two omissions. It permits a reduction by $r$ vertices
+preserving admissibility, with a direct lift.
+\end{lemma}
+\begin{proof}
+Each vertex of $Q$ has degree at least $r-1$, so each has degree at
+most $r+1$. For each candidate vertex in this degree range test all
+ways to keep $r-1$ neighbors by omitting at most two, checking all
+pairs. If some member has two neighbors outside $Q$, every other
+member has none by the Ore bound. After deleting $Q$ one can color
+that member first and assign the other colors freely. If some member
+has no outside neighbor and all have at most one, the lists have
+size at least $r-1$ with one full list. Deletion alone again suffices.
+
+Otherwise each member has one outside neighbor, its \emph{port}.
+Ports have degree at most $r$. There are at least two distinct ports
+since $K_{r+1}$ is excluded. In $H=G-Q$ retain an existing edge
+between distinct ports or add one. Try all pairs until the result
+is admissible. Neither endpoint exceeds its old degree or $r$,
+so even the new edge respects the bound.
+
+Suppose adding $xy$ creates an exception. It must contain $xy$.
+Both ends then have degree $r$ and each has lost exactly one
+incidence to $Q$. If these were the only two ports, they would account
+for just two of the $r\ge3$ incidences leaving $Q$.
+No other port can lie in that exceptional component
+because it lost degree and every incident old edge there would have
+to be saturated. Thus a third port $z$ lies outside the component.
+Start again from $H$ and add $xz$ instead. This is a bridge.
+No exceptional clique or biclique with both shores of size at least
+two has a bridge, and a star is excluded by the maximum degree
+bound of Lemma~\ref{lem:fold}. Thus some trial succeeds.
+
+The chosen edge forces two different port colors. Each list on $Q$
+has size $r-1$ and there is no common excluded color, so a direct
+lift exists.
+\end{proof}
+
+These reductions implement local arguments from the Ore equality
+proof~\cite{WPore}. At three colors a residual graph has no triangle
+and has maximum degree at most three. At four colors with initial
+maximum degree at most four, a high-degree reduction never arises
+and a clique reduction never increases maximum degree. The residual
+graph is then $K_4$-free of maximum degree at most four. Both
+descriptions persist through every edge prefix.
+
+\section{Edge insertion and repair of a near coloring}\label{sec:insert}
+
+Start with an equal partition of the edgeless residual graph, taking
+consecutive sets of $s$ vertices. Insert its edges in lexicographic
+order. After each completed insertion maintain a proper equal coloring.
+All prefixes are admissible by Lemma~\ref{lem:saturation}.
+We use the vacancy exchanges of~\cite{WPore,PWclw}. Two different
+defects arise. A \emph{hole} is a temporarily uncolored vertex.
+After it is filled, a \emph{vacancy} is a missing occurrence in a
+short class of a proper coloring.
+
+\subsection{Moving a hole}
+
+\begin{lemma}\label{lem:circuit}
+In an $r$-regular connected component of an admissible graph one can
+find in polynomial time an even simple cycle with a designated vertex
+incident with no chord of the cycle.
+\end{lemma}
+\begin{proof}
+Here is the search in \alg{circuit}. Minimize $|J|$ over vertices $v$
+of the component and components $J$ left on its deletion. Put
+$B=G[J\cup\{v\}]$. Every vertex of $J$ retains its $r$ neighbors.
+The graph $B$ has no cut vertex. Deleting $v$ leaves $J$ connected,
+and for any other cut vertex a branch away from $v$ would be a
+smaller choice of $J$ in the original component. In particular $B$
+has minimum degree at least two.
+
+If a triangle exists, start with an edge in one and greedily extend
+it to a maximal clique $C$ in $B$. It has at least three vertices and
+cannot be all of $B$, since then the degrees in $J$ give $K_{r+1}$.
+If an outside vertex $u$ sees two members $x,y$ of $C$, it misses
+a third $z$ by maximality. Use $u,x,z,y,u$ with $u$ designated.
+
+If there is no triangle, take a shortest cycle $C$ in $B$. It can be
+found by deleting a vertex and finding shortest paths between pairs
+of its neighbors, minimizing over the choices. In scanning an ordered
+edge list it suffices to use the smaller endpoint as the deleted
+vertex since the least vertex of a shortest cycle is tried.
+The cycle is induced. If even, it suffices. If odd, it cannot span
+$B$ since vertices of $J$ have degree at least three. For a shortest
+cycle of odd length $g\ge5$, two contacts of an outside vertex would
+give a cycle of length at most $\lfloor g/2\rfloor+2<g$ along the
+shorter arc. Thus the following case in \alg{circuit} is needed
+only for a more general choice of induced odd cycle in a triangle-free
+graph. An outside vertex $u$ with at least two contacts divides $C$ into arcs between
+consecutive contacts, each of length at least two. Close an even arc
+through $u$ and designate $u$ if possible. Otherwise there are an odd
+number of arcs, at least three. Close two consecutive arcs through
+$u$, designating the first contact. It has no chord since $C$ is
+induced and the omitted arc or arcs have total length at least two.
+
+In either remaining case every outside vertex has at most one contact
+in the base $C$. Each component outside $C$ attaches to at least two
+base vertices since $B$ has no cut vertex. Choose a shortest path with
+distinct ends in $C$ and nonempty interior outside it, by searching
+between outside vertices with different contacts. The interior has
+no chord. No interior vertex other than the first and last can meet
+$C$, since at least one of the two subpaths to a different contact
+would be shorter. Close by a base edge or a two-edge route in the
+clique, or by one of the two arcs on the odd cycle, choosing even
+total length. The first interior vertex has no incident chord.
+\end{proof}
+
+\begin{lemma}\label{lem:hole}
+A conflicting insertion can always be made proper with equal or near
+sizes.
+\end{lemma}
+\begin{proof}
+Uncolor a lower-degree end of the inserted edge. The resulting hole
+has degree at most $r$. At any hole use a missing color if there is
+one. Otherwise its $r$ neighbors have distinct colors. Copy the
+color of the next neighbor on a walk into the hole, making that
+neighbor the new hole. This is proper on the colored vertices
+and preserves the incomplete color counts.
+
+If the component contains a vertex of degree below $r$, follow a
+shortest path to such a vertex, testing for a free color at every
+step. Reaching degree above $r$ before filling the hole would require
+a predecessor of degree below $r$, where the walk would have ended. If there is no such
+low vertex, the Ore bound makes the component $r$-regular.
+Route the hole to the designated vertex of Lemma~\ref{lem:circuit}
+and traverse the cycle repeatedly in one direction.
+
+For a cycle of length $\ell$, one circuit rotates the word of colors
+on the other $\ell-1$ positions by one place. Outside neighbors at
+the designated vertex do not change during the circuits. If the hole
+were blocked at each return, the first and last letters would always
+be the same unordered pair of distinct colors. Over $\ell-1$ rotations
+this requires every consecutive cyclic pair of letters to consist of
+these two colors. Alternation on an odd number of positions is
+impossible. A free color is therefore found. Only the initial removal
+and the final insertion change the color totals, proving the claim.
+\end{proof}
+
+\subsection{Paths, two colors and bounded edits}\label{sec:edits}
+
+In a near coloring draw an arc $U\to V$ between distinct classes if
+some vertex of $U$ has no neighbor in $V$. Record one such witness.
+A reverse breadth-first search from $S$ finds all \emph{accessible}
+classes, those reaching $S$, including $S$. Write $a$ for their number.
+If $L$ is accessible, move one witness along each arc of a simple
+path from $L$ to $S$. In forward order each destination still has its
+original membership on arrival, and the next witness is an original
+member. This restores equality. The same operation starting at a full
+accessible class shifts the vacancy there. If $L$ is inaccessible,
+every vertex in any inaccessible class meets every accessible class.
+
+\paragraph{The two-color table.}
+On any set of $2s$ vertices test bipartiteness and find the two shores
+of every connected component, allowing an empty shore for a singleton.
+For shore sizes $(u_i,v_i)$ keep the reachable first-class sizes
+\[
+ B_0=\{0\},\qquad
+ B_i=\{b+w:b\in B_{i-1},\ w\in\{u_i,v_i\},\ b+w\le s\}.
+\]
+Store one predecessor and orientation per entry. These are exactly
+the possible sizes up to $s$, since a connected bipartite graph has
+only its two orientations. Thus \alg{orient} succeeds exactly when
+the final row contains $s$. In particular any union of paths and
+even cycles of even total order balances. Pair off its odd-order
+paths, orienting their larger shores oppositely.
+
+\paragraph{Three classes.}
+For classes of sizes $s-1,s,s+1$ try every independent $s$-set whose
+symmetric difference from one of them is at most three. Test the
+remaining $2s$ vertices by the table. From the short class try a single
+addition or one deletion and two additions. From the full class try
+no change or one replacement. From the large class try a single
+deletion or two deletions and one addition. This is precisely the
+enumeration in \alg{edits}. It suffices to exhibit just one final class
+of this kind in a balanced partition.
+
+We give two elementary facts used in the small palettes. A vertex in
+a set $D$ is \emph{solo at $c$} relative to a disjoint set $A$ if
+$c$ is its only neighbor in $A$.
+
+\begin{lemma}[Two or three solos]\label{lem:solos}
+Suppose $G[D]$ is bipartite of maximum degree two, $|D|=2q+1$,
+and $c\notin D$ has at most three neighbors there. Suppose two or
+three of its neighbors are designated solos, pairwise nonadjacent.
+If there are just two, assume any third neighbor has degree at most
+one in $G[D]$. Some two solos $v,w$ make
+$(D\setminus\{v,w\})\cup\{c\}$ equally two-colorable.
+\end{lemma}
+\begin{proof}
+For two solos, adding $c$ after the deletion appends a leaf at most
+to a path end, or gives an isolate. The resulting paths and even
+cycles balance.
+
+For three solos delete all three temporarily. The remaining graph
+has even order. We seek a balanced orientation in which all remaining
+neighbors of some deleted vertex $u$ are on one side. We can then
+put $u$ on the opposite side and $c$ on the first side. With at most
+one remaining neighbor, or with two in the same component, the desired
+property is automatic by the original bipartition. With two in
+different components, each contact is a path end, and an even-order
+path can be reversed freely. On odd-order paths the ends belong to
+the larger shores. When there are at least four odd paths we can
+orient the two specified larger shores alike and still balance.
+Failure for all three choices therefore requires exactly two odd
+paths, each receiving three incidences from the deleted vertices.
+A path has room for only two such incidences, including a singleton
+with two free incidences. This is impossible.
+\end{proof}
+
+\begin{lemma}[Paths from a large end]\label{lem:largepath}
+Consider a full class $T$ and the large class $L$. Suppose every
+vertex of $L$ has one or two neighbors in $T$. Some members of $T$
+are movable, meaning that any one can be exported to fill the vacancy,
+possibly through another class, leaving $L$ and the rest of $T$
+unchanged. Assume there is at least one movable member and every
+immovable member has at most two neighbors in $L$. If no export
+allows the remaining $T\cup L$ to balance in two colors, each
+component of $G[T\cup L]$ with a degree-one vertex of $L$ is a
+balanced path ending in $T$ with no movable member.
+\end{lemma}
+\begin{proof}
+Start at such an $L$ end. Until a movable vertex is reached there
+is no branch and no return, since traversed internal vertices already
+use both incidences. On reaching a movable vertex, export it. The
+segment strictly before it is now a component with one more vertex
+of $L$ than of $T$. Switching the two colors there balances the
+remainder. If the walk stops at a second $L$ end without reaching
+a movable vertex, export a movable member elsewhere and switch the
+whole path. The only remaining possibility is the stated one.
+\end{proof}
+
+\subsection{Three colors under the Ore bound}\label{sec:three}
+
+\begin{proposition}\label{prop:three}
+On an admissible triangle-free graph of maximum degree three,
+every near three-coloring can be repaired by a move path or the
+three-class search.
+\end{proposition}
+\begin{proof}
+Write $X$ for the full class and suppose the move path fails.
+
+\paragraph{Only the short class is accessible.}
+Every vertex of $D=X\cup L$ meets $S$, so $G[D]$ is bipartite of
+maximum degree two. Divide one unit from each vertex of $D$ equally
+among its neighbors in $S$. Some $c\in S$ receives more than two
+units since $2s+1>2(s-1)$. It has at least two solos, since otherwise
+it receives at most $1+1/2+1/2$. They are independent by absence of
+triangles. Any nonsolo neighbor meets $S$ twice and has degree at most
+one in $G[D]$. Lemma~\ref{lem:solos} supplies two solos to put in
+$S\setminus\{c\}$, an allowed edit.
+
+\paragraph{The full class is accessible.}
+Now $X$ has a vertex missing $S$, and each vertex of $L$ sees both
+other classes. We use the following argument for any current full
+class $T$ pointing to the short class. First test for a direct move
+from $L$ to the short class or a move via $T$. Failing these, try each member of $T$ missing the short class as
+an export and test whether the remaining $T\cup L$ balances. If all choices fail, Lemma~\ref{lem:largepath}
+applies, since an immovable member meets the short class.
+
+Some component on $T\cup L$ has more large than full vertices.
+Every large vertex there has degree two within it, by the path
+conclusion. Suppress these vertices to edges of a loopless multigraph
+on the full vertices. Repeatedly delete vertices of degree at most
+one. The excess of edges over vertices stays positive. The remaining
+multigraph $M$ has minimum degree two, maximum degree three and at
+least two degree-three vertices, by summing degrees. Each of these
+sees only $L$ in the original graph.
+
+First use this argument with $T=X$. Any successful export leaves the
+short class with one addition, a tested edit. Otherwise fix two
+degree-three vertices $x,x'$ of $M$. Move $x$ to $S$. The new full
+class $S\cup\{x\}$ points back to the new short class $X\setminus\{x\}$
+via $x$. A direct or export repair now fills $X\setminus\{x\}$ by
+one vertex, an allowed edit of $X$. If no such repair works, the same
+excess argument supplies at least two members of $S\cup\{x\}$ with
+three neighbors in $L$. Choose one $z\ne x$, so $z\in S$ originally.
+
+Return to the original coloring and interchange $z$ and $u$ for
+$u=x,x'$ in turn. This is proper since each sees only $L$. The new
+full class points to the short one by $z$. Any direct or export
+repair fills $(S\setminus\{z\})\cup\{u\}$ by one more vertex,
+another tested edit. Assume both trials fail.
+
+Consider the subdivision of the original $M$ by its large vertices.
+If $z$ misses a subdividing neighbor of $u$, that neighbor becomes
+an $L$ end after the interchange. In the subdivision minus $u$, keeping
+all subdividing vertices, every surviving old full vertex still has
+degree at least two. The balanced path required by
+Lemma~\ref{lem:largepath} cannot end at any such vertex or leave
+through it without branching. Each subdividing vertex had both full
+neighbors in the subdivision, so the only possible new exit there
+is to $z$, which has degree three. This too is impossible.
+Thus $z$ sees all three subdividing neighbors of each of $x,x'$.
+The three vertices have the same three neighbors, a saturated
+$K_{3,3}$, contrary to admissibility.
+
+These auxiliary trials prove the existence of a tested final class.
+The program need only enumerate the edits and run the orientation
+table.
+\end{proof}
+
+Together with Section~\ref{sec:reduce} and Lemma~\ref{lem:hole}, this
+proves construction on all ordinary three-color components. The
+disconnected three-color procedure below uses only this case and
+Sections~\ref{sec:test}--\ref{sec:compensate}. It does not depend on
+the four-color argument.
+
+\subsection{Four colors with maximum degree four}\label{sec:four}
+
+Assume that $G$ is $K_4$-free and $\Delta(G)\le4$. After failure of
+the move path, $a\in\{1,2,3\}$. Call the vertices in inaccessible
+classes \emph{payers} when we distribute one unit per vertex among
+their contacts in a specified class. The three cases require
+different ways of recovering the missing unit.
+
+\subsubsection{One accessible class}
+
+Put $D=V\setminus S$. Then $|D|=3s+1$, and every payer meets $S$,
+giving $\Delta(G[D])\le3$. Keep these contacts and independence of
+$S$ while allowing $D$ to be uncolored. We seek nonadjacent solos
+$v,w$ at the same $c\in S$, with either no $K_{3,3}$ in $D$ or $v$
+in a $K_{3,3}$ component of $D$.
+
+\begin{lemma}\label{lem:clean}
+The pair can be found by at most $|V|$ stages of at most $|S|$
+exchanges each.
+\end{lemma}
+\begin{proof}
+If there is no biclique, split one unit per payer among its neighbors
+in $S$. Some $c$ receives more than three, since $3s+1>3(s-1)$.
+At most two solos would give at most $2+2/2=3$. Among three solos
+two are nonadjacent, since otherwise they form a $K_4$ with $c$.
+
+Otherwise choose a $K_{3,3}$ component $Q_0$ of $D$. Each of its
+vertices is solo. Test every one as $v$ for a nonadjacent solo at
+its contact. If none works, start a chain at any $v\in Q_0$.
+During this chain refer to the short class and payers at its start
+as original. At each departure $v$ first test for the pair. Failing
+that, interchange $v$ with its unique current short neighbor $c$.
+The new short class is independent. Every other solo at $c$ sees $v$
+by the failed test, every nonsolo at $c$ retains a contact, and $c$
+sees $v$. Thus the payer bound remains three. Only a new biclique
+through the inserted $c$ can replace the lost one. If there is none,
+restart with fewer bicliques. Otherwise choose the next departure from
+the three neighbors of $c$ in its new biclique, requiring a contact
+in the unused original short class.
+
+We verify this last choice by induction. A newly formed saturated
+biclique touching the connected five-vertex remnant $Q_0-v$ would
+have to include it all. The insertion would then see the three
+old neighbors of $v$ in $Q_0$. These were pairwise nonadjacent
+original solos and would all have had that same original short
+contact, contrary to the initial tests. This rules out completing
+that remnant by any unused original short vertex. Each later
+departure is a neighbor of the preceding insertion. Its damaged
+biclique therefore contains that insertion, now of internal degree
+two in the remnant. No unused original short vertex can complete the
+remnant since it would have to see this earlier insertion, contrary
+to original independence.
+
+More explicitly, at each step every earlier remnant is intact. A new
+biclique meeting any of them must contain the entire remnant by
+connectivity and saturation, and its sixth vertex must be the new
+insertion. The preceding arguments rule this out. Thus the five
+vertices besides the insertion in a new biclique are untouched
+original payers. No previous departure sees them, since all three
+of its payer neighbors at departure lay in its own biclique. The
+three neighbors of the new insertion consequently have their unique
+current short contacts among unused original short vertices. This
+proves the induction and supplies the next departure. Each exchange
+uses a fresh original short vertex, so a chain must find the pair or
+decrease the biclique count within $|S|$ exchanges.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+With one accessible class, a single invocation of the disconnected
+three-color procedure yields equality or a near coloring with at least
+two accessible classes.
+\end{lemma}
+\begin{proof}
+Use the pair from Lemma~\ref{lem:clean}. We need an equal three-coloring
+of $D-v$. If $D$ had no biclique, this follows from the ordinary
+three-color construction, since $K_4$ is excluded. Otherwise deleting
+$v$ leaves a $K_{2,3}$ component. To see that compensation is always
+possible, the part outside the chosen biclique has order $3(s-2)+1$.
+It admits an equitable three-coloring by the transfers in
+Section~\ref{sec:test}, since its order is nonzero modulo three and
+there is no $K_4$. Give its largest class one vertex of the three-vertex
+shore of $K_{2,3}$, and each other class one of the two remaining
+within-shore pairs. This proves that the single call to \alg{exact}
+on $D-v$ with three colors succeeds, even when other bicliques occur.
+
+Replace $c$ by $v$ in $S$. If $c$ misses a new payer class, insert
+it there. The class containing $w$ now points to the new short class
+via $w$, since $w$ missed $v$ and had no other short contact
+at the time of the replacement. Thus access increases.
+Otherwise $c$ sees exactly one member of each of the three classes,
+as it also sees $v$. Replace $w$ by $c$ in its class and add $w$
+beside $v$ in the short class. This gives equality.
+\end{proof}
+
+\subsubsection{Two accessible classes}
+
+Let $X$ be the full class pointing to $S$. Mark every vertex of $X$
+missing $S$. Keep $S$ fixed until exporting a mark. The payer set
+$D=V\setminus(S\cup X)$ is bipartite of maximum degree two, since
+every payer sees both accessible classes. Write $q=|X|$, initially
+$s$, so $|D|=2q+1$. We work in the graph on $X\cup D$, retaining
+the information about $S$.
+
+\begin{lemma}\label{lem:two}
+The case of two accessible classes can be repaired by a sequence
+of triangle deletions, at most three orientation tests at the last
+stage and direct lifts.
+\end{lemma}
+\begin{proof}
+Throughout the reduction $X$ is independent, all marks remain, and
+the payer graph is bipartite of maximum degree two. Each payer and
+each unmarked member of $X$ has degree at most three locally because
+of its contact in $S$. If a payer misses $X$, export any mark to $S$
+and replace it by that payer. If a payer is solo at a mark, replace
+that mark in the same way. In either case deleting the payer leaves
+paths and even cycles of even total order, which balance.
+
+Otherwise if adjacent payers $v,w$ are solo at the same unmarked
+$c\in X$, delete $c,v,w$ and decrement $q$. Each of $v,w$ has at most
+one further payer neighbor. When both exist, ensure an edge between
+them. In a payer bipartition they have opposite colors along the
+three-edge path through $v,w$, so they are distinct and this preserves
+bipartiteness. Internal degrees do not increase. Record the triangle
+and repeat the tests on the smaller graph.
+
+When restoring a triangle use each of the three local colors once.
+Each deleted vertex has at most one other local neighbor. If both
+payer ports exist their colors differ by the retained or added edge,
+and otherwise one list is full. Thus Hall's condition holds. No
+deleted vertex sees the exported mark, since $X$ was independent and
+the two payers were solo at $c$. Edges into the original $S$ are
+harmless as all three colors differ from its color.
+
+At a stage where none of the tests applies, distribute one unit per
+payer equally over its $X$ neighbors. A mark receives at most $4/2=2$.
+An unmarked vertex with at most one solo receives at most $1+2/2=2$.
+Since the total is $2q+1$, some unmarked $c$ has at least two solos,
+and they are independent by the triangle test. Export a mark and
+replace it and $c$ in $X$ by two such solos. There are at most three
+choices of a pair. With just two solos any third payer neighbor has
+another $X$ contact and hence at most one payer neighbor, by the
+local degree bound. Lemma~\ref{lem:solos} ensures one choice for
+which the remaining payers together with $c$ balance. The orientation
+table finds it. Restoring the triangles completes the repair.
+\end{proof}
+
+\subsubsection{Three accessible classes}
+
+Arrange that both full classes $X,H$ point directly to $S$. If only
+one does, move its witness to $S$. The donor becomes short. The old
+short class now points back via that witness, and the other full
+class still points to the shrunken donor. Rename the classes accordingly.
+A large vertex missing any accessible class gives an immediate path
+repair. Hence every large vertex sees all three and has two contacts
+in at most one of them.
+
+\begin{lemma}\label{lem:threefull}
+With three accessible classes a matching and two-color orientation
+tests suffice to balance all four classes.
+\end{lemma}
+\begin{proof}
+For either full class $T$ with helper the other full class, try
+exporting every member missing $S$ or the helper. In the latter case
+first send a helper witness to $S$ and then move the member to the
+helper. For each export use the table on the remaining $T\cup L$.
+If all attempts fail, Lemma~\ref{lem:largepath} applies for both
+choices of $T$. Indeed an immovable member meets both other accessible
+classes and therefore has at most two neighbors in $L$.
+
+Consider each vertex of $L$ with two neighbors in $X$. It has exactly
+one neighbor in $H$, so it starts a balanced path in $L\cup H$.
+These paths are distinct, each having only one $L$ end. They can be
+switched independently by interchanging $L,H$ throughout a path.
+Sizes are preserved, and both direct witnesses to $S$ survive since
+no $H$ member on these paths is movable. Every interior $H$ vertex
+meets $S$ and $X$ and has two neighbors in $L$, hence only one in
+$X$. Interior $L$ vertices also have only one in $X$.
+
+If the $H$ end has only one neighbor in $X$, switch the path to
+eliminate its double contact from $L$. Otherwise form a list from
+the union of the two ends' $X$ neighborhoods. The ends of any $j$
+listed paths send $4j$ edges to $X$. Since $\Delta\le4$, their lists
+cover at least $j$ vertices. Match distinct representatives and
+orient each path so that the end seeing the representative is in $L$,
+keeping its orientation if the old $L$ end qualifies.
+
+All vertices of the resulting $L$ with two contacts in $X$ now have
+distinct representatives among these contacts. Every large vertex
+still meets $H$, since switching a component preserves all its
+internal adjacencies across the two classes. Repeat the direct tests
+at $S,X$ and the exports from $X$. If they fail, apply
+Lemma~\ref{lem:largepath} again to $X,L$. Some component there has
+more large vertices than $X$ vertices. It has no large end, nor a
+large vertex of degree zero. Thus each of its large vertices has
+two contacts in $X$ and a distinct representative in this same
+component, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+Every near four-coloring of a $K_4$-free graph with $\Delta\le4$
+can be repaired with at most one three-color call.
+\end{proposition}
+\begin{proof}
+Use the move path when possible. Otherwise apply
+Lemmas~\ref{lem:one}--\ref{lem:threefull}. Only the first case can
+restart, and then the number of accessible classes has increased.
+The next step is a path or one of the last two cases.
+\end{proof}
+
+\subsection{Changing the vacancy}\label{sec:limitexample}
+
+\begin{proposition}\label{prop:example}
+There is a connected $K_4$-free graph on twelve vertices with
+$\Delta=4$ and $\Theta=8$ and a near four-coloring in which neither
+choice of one further class permits a repair confined to that class
+and the original short and large classes.
+\end{proposition}
+\begin{proof}
+Take the classes
+\[
+ S=\{0,1\},\quad L=\{2,3,4,5\},\quad
+ X=\{6,7,8\},\quad Y=\{9,10,11\}.
+\]
+Join $\{2,3,4\}$ completely to $\{0,7,9,10\}$, add the edge $07$,
+put triangles on $\{1,5,8\}$ and $\{1,5,11\}$, and add the edges
+$\{6,9\},\{6,11\}$. These are all the edges. Vertex 6 connects the
+two pieces. The first piece has only one edge within its larger
+shore, the two triangles share an edge and lack $8\,11$, and 6 has
+degree two. Thus there is no $K_4$. The displayed classes are
+independent and inspection gives maximum degree four, attained at
+both ends of $07$.
+
+In $S\cup L\cup X$ the edge $07$ forces $2,3,4$ to receive the same
+one of three colors. The triangle on $1,5,8$ needs that color again.
+In $S\cup L\cup Y$ the triangle on $1,5,11$ needs all three colors,
+leaving a $K_{3,3}$ to be split into three independent pairs.
+Neither triple balances. After moving $6$ to $S$, however, one can
+use
+\[
+       \{0,1,6\},\quad\{2,3,4\},\quad\{7,8,11\},\quad\{5,9,10\}.
+\]
+\end{proof}
+
+For a remaining edge prefix outside the complete repair cases,
+\alg{try\_moves} uses one shortest witness path to $S$ from each
+accessible class, including the empty path. Each trial begins with
+the original near coloring and shifts the vacancy along that path.
+It tests the new short and large classes by \alg{orient}, then tries
+the edit search of Section~\ref{sec:edits} with each other class in
+turn. A success is a checked equal coloring of the prefix. Exhausting
+these trials raises \alg{ConstructionGap}. Proposition~\ref{prop:example}
+rules out even unrestricted recoloring of a fixed triple as a general
+remedy with the vacancy held fixed. It leaves open the completeness
+of the larger search.
+
+\section{Exact decision on disconnected graphs}\label{sec:test}
+
+The decision algorithm separates two questions. Can the ordinary
+components be colored equitably? If their totals are equal, can one
+make a prescribed pair of totals differ by two? We state explicitly
+the external theorems used to answer them.
+
+\subsection{Structural inputs}
+
+\paragraph{Proper colorability.}
+In any $K_{r+1}$-free graph with $\Theta\le2r$, repeatedly delete
+a vertex of current degree at most $r-1$. In a nonempty core every
+degree is at least $r$, so the Ore bound forces every component to be
+$r$-regular. Since $r\ge3$, Brooks' theorem~\cite{B} colors each
+component with $r$ colors. Greedy reinsertion in reverse order
+finishes. This proves proper $r$-colorability of $R$ independently
+of any equitable existence theorem.
+
+\paragraph{Equitable colorability.}
+For $r\ge3$, Wu and Peng~\cite[Main Theorem, Section~1]{WPore}
+guarantee an equitable $r$-coloring of every nonempty admissible graph.
+When $\Delta\le r$, Peng and Wu~\cite[Theorem~A, Section~1]{PWclw}
+give the same conclusion in the absence of a $K_{r+1}$ component
+and, for odd $r$, a $K_{r,r}$ component. We need the existence
+result of~\cite{WPore} only to guarantee equitable colorings of
+ordinary components beyond the constructive domains of
+Theorem~\ref{thm:construction}, hence to justify positive decisions
+there. In those domains Sections~\ref{sec:reduce} and~\ref{sec:insert}
+supply the colorings directly. The negative decisions use no such
+existence result.
+
+\paragraph{Rigidity.}
+For an $r$-colorable graph of order divisible by $r$ with
+$\Theta\le2r$, Kierstead and Kostochka~\cite[Theorem~22]{KK09}
+give the equivalence of the following statements.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The graph is rigid.
+\item It has an equal coloring and no near coloring.
+\item Its vertices partition into sets inducing $r$-basic graphs.
+\end{enumerate}
+Here (iii) is their $r$-decomposability. Edges between parts are
+allowed. On the same degree-sum and divisibility hypotheses,
+an equal coloring and $\Delta>r$ imply a near coloring
+by~\cite[Lemma~23]{KK09}, also proved by Lemma~\ref{lem:local}
+below. Thus rigidity forces $\Delta\le r$. For graphs with
+$\chi,\Delta\le r$ and order divisible by $r$, the equivalence is
+\cite[Theorem~4]{KK10}. Its proof uses the core graphs of
+\cite[Lemma~1]{KK10} and the derived graphs of
+\cite[Proposition~1]{KK10}. Together these give $K_r$ and the
+nonclique templates below for the respective palettes.
+
+\paragraph{Disconnected graphs.}
+Kierstead and Kostochka~\cite[Theorem~10]{KK09} assume their
+Conjecture~8 for connected graphs of order at most $n$ with
+$\Theta\le2r$. For an $r$-colorable graph of order $n$ under this
+bound, they characterize failure by $r\mid n$ and the presence
+of an odd-shore biclique whose deletion leaves an $r$-decomposable
+graph. The connected hypothesis follows from~\cite{WPore}.
+We give the transfer argument below so that only the ordinary
+components of the given input need equitable colorings.
+
+\subsection{The ten templates and the recognition procedure}
+
+The graphs $F_1,\ldots,F_{10}$ in \alg{patterns} agree up to
+relabeling with Figures~1--3 of~\cite{KK10}. Figure~1 gives
+$F_1,F_2$, Figure~2 gives $F_3,F_4$, and Figure~3 gives
+$F_5,\ldots,F_{10}$. Here are their complete edge lists.
+Vertices of an order-$h$ template are $0,\ldots,h-1$.
+Write $ij$ for the unordered pair $\{i,j\}$ when both indices are
+single digits, and use $(i,j)$ for clarity otherwise. Put
+\[
+ C_i^p=\binom{\{i,\ldots,i+p-1\}}{2},\qquad
+ D_i=C_i^4\setminus\{(i,i+3)\}.
+\]
+Thus $D_i$ is a diamond with tips $i,i+3$. In the following table
+addition of edge sets means union. Use the abbreviations
+\begin{align*}
+ A&=C_0^4+\{04,14,25,35\},\\
+ T&=C_0^3+C_3^3,\qquad B=T+\{03,16,46,27,57\},\\
+ U&=\{46,47,56,57,68,69,(7,10),(7,11)\},\\
+ Z&=\{(6+i,6+((i+1)\bmod 6)):0\le i<6\},\\
+ P&=\{(i,6+2i),(i+3,7+2i):0\le i<3\}.
+\end{align*}
+For $F_1$ let $I_j=\{2j,2j+1\}$, with $j$ modulo five, and let
+$J_j$ be all four edges joining $I_j$ to $I_{j+1}$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Nonclique basic graphs in the numbering of~\cite{KK10}.
+The order column specifies the vertex set and the last column all edges.}
+\label{tab:templates}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Graph & $r$ & Order & Edge set\\
+\midrule
+$F_1$ &5&10& $\displaystyle\bigcup_{j=0}^4\left(\binom{I_j}{2}\cup J_j\right)$\\[3pt]
+$F_2$ &4&8 & $D_0+D_4+\{04,05,14,27,36,37\}$\\
+$F_3$ &4&8 & $A+(C_4^4\setminus\{45\})$\\
+$F_4$ &4&12& $A+U+C_8^4$\\
+$F_5$ &3&6 & $D_0+\{04,45,35\}$\\
+$F_6$ &3&9 & $D_0+D_4+\{04,38,78\}$\\
+$F_7$ &3&12& $D_0+D_4+D_8+\{04,38,(7,11)\}$\\
+$F_8$ &3&9 & $B+\{68,78\}$\\
+$F_9$ &3&12& $B+D_8+\{68,(7,11)\}$\\
+$F_{10}$ &3&12& $T+Z+P$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example $F_1$ replaces each vertex of a pentagon by an edge
+and joins consecutive pairs completely. In $F_{10}$ two triangles
+attach to alternate vertices of a hexagon. All the nonclique
+templates are connected and have at most twelve vertices.
+
+\begin{lemma}\label{lem:rigid}
+On the colorable inputs of the rigidity theorem, the following
+procedure decides rigidity. Reject a degree above $r$. Exhaust the
+induced nonclique templates of the given palette, in table order,
+removing one occurrence at a time. Next remove $r$-cliques as long
+as possible. Accept exactly when nothing remains.
+\end{lemma}
+\begin{proof}
+We implement the recognition procedure of \cite[Corollary~3]{KK10}.
+By \cite[Lemma~8 and the following remark]{KK10}, any basic copy in
+a graph with a basic decomposition lies in one part, and only $K_3$
+and $K_4$ can be properly contained in a different basic graph of
+the same palette. Thus a nonclique choice is a whole part of
+every decomposition. Once none remains, a decomposable residue
+consists of clique parts and the same containment assertion makes
+every $K_r$ a whole part. Restrictions after deleting parts retain
+the decomposition. An induced occurrence on surviving vertices
+cannot be created by deleting other vertices, so completed template
+searches need not be repeated. Conversely successful exhaustion
+explicitly partitions the input into induced basic graphs. Apply
+the structural equivalence.
+\end{proof}
+
+\paragraph{One pass per fixed template.}
+Store the restricted neighbor lists in increasing order and mark
+the surviving vertices in an indexed array. In \alg{remove\_template}
+order the template vertices by repeatedly maximizing the number of
+earlier neighbors, breaking ties by higher template degree and then
+smaller index. Try each surviving vertex once as the first image,
+in index order. For each later vertex, connectedness supplies an
+earlier neighbor. Try the surviving neighbors of that neighbor's
+image, checking injectivity and all prescribed edges and nonedges
+to earlier images. On success unmark the copy. A failed root stays
+unsuccessful after deletions, and a successful root is gone.
+Thus one pass exhausts the template. Since $r\le5$ in this phase,
+each root gives at most $5^{11}$ choices at any one depth.
+
+\paragraph{One list for all cliques.}
+Kierstead and Kostochka~\cite[proof of Corollary~3]{KK10} observe
+that one can test a closed neighborhood for an $r$-clique in
+$O(r^2)$ time. We list all such cliques within that bound per
+neighborhood. In the surviving graph let $N$ be the neighborhood of $v$ and put
+$d=|N|\le r$. If $d<r-1$, skip $v$. If $d=r-1$, record
+$N\cup\{v\}$ exactly when all pairs in $N$ are edges. If $d=r$,
+an $r$-clique through $v$ must omit one neighbor. Form
+\[
+ I_v=\bigcap_{\substack{\{p,q\}\subseteq N\\pq\notin E}}\{p,q\}.
+\]
+There is a missing pair, since otherwise $N\cup\{v\}$ is a
+$K_{r+1}$, which the program explicitly rules out. Initialize $I_v$
+with the first missing pair and intersect with every subsequent one.
+Deleting $w$ from $N$ leaves a clique precisely when $w\in I_v$.
+For each such $w$ in increasing order record
+$(N\setminus\{w\})\cup\{v\}$. There are at most two records per
+vertex, including repetitions across vertices.
+
+Complete this list before deleting any clique. Read it once, unmarking
+the vertices of a record whenever all are still marked. A skipped
+record never becomes available again, and any clique surviving to
+the end would have been available when its record was read. This
+implements the exhaustive deletion in Lemma~\ref{lem:rigid}.
+The more general two-omission search of Lemma~\ref{lem:ports}
+is used in construction, where degrees can exceed $r$.
+
+\subsection{Transfers and the exact criterion}
+
+\begin{proposition}\label{prop:test}
+Subject to the stated existence and structural theorems, the criterion
+of Theorem~\ref{thm:decision} is necessary and sufficient.
+\end{proposition}
+\begin{proof}
+A component $K_{r+1}$ precludes even proper coloring. Suppose instead
+that $t=1$, $r\mid |V(R)|$ and $R$ is rigid. An equitable coloring
+of the union would be equal, and its restriction to $R$ would be
+equal too. Each label would then occur twice on the biclique.
+Pairing within its odd shores is impossible. This proves both
+obstructions.
+
+For the converse, color each ordinary component equitably.
+Align its largest classes
+with the smallest current totals. Adding a common number everywhere
+and then one unit to an initial segment of the smallest totals
+preserves a spread of at most one. This gives an equitable coloring
+of $R$, including when $R$ is empty.
+
+Write $\mathbf e_i$ for a unit vector and $\mathbf 1$ for the
+all-ones vector. For any two distinct labels $i,j$ an odd-shore
+biclique can contribute
+\begin{equation}\label{eq:transfer}
+                  2\mathbf 1-\mathbf e_i+\mathbf e_j .
+\end{equation}
+Take a singleton of color $i$ on the smaller shore and a triple of
+color $j$ on the larger, which has size at least three. Both remainders
+are even. Pair each within its shore and use the other labels once
+each. Either shore may be chosen first in a tie.
+
+For $t=0$ we are done. For $t\ge2$ choose the ordered pairs of
+\eqref{eq:transfer} along a closed walk of length $t$ on three labels,
+with consecutive labels distinct. Alternate two labels for even $t$.
+For odd $t$ alternate on the first $t-1$ positions and put the third
+label last, then return to the start. The deviations telescope.
+If $t=1$ and $r\nmid |V(R)|$, take $i$ at a larger total and $j$
+at a smaller one. Their relative sizes interchange.
+
+Finally suppose $t=1$ and $r\mid |V(R)|$. Now $R$ is nonrigid
+and we have an equal coloring of it. The equivalence above gives
+a near coloring. Choose $i$ at the surplus and $j$ at the vacancy.
+Equation~\eqref{eq:transfer} cancels both.
+\end{proof}
+
+For example, adding $K_r$ to a single odd-shore biclique preserves
+the obstruction, while adding $r$ isolated vertices permits a
+coloring. The input to \alg{rigid} in \alg{decision} is always
+properly colorable by the core argument in Section~\ref{sec:test}.
+The single passes over roots and clique records give deterministic
+$O(n^3)$ time and $O(n^2)$ space for the entire decision without
+searching for a coloring of $R$. Section~\ref{sec:eqcost} gives
+the detailed count.
+
+\section{Constructing compensation from an equal coloring}\label{sec:compensate}
+
+In Proposition~\ref{prop:test} only one case still requires work
+when the equitable colorings of the ordinary components are supplied.
+There is one exceptional biclique, the ordinary totals are equal and
+$R$ is nonrigid. If an ordinary component has order nonzero modulo $r$,
+interchange a larger and a smaller label within that component. This
+creates exactly the required near coloring of $R$. Otherwise all
+components have equal counts and at least one is nonrigid. It suffices
+to make that component near.
+
+\begin{theorem}\label{thm:imbalance}
+Given an equal $r$-coloring of a graph of Ore degree at most $2r$,
+$r\ge3$, one can either recognize rigidity or construct a near
+$r$-coloring in polynomial time. The construction carries a coloring
+to at most one smaller graph at each descent.
+\end{theorem}
+
+We prove the theorem by describing \alg{imbalance}. The local
+structure follows the arguments of Kierstead and Kostochka
+\cite[Lemma~23]{KK09} and \cite[Lemma~1, pp.~205--209]{KK10}.
+We specify how to search a bounded number of switches and how to
+keep a coloring when a smaller nonrigid graph is chosen.
+
+\subsection{The invariant, components and small orders}
+
+Apply Lemma~\ref{lem:rigid} first. On a nonrigid input keep a proper
+coloring $f$ that is either near, in which case begin lifting, or
+equal on a nonrigid graph. A lift restores one vertex of each color
+or adjoins components already colored equally, preserving the
+deviation. For the empty graph the initial rigidity test suffices.
+
+On a disconnected graph inspect the first component whose class
+counts are unequal. If two counts there differ by one, interchange
+their labels in that component and finish. If no component has unequal
+counts, choose a nonrigid component by the rigidity test, save the
+other equal colorings and continue on it alone. If the first unequal
+component has no such pair of counts, continue on the whole graph.
+The arguments below allow this possibility.
+
+\begin{lemma}\label{lem:smallshift}
+At order $r$ or $2r$ one can obtain a near coloring of a nonrigid
+graph directly from an equal coloring.
+\end{lemma}
+\begin{proof}
+At order $r$ a nonedge exists, and merging its ends gives a doubleton
+and an empty class. At order $2r$, absence of an independent triple
+would force every class in every proper coloring to have size at most
+two and hence exactly two. Thus an independent triple exists. Pass to the complement $J$ with its
+current perfect matching. A triangle containing a matched edge
+gives a triple and a singleton by taking the remaining mate.
+
+Suppose no triangle contains a matched edge. Take any triangle.
+Its vertices have three different mates. If the mates are independent
+in $J$, each sees just its partner in the triangle and at most one end
+of every other matched pair. Each has degree at most $1+(r-3)=r-2$.
+Two of them violate the degree sum $2r-2$ on nonedges of $J$.
+Thus use the triangle, an adjacent pair of mates and the remaining
+singleton. The enumeration in \alg{small\_shift} tries all triples
+and the possible leftover pairs.
+\end{proof}
+
+\subsection{Unique contacts}
+
+On the vertices, draw $x\to v$ along an edge if $v$ is the only
+neighbor of $x$ colored $f(v)$. Denote this digraph by $D_f$. It
+differs from the digraph on classes in Section~\ref{sec:edits}.
+
+\begin{lemma}\label{lem:local}
+The following two moves from an equal coloring give near colorings.
+If neither is possible, $\Delta\le r$ and the in-neighbors of each
+vertex in $D_f$ form a clique.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Move one vertex to a different color missing in its neighborhood.
+\item For nonadjacent $x,y$ pointing to $v$, move both to $f(v)$ and
+move $v$ to a color of $x$ or $y$ all of whose occurrences in $N(v)$
+are among $x,y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Uniqueness and the exhaustion of the receiving color give propriety
+in (b). The old color of $v$ gains one, and exactly one other loses
+one, also when $x,y$ have the same color. Failure of (a) gives
+$\delta\ge r-1$, hence $\Delta\le r+1$ by the Ore bound.
+If $d(v)=r+1$, all its neighbors have degree $r-1$ and point to it.
+A color occurring twice there gives (b). In the remaining distribution
+one color occurs three times and every other color except $f(v)$
+occurs once. Choose a neighbor in one of the singleton colors.
+It misses some other neighbor of $v$ since its degree is $r-1$
+including $v$. This gives (b) again. Thus $\Delta\le r$.
+At a vertex of degree at most $r$ there is at most one doubled color
+and none occurs three times. Two nonadjacent in-neighbors of different
+colors include one of unique color there, and two of the same color
+exhaust it. Either pair permits (b).
+\end{proof}
+
+\subsection{Deleting a clique without losing the coloring}
+
+\begin{lemma}\label{lem:keep}
+If $\Delta\le r$ and there is an $r$-clique $Q$, we can pass to a
+graph on $V\setminus Q$ satisfying the invariant and admitting a
+direct lift. Only a polynomial number of rigidity tests is needed.
+\end{lemma}
+\begin{proof}
+Put $H=G-Q$ and restrict $f$. A clique is rainbow in every proper
+$r$-coloring, so this restriction is equal and the restriction of
+any unequal coloring remains unequal. In particular $H$ is nonrigid.
+Each clique vertex has $r-1$ neighbors in $Q$ and hence at most
+one port. This uses only the degree bound, so the clique step may
+precede the two local moves.
+With any missing port, every coloring of $H$ lifts by lists.
+
+Otherwise, in \emph{any} coloring of $G$ the ports cannot all have
+one color, since $Q$ uses that color. Consider an unequal coloring
+only to prove existence. Two ports $x,y$ of distinct colors in it
+make $H+xy$ colorable and nonrigid. Try all distinct pairs, retaining
+an edge already present. Each candidate has maximum degree at most
+$r$, since both ports lost an incidence. Reject a $K_{r+1}$ and
+then test rigidity. Brooks' theorem~\cite{B} ensures colorability
+for this test, component by component, as $r\ge3$. The preceding
+existence argument guarantees a successful pair. Distinct colors
+on its ends suffice for the lift by Lemma~\ref{lem:ports}.
+
+If $f(x)\ne f(y)$ the restriction is ready. Otherwise let their
+common color be $a$. If either can change to another color in $H$,
+do so. This gives a near coloring respecting the edge. If neither
+can, each has exactly one neighbor of each other color in $H$,
+because each has degree at most $r-1$ there. Some other port has
+color $c\ne a$ under $f$. Fix $b\notin\{a,c\}$.
+
+Follow the two-color path from $x$ in $H[a,b]$, stopping at an end
+or immediately before a first vertex $w$ of two-color degree at least
+three. The start has degree one, so no return is possible through
+degree-two vertices. In the branching case recolor $w$ with a missing
+color outside $\{a,b\}$. Such a color exists because at least three
+of its at most $r$ neighbors share one color. Interchange $a,b$ on
+the traversed path, excluding $w$. Every former boundary edge in
+these colors was incident with $w$, so the result is proper.
+
+An even number of switched vertices leaves counts unchanged, and
+an odd number changes them by $-\mathbf e_a+\mathbf e_b$. If there
+is a branching vertex its change alone is a unit transfer in the
+even case. In the odd case its old color is $b$, canceling the gain
+in $b$. The result is equal or near. If $y$ was traversed it was
+the other end and the path has odd order. Use the resulting near
+coloring of $H$ without the extra edge. A port of color $c$ is still
+present and the switched ends have color $b$, so the lists still
+lift. Otherwise $x,y$ now differ, and in the equal case we continue
+on the selected nonrigid graph $H+xy$.
+\end{proof}
+
+\subsection{The regular case and the switch search}\label{sec:regular}
+
+Assume the local moves fail and $G$ has no $K_r$. Each vertex has
+outdegree at least $r-2$ in $D_f$, since it sees all other colors
+and has degree at most $r$. Its indegree is at most $r-2$ by the
+incoming clique property. Summing forces equality at every vertex.
+Thus $G$ is $r$-regular, with one duplicated neighbor color and all
+other colors except the vertex's own occurring once. The two neighbors
+of duplicated color are exactly those to which the vertex does not
+point.
+
+A mutual pair $x\to y\to x$ can exchange colors, preserving both
+propriety and counts. The procedure \alg{trial\_swaps} tests the two
+local moves at every state reached by at most three consecutive
+mutual switches, including the starting state. Whenever we assume
+failure at such a state, all the conclusions of the preceding
+paragraph apply there as well, since the graph remains $K_r$-free.
+
+\subsubsection{Three colors}
+
+Here indegrees and outdegrees are one, so $D_f$ partitions the
+vertices into directed cycles.
+
+\begin{lemma}\label{lem:mutual}
+In the three-color regular case a two-cycle permits a local move
+after at most two mutual switches.
+\end{lemma}
+\begin{proof}
+Let $x,y$ be mutual with colors $1,2$. Their other neighbors have
+color 3. Choose a neighbor $w\ne y$ of $x$ and let $z,z'$ be the
+predecessor and successor of $w$. Since $y$ already points to $x$,
+$w$ cannot point to $x$. Thus $w$ has two neighbors of color 1
+including $x$, and $f(z')=2$.
+
+If $z=z'$, then $z$ has two other neighbors of color 1. Neither
+is $x$, since the only neighbor of $x$ of color 2 is $y$ and
+$w$ cannot be adjacent to both $x,y$ in a triangle-free graph.
+Those two neighbors do not meet $x$ or $y$, by the colors around
+the mutual pair. After switching $x,y$ they still do not point
+to $z$, and $w$ no longer points to $z$ either. This violates
+indegree one unless a local move is possible.
+
+If $z\ne z'$, then $z$ is the other neighbor of $w$ of color 1.
+After switching $x,y$, the pair remains mutual and $w$ now points
+to $z$. The outgoing arc of $z$ is unchanged, since $z$ sees neither
+$x$ nor $y$. Unless a local move already works, the predecessor
+and successor of $w$ now coincide. Apply the first case to the
+mutual pair with the colors interchanged. Its switch is the inverse
+of the one just made, so it would force a local move in the original
+coloring, contradicting our assumption.
+\end{proof}
+
+\begin{lemma}\label{lem:threecycle}
+With three colors the rotation and matching searches of
+\alg{three\_cycle} suffice if the mutual search fails.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:mutual} no cycle has length two. Consecutive
+triples on a cycle have three distinct colors by uniqueness of the
+outgoing contact. Thus colors have period three. A chord from $v_i$
+to $v_j$ would force $v_j$ to have the predecessor's color at $v_i$,
+so $v_{j+1}$ would have color $f(v_i)$, contradicting uniqueness
+at $v_j$. Each vertex has exactly one external neighbor, whose
+color is that of its predecessor.
+
+Rotate any one cycle by giving each vertex its successor's old
+color. This preserves counts and propriety, including on all
+external edges. Test local moves and at most two mutual switches
+after each rotation. Take a shortest cycle $C$ and a cycle $C'$
+containing an external neighbor. If only part of $C'$ meets $C$,
+take an arc $u\to w$ of $C'$ entering that part. Rotating $C$
+changes the external contact of $w$ from the predecessor's color
+to the successor's color at $w$. Indeed at the other end the
+predecessor has color $f(w)$, so the successor has the third color.
+Thus $w$ points back to $u$ while the outgoing arc of $u$ is
+unchanged. Lemma~\ref{lem:mutual} finishes. Otherwise every vertex
+of $C'$ meets $C$, and minimality of $C$ and the unique external
+contacts give equal lengths and a perfect matching between the cycles.
+
+Index them in directed order as $v_1,\ldots,v_k$ and $w_1,\ldots,w_k$
+with $v_1w_1$ matched. Use colors modulo three with residues $1,2,3$.
+Then $f(v_i)=i$ and $f(w_i)=4-i$ modulo three, since each matching
+neighbor has the predecessor's color. If $v_2w_j$ is matched,
+$j\equiv0\pmod3$. Interchange the colors of $v_1,v_2$, change
+$w_1$ to color 1 and give $w_j,\ldots,w_k$ their successors' old
+colors, using the old $w_1$ at the end. The suffix loses a 1 and
+gains a 3, exactly offsetting the change at $w_1$.
+
+For clarity, the new colors of $w_{j-1},w_j$ are $2,3$, and those
+of $w_k,w_1,w_2$ are $3,1,2$. The two neighbors outside the
+interchanged pair on the first cycle both had color 3. The two
+changed matching pairs at $v_1,v_2$ now have colors $(2,1),(1,3)$.
+Each other shifted $w$ changes from one less than its mate's color
+to two less. Thus the coloring is proper. The vertex $w_{j-1}$
+has lost its unique neighbor of color 1 unless $j=3$, when
+$w_{j-2}=w_1$. Its mate did not change. A missing color gives the
+local move.
+
+The program tries each starting pair and both roles of the cycles.
+Consequently failure forces each matched $v_iw_j$ to imply both
+$v_{i+1}w_{j+2}$ and $v_{i+2}w_{j+1}$, with cyclic indices.
+Starting at $v_1w_1$ gives $v_2w_3$, then $v_3w_5$, but also
+$v_3w_2$. A matching then forces $k$ to divide three, giving a
+forbidden triangle.
+\end{proof}
+
+\subsubsection{Cliques of order one below the palette}
+
+Let $r\ge4$. The sets $Q_v=\{v\}\cup N^-_{D_f}(v)$ are
+$(r-1)$-cliques. Work within one component.
+
+\begin{lemma}\label{lem:overlap}
+If all distinct $(r-1)$-cliques are disjoint, a mutual switch
+permits a local move. Otherwise two distinct intersecting such
+cliques have intersection size $j$ with $r-3\le j\le2$.
+For any $(r-1)$-clique, a vertex outside it has at most one
+out-neighbor and at most two neighbors in it.
+\end{lemma}
+\begin{proof}
+In the disjoint case an arc $x\to v$ gives $Q_x=Q_v$ since
+both contain $x$. It follows that these cliques are mutual in
+both directions on every pair. Take the two neighbors $x,y$ of
+duplicated color at $v$. Both are outside $Q_v$. In $Q_x$ choose
+another vertex $x'$ with color different from $f(v)$, possible
+since $r-1\ge3$. It misses $v$, since the only neighbors outside
+$Q_v$ are $x,y$, and $y$ cannot belong to $Q_x$. Switch $x,x'$.
+Now $y$ is unique in its color at $v$. Failure of local moves would
+again force every arc to be within one of the same disjoint cliques,
+contradicting $v\to y$.
+
+For intersecting cliques their union is in the closed neighborhood
+of any common vertex, so $2r-2-j\le r+1$. If a vertex $x$ outside a
+clique points to two of its members, each other member of the clique
+points to at least one of those two. Indeed its two non-outgoing
+neighbors have the same color. The incoming clique property then
+makes $x$ adjacent to the entire clique, giving a forbidden $K_r$.
+At most one non-outgoing neighbor of $x$ lies in the clique since
+the two have the same color. This gives the two bounds, and applying
+them to a vertex in the difference gives $j\le2$.
+\end{proof}
+
+In particular for $r\ge6$ a local move or the mutual search always
+succeeds in the regular case.
+
+\subsubsection{Five colors}
+
+\begin{lemma}\label{lem:five}
+For $r=5$, a component with intersecting four-cliques is $F_1$
+or admits a local move after at most two mutual switches.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:overlap} the two cliques consist of pairs $A,B,C$
+with $A\cup B$ and $B\cup C$ complete and no edge between $A,C$.
+Each vertex of $B$ has its five neighbors here. Hence $A,C$ have
+exactly one color in common, the duplicated color at either member
+of $B$. The vertex of $A$ with that color has no incoming arc from
+$B$. Its three in-neighbors must be its partner and both outside
+neighbors. They form a clique. The outside pair is therefore joined
+completely to $A$, and the same reasoning applies at either end.
+
+To see that this continuation has no ambiguity, the two vertices
+of each middle pair have identical closed neighborhoods. The four
+other vertices there induce two disjoint edges, so none of them
+can have this same closed neighborhood. The pair is thus an entire
+equivalence class for equality of closed neighborhoods. Continuing
+one step in either direction makes the adjacent pair a middle pair
+as well. These disjoint pairs have precisely two adjacent pairs
+each, and all degrees are used. The component is a cyclic sequence
+of pairs with complete joins between consecutive pairs.
+
+Index the pairs cyclically and write $c_i$ for the unique color shared
+by pairs $i,i+2$. If the two overlaps at pair $i$ were equal,
+the vertex of that color in pair $i$ would have no incoming arc
+from either neighboring pair, contradicting indegree three.
+Thus pair $i$ has colors $\{c_{i-2},c_i\}$. Three consecutive pairs
+use exactly five colors, so $c_{i-2},\ldots,c_{i+2}$ are distinct.
+It follows that $c_{i+5}=c_i$ and the length is a multiple of five.
+Length five gives $F_1$.
+
+For length at least ten, interchange the occurrence of $c_{i-1}$
+in pair $i-1$ with $c_{i-4}$ in pair $i-2$. Also interchange the
+occurrence of $c_{i-1}$ in pair $i+1$ with $c_{i+2}$ in pair $i+2$.
+In the first switch the two other neighboring pairs are $i$ and
+$i-3$, which respectively lack $c_{i-4}$ and $c_{i-1}$. In the
+second they are $i$ and $i+3$, which respectively lack $c_{i+2}$
+and $c_{i-1}$. The displayed pair colors verify uniqueness in each
+direction, and the switches do not interfere. Pair $i$ now misses
+$c_{i-1}$ in its neighborhood, giving a local move.
+\end{proof}
+
+If the search failed throughout a five-color graph, every component
+would be $F_1$, contrary to nonrigidity by Table~\ref{tab:templates}.
+
+\subsubsection{Four colors}
+
+A path square on $t$ vertices is a sequence of distinct vertices
+with all edges at distances one and two along the sequence. Other
+edges are allowed. A bow tie consists of two triangles sharing just
+one vertex, with no further edges on their union.
+
+\begin{lemma}\label{lem:bow}
+For $r=4$, failure of the mutual search implies the presence of a
+path square on six vertices.
+\end{lemma}
+\begin{proof}
+Assume there is no such square. Lemma~\ref{lem:overlap} gives
+intersecting triangles. If no diamond occurs, two intersecting
+triangles induce a bow tie, since an extra edge between their
+noncommon vertices would give a diamond. Otherwise choose a longest
+path square $w_1,\ldots,w_t$, with $t=4$ or $5$. Its first four
+vertices induce a diamond since $K_4$ is absent. By
+Lemma~\ref{lem:overlap}, $w_1$ points to at most one of $w_2,w_3$,
+and it points to at least one since they have different colors.
+Its other outgoing arc goes to a vertex $u$ outside the diamond.
+The other in-neighbor $v$ of $u$ sees $w_1$.
+
+If $t=5$ then $w_1w_5$ is absent. Indeed, otherwise the four
+neighbors of $w_3$ induce the cycle $w_1,w_2,w_4,w_5,w_1$, with
+no diagonal by $K_4$-freeness. Some two opposite vertices have
+the same color since only three colors occur on this rim. The other
+two rim vertices each see that color twice, so each points to $w_3$.
+They are nonadjacent, contradicting the incoming clique property.
+
+Consequently $u$ is outside the whole path square. It misses $w_2$
+since otherwise it could be prepended, contradicting maximality.
+It also misses $w_3$, since for $t=4$ one may interchange the two
+middle vertices, and for $t=5$ all neighbors of $w_3$ are on the
+path. Since $w_2,w_3$ miss $u$ and $w_4$ and, if present, $w_5$
+miss $w_1$, the common neighbor $v$ of $u,w_1$ is outside as well.
+The same argument shows that $v$ misses $w_2,w_3$. Thus
+$w_1,w_2,w_3,u,v$ induce a bow tie.
+
+Label an induced bow tie $1,2,3,4,5$ with center 3 and side edges
+$12,45$. Its incoming pair at 3 is adjacent, say $1,2$. The duplicated
+color there occurs once on each side. Relabel within each side and
+rename colors so the five colors in order are $1,2,3,4,1$.
+Vertices 2 and 3 are mutual. Vertex 4 does not point to 3, so color
+3 is duplicated there and $4\to5$. The other in-neighbor 6 of 5
+sees 4 and is outside the bow tie, since 3 does not point to 5.
+Its color is 2 or 3. If it is 2, switch vertices 2 and 3 and rename
+the two colors so that vertices 3 and 6 now both have color 3.
+The pair $2,3$ remains mutual. At either end the former color of
+that end did not occur among its other neighbors.
+
+Unless a local move already works, vertices 4 and 5 each see color
+3 twice, and their remaining neighbors $u_4,u_5$ outside the six
+displayed vertices have color 2. In particular $4\to u_4$ and
+$5\to u_5$. Neither 4 nor 5 points to 6, so its two incoming
+neighbors are its other neighbors and they are adjacent. One has
+color 2, since 6 sees all three other colors. It is unique there,
+giving a mutual pair $6,u_6$. Here $u_6\ne2$ since $2\to3$, and
+$u_4,u_5\ne2$ by the induced bow tie. At least one of $u_4,u_5$
+differs from $u_6$, since otherwise $u_6$ has three incoming arcs.
+Switch $6,u_6$ and then $3,2$. The latter pair stays mutual since
+3 has its full bow tie neighborhood, 2 misses 6 by uniqueness at
+2, and 2 misses $u_6$ by color. The corresponding vertex 4 or 5
+now misses color 3. This is a local move within three switches,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+In the four-color regular case after the component and small-order
+steps, any path square on six vertices permits a descent by four
+vertices with a direct lift, even before testing mutual switches.
+\end{lemma}
+\begin{proof}
+Write the square as $a,b,c,d,e,z$. We first ensure $f(a)\ne f(z)$.
+If these colors agree, $b,c,d$ have distinct colors, each different
+from that common color, and $f(b)=f(e)$. The neighborhoods of $c,d$
+are full within the square. In particular $c\to a$ and $d\to c$.
+Vertex $a$ points to one of $b,c$ by the distinct colors and
+Lemma~\ref{lem:overlap} applied to the triangle $b,c,d$. It cannot
+point to $c$, since $d$ already does and $ad$ would complete a $K_4$.
+Thus $a\to b$. Vertex $b$ points to at least one of $c,d$.
+Rotate the triangle $a,b,c$ or the cycle $a,b,d,c$, following
+outgoing arcs. On the chosen cycle all old colors are distinct,
+and each new color had its unique neighbor at the successor.
+Thus the rotation preserves propriety and counts and separates
+the colors of $a,z$. The code tries these two rotations and accepts
+the first proper one.
+
+Delete $W=\{b,c,d,e\}$ and ensure the edge $az$ is present, obtaining
+$H$. Degrees do not increase, and both endpoints have degree at most
+three in $H$. The restriction is proper and equal or near, since
+$W$ contains a diamond and its four colors have multiplicities
+$1,1,1,1$ or $2,1,1,0$ in some order.
+
+For any coloring of $H$ write $\alpha,\beta$ for the distinct colors
+of $a,z$ and $\gamma,\delta$ for the two others. Give $b$ a color
+from $\{\beta,\gamma\}$ and $e$ one from $\{\alpha,\delta\}$.
+Each has at most one further outside neighbor besides its specified
+endpoint, so these choices are possible and distinct. The remaining
+colors go to $c,d$, which have only $a,z$, respectively, outside
+$W$. Their distinct prohibitions admit an assignment of the last two
+colors. Thus the direct lists always lift.
+
+Suppose the restriction is equal but $H$ is rigid. Consider all parts of a
+basic decomposition of $H$ lying in the original component of the
+square. Each such part is one of
+$K_4,F_2,F_3,F_4$. A regular $F_2$ has no room for an outside edge
+and cannot contain $a,z$ of degree at most three. It could not have
+lost any incidence to $W$ either, since the original degree bound
+was four. It would have been a separate component originally.
+Each of the other parts contains a $K_4$, which must use the newly
+added edge $az$ since $G$ was $K_4$-free. Hence at most one such
+part exists. In $F_3$ the clique on $0,1,2,3$ uses vertices of
+degree four. The two vertices of degree three, $6$ and $7$ in
+Table~\ref{tab:templates}, have nonadjacent neighbors $4,5$ and
+therefore lie in no $K_4$.
+Also $F_4$ is regular. Neither template can have its required
+clique through $a,z$. Thus only a single $K_4$ remains and the
+original affected component had order eight.
+
+For connected $G$ this was handled by Lemma~\ref{lem:smallshift}.
+For disconnected $G$, rigidity of $H$ forces equal counts on each
+unaffected component, since a permutation within one unequal
+component would change the totals. Those counts were unchanged by
+the rotation and deletion. Equality of the original totals therefore
+forces equality on the affected component as well. The component
+step would already have separated them. This contradiction proves
+nonrigidity whenever the restriction is equal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:imbalance}]
+Use the component and small-order steps. When $\Delta\le r$,
+first look for an $r$-clique and apply Lemma~\ref{lem:keep} if one
+is found. Otherwise test the two moves in Lemma~\ref{lem:local}.
+Their failure forces $\Delta\le r$, so we are now in the $K_r$-free
+regular case. For $r=4$ take a path square if available, using
+Lemma~\ref{lem:square}. In all remaining cases run the depth-three
+search. Failure is impossible for $r=4$ by Lemma~\ref{lem:bow}
+and for $r\ge5$ by Lemmas~\ref{lem:overlap} and~\ref{lem:five}.
+For $r=3$ finish by Lemma~\ref{lem:threecycle}.
+Every descent strictly decreases order
+and supplies the coloring of its single successor. A near coloring
+lifts through the saved records. All searches have fixed depth or
+polynomially many choices, as quantified in Section~\ref{sec:eqcost}.
+\end{proof}
+
+\section{Uniform bounds for equality algorithms}\label{sec:eqcost}
+
+Put $M=2n$ for one invocation. When $r\ge n$ the direct branch
+suffices. Otherwise $r<n$. Each component of order greater than $r$
+gets fewer padding vertices than its order. Smaller components are
+handled directly. Thus the sum of the padded orders is at most $M$.
+Padding identifiers can be reused between components, and all
+identifiers are below $M$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decision}]
+Correctness follows from Proposition~\ref{prop:test} and
+Lemma~\ref{lem:rigid}. Use an adjacency matrix and indexed flags
+for visited vertices, shore membership and survival. Building
+ordered rows, checking the Ore bound, finding components and
+testing the two exceptional types take $O(n^2)$ time. In particular,
+comparing the rows of a component of order $h$ with its two proposed
+shores costs $O(h^2)$ after the flags are initialized. Initializing
+$n$ flags even once per component costs $O(n^2)$ in total.
+
+There is at most one call to \alg{rigid}. Form its restricted
+neighbor lists in $O(n^2)$ time, rejecting any degree above $r$.
+For $r\in\{3,4,5\}$ these lists have length at most five.
+Each trial of a template image has constant cost, using the lists
+to find successors and the matrix to check at most eleven earlier
+images. The total number $T$ of trials, including failed ones, is
+\[
+ T\le 10n\sum_{i=0}^{11}5^i<2^{30}n.
+\]
+Thus the entire fixed-template phase takes $O(n)$ time and $O(n)$
+additional space. For $r>5$ it is empty.
+
+Filter the stored rows once for the surviving graph $L$.
+The intersection in \alg{clique\_candidates} costs constant time
+per missing pair. Testing all pairs takes
+$O(\sum_{v\in L}d_L(v)^2)=O(nr^2)$ time. Writing and then scanning
+at most $2n$ records of length $r$ takes $O(nr)$ time and space.
+Together with the matrix this gives $O(n^3)$ word operations and
+$O(n^2)$ words for every $r<n$. The direct branch for $r\ge n$
+only needs input validation. No step depends on hashing.
+
+For the executable bounds let $S$ count calls to
+\alg{DecisionGraph.block} and $P$ count matrix probes after input
+validation. The initial rows cost $n$ scans. A component of order
+$h$ needs at most $h+1$ scans for its exceptional type, as $r+1$
+and $2r$ are distinct. The rigidity lists need at most $n$ more.
+Each scan costs at most $n$ probes. Outside these scans, charge
+at most $\binom{n}{2}$ pairs per clique root and eleven probes
+per image trial. Thus \alg{Ledger.validate\_decision} checks the
+one-call limit and the bounds
+\[
+ T\le2^{30}n,\qquad S\le4n,\qquad
+ P\le nS+\lfloor n^3/2\rfloor+11T .\qedhere
+\]
+\end{proof}
+
+\subsection{Construction counters}
+
+Table~\ref{tab:ledger} records the event bounds for \alg{exact}.
+It calls \alg{Ledger.validate} on every normal return and before
+propagating \alg{ConstructionGap}. The bounds apply to one invocation, excluding the
+separate ledgers of its three-color children. A probe counts a
+call to \alg{Network.linked} or a probe included from a strict
+call. A scan counts a call to \alg{Network.block}, which returns
+a restricted neighborhood. Neither counter measures time directly.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Per-invocation construction bounds with $M=2n$. A switch state
+is one entry into the bounded mutual-switch search.}\label{tab:ledger}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Events & Ceiling\\
+\midrule
+Reductions, pair augmentations, strict invocations, each & $M$\\
+Insertions, three-color children, each & $M^2$\\
+Near repairs & Insertions\\
+Successful move paths & Near repairs\\
+Circuit starts, nontrivial vacancy shifts, each & $M^3$\\
+Four-color access calls, summed over the three cases & $2M^2$\\
+Cleaning exchanges & $M^4$\\
+Replacement bicliques & Cleaning exchanges\\
+Triangle removals & $M^3$\\
+Candidate edits & $64M^8$\\
+Orientation transitions & $256M^{11}$\\
+Rigidity calls & $16M^3$\\
+Template image trials & $2^{42}M^6$\\
+Component, clique and square descents together & $M$\\
+Endpoint rotations & Square descents\\
+Recolorings at ports, including path cases & Clique descents\\
+Switch states & $16M^7$\\
+Probes and scans, each & $2^{50}M^{12}$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{lemma}\label{lem:ledger}
+The construction stays within Table~\ref{tab:ledger}, including
+unsuccessful prefixes ending in \alg{ConstructionGap}.
+\end{lemma}
+\begin{proof}
+We count a failed trial as well as those giving a coloring.
+
+\paragraph{Reductions and edge searches.}
+Every reduction decreases order by $r$. The two recorded types,
+clique removals and high-degree reductions, sum to the number of
+reductions. There is at most one final base or insertion graph per
+ordinary component. The sum of their orders bounds pairing
+augmentations and strict invocations separately. The total number
+of inserted edges is at most $M^2$. Each starts at most one walk,
+one circuit and one near repair. The latter gives at most one
+successful move path, even on a restart. There are at most $M$
+nontrivial vacancy trials per repair.
+
+In \alg{circuit} there are at most $M$ branch decompositions,
+at most $M^3$ shortest-path calls for cycles and at most $M^2$
+outside path calls. A breadth-first search scans at most $M$ rows.
+A walk uses at most $M+M^2$ positions. The move search examines
+at most $M^2$ ordered pairs of classes with at most $M$ vertices
+tried per pair.
+
+\paragraph{Edits and orientations.}
+A three-class test tries at most $8M^3$ sets by the explicit
+enumeration. There are at most $M^2$ such tests per insertion
+including all vacancies and choices of the third class. Therefore
+$8M^7\le64M^8$ bounds the total number of edits. Each uses at most
+one orientation table. In the four-color procedure an insertion
+has at most two access calls, one cleaning stage sequence with
+at most $M^2$ exchanges, at most $M$ deleted triangles and one
+three-color child. Each exchange can produce at most one replacement
+biclique. The two-access case uses at most three tables.
+The three-access case uses at most $4M$ tables including repeated
+exports after matching, with at most $M$ augmentations in the
+matching. In the general search at most $M$ additional two-class
+tests occur per insertion. Thus at most
+$8M^7+M^2(5M+3)$ tables suffice. Each has at most $2M(M+1)$
+transitions, counting both orientations even for singleton
+components. This gives the stated bound on transitions.
+
+\paragraph{Compensation.}
+There are at most $M$ descents, since each removes vertices.
+Each square descent uses at most one successful endpoint rotation.
+Each clique descent contributes at most one port event, classified
+as a free change, an unbranched path avoiding the second port, a
+path reaching it or a change at a branch.
+Initial classification, selecting a
+component and testing the input to \alg{imbalance} use at most
+$M+2$ rigidity calls. At each subsequent stage allow $M$ component
+tests and $M^2$ trials for port pairs. Thus $16M^3$ calls suffice.
+The single passes above use fewer than $2^{30}M$ template trials
+per call, so their total is at most $2^{34}M^4\le2^{42}M^6$.
+A depth-three search has at most
+$1+M^2+M^4+M^6$ states. Only one terminal cycle procedure can add
+at most $M$ depth-two searches and $M$ single-state tests, one per
+cyclic starting index. These searches together use at most $16M^7$
+states. A path square is sought only at maximum degree four, with
+at most $M4^5$ sequences of length six.
+
+\paragraph{Adjacency operations.}
+Here are explicit overestimates to account also for the internal
+tests. In a rigidity call the restricted lists use at most $M$ scans.
+The fixed templates use at most $11\cdot2^{30}M$ pair probes and
+the clique list at most $M^3$ more. Thus $2^{34}M^3$ bounds either
+type of query per rigidity call. One switch state
+tests all neighborhoods and at most $M^3$ incoming pairs with at
+most two further rows per pair, within $8M^3$ queries of either
+type. An edit needs at most $3M$ rows for independence, components
+and bipartition.
+
+For the other operations one can allow $2^{16}M^6$ queries per
+insertion, reduction or compensation stage, excluding rigidity calls,
+switch states and edits just counted. To detail this allowance,
+a graph copy by rows, a component partition, a degree test, or a
+propriety check uses at most $2M$ rows each. Testing all obstructions
+of a partition takes at most $3M$ more. Charge at most $32M^2$
+queries for each of $M^2$ cleaning exchanges or port trials,
+including solo and contact scans. A port trial in compensation
+additionally has one clique scan, at most $4M^5$ queries in general
+but at most $2M^3$ for $K_{r+1}$ with degree at most $r$, since
+there is no omission. Searching for cycles and walking the hole
+fits in $16M^4$ queries, as do the move scans, non-edit tables,
+triangle selections and matching lists with a factor of $64$ in
+place of $16$. The square search including its shorter prefixes
+uses fewer than $2^{14}M^2$ queries. The remaining class, list,
+pairing and lift checks, as well as the component and order scans,
+fit in $64M^5$ per stage. Here a base case or a terminal inspection
+may be counted as a separate stage. Any of the at most $M$ strict
+calls contributes at most $512M^3$ probes. In total, for each type
+of query a bound is
+\begin{align*}
+ &16M^3\cdot 2^{34}M^3 + 16M^7\cdot 8M^3
+       +64M^8\cdot 3M\\
+ &\qquad {}+16M^2\cdot 2^{16}M^6+512M^4
+ \ \le\ 2^{50}M^{12}.
+\end{align*}
+Here $16M^2$ allows all insertions, component starts, base cases,
+descents and reverse lifts. The counts refer to the algorithm and
+its checks, excluding independent experiments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:construction}]
+In default mode classify before constructing anything. A negative
+answer follows from the clique or rigid remainder obstruction in
+Proposition~\ref{prop:test}. In reporting mode
+an exceptional component can be returned immediately. On positive
+instances build the ordinary components by Section~\ref{sec:reduce}.
+The base cases and lifts are complete there. In the remaining
+guaranteed cases apply Lemma~\ref{lem:hole} after each conflicting
+insertion and Proposition~\ref{prop:three} or~\ref{prop:four} after
+a near result. The three-color algorithm uses no four-color
+construction, so it can be completed first, including compensation.
+Combine using Proposition~\ref{prop:test} and
+Theorem~\ref{thm:imbalance}. The same argument applies to a successful
+sufficient search. Its exhaustion is separate from a negative decision.
+
+For the word bound implement subsets and maps by indexed membership,
+label and predecessor arrays. The construction code uses integer
+sets and maps with ordered choices. No expected-time hashing
+assumption is needed. Even allowing quadratic work per ordered set
+operation, each counted query, transition, state or candidate and
+its associated list processing fit in $O(M^4)$ extra work, excluding
+separately counted subprocedures. In particular the orientation
+table stores predecessor entries, and a list matching has at most
+$M$ augmentations scanning at most $M^2$ incidences each with a
+linear search sufficient to recover any old match. Graph copies
+and walk construction use the loops above. With indexed tables a
+rigidity test takes $O(M^3)$ time. These bounds and Lemma~\ref{lem:ledger} give the
+loose ceiling $O(M^{18})$ per invocation excluding children.
+At most $M^2$ children on three colors are invoked, each of order
+at most $M$ and with no further children. Thus the total is
+$O(n^{20})$.
+
+A history of at most $M$ graphs and lifts fits in $O(M^3)$ words.
+Keep one orientation table with its predecessors, one trial graph
+and the current lists. The circuit search can store $O(M^3)$ paths
+of length at most $M$. The template and switch searches have constant
+depth. At most one three-color child is active at a time, giving
+$O(n^4)$ words overall.
 \end{proof}
 
 \section{Computational verification}\label{sec:verification}
 
-The standalone program \program\ implements the construction on a simple
-undirected edge list with vertices numbered from zero. It returns labels
-starting at one. The proof above establishes the combinatorial statements
-and the bounds on the loops. The program checks individual executions,
-their counters and four polynomial inequalities by exact integer arithmetic.
+The accompanying \program\ contains the algorithms and a separate
+finite test suite. The three public entry points are \alg{equitable},
+\alg{decision} and \alg{exact}. In default mode \alg{exact} returns
+\alg{None} precisely on negative instances. With \alg{report=True}
+an exceptional component takes precedence over construction.
+The separate exception \alg{ConstructionGap} signals exhaustion of
+the additional repair search. All three require positive integral order,
+an edge iterable on vertices $0,\ldots,n-1$ and an integral palette
+in the respective range. They check endpoints against the original
+order, reject loops and repeated edges even in reverse order, and
+return colors in $[k]$ or $[r]$ when constructing a coloring.
+The strict search checks node degree sums, both crossing counts,
+potential changes, reservations, capacities and child orders. The
+equality construction checks admissibility during reduction, lifted
+partitions and the outcomes of repairs. The separate coloring checker
+tests integral labels, edges and balance including empty classes.
+The component checker compares a report with the actual components.
 
-\subsection{Polynomial checks}\label{sec:newton}
+\paragraph{Independent small-instance checks.}
+The exhaustive part visits all $33\,867$ labeled simple graphs of
+orders one through six. For each graph it runs the strict algorithm
+from $\lfloor\Theta/2\rfloor+1$ through $n+1$, and the equality
+algorithms for every eligible $r$ from 3 through $\max(3,n+1)$.
+For each $(n,r)$ the test generates restricted-growth words, naming
+classes in order of first appearance. It retains partitions with
+sizes $\lfloor n/r\rfloor$ or $\lceil n/r\rceil$, counting empty
+classes. A partition works exactly when its mask of within-class
+pairs is disjoint from the input edge mask. This oracle uses neither
+\alg{classify} nor \alg{decision}. It gives 60 negative answers and
+agrees with \alg{decision} on all $144\,721$ instances. The suite
+also checks default construction, every returned coloring and the
+exceptional component reports for all 60 negatives. The direct
+branch is tested separately with palettes $2^{1024}$ and $2^{4096}$.
 
-\begin{lemma}\label{lem:newton}
-For a polynomial $f$ with coordinate degrees at most $d_1,\ldots,d_a$,
-the values on $\prod_{j=1}^a\{0,\ldots,d_j\}$ determine its coefficients
-in the basis $\prod_j\binom{u_j}{i_j}$, $0\le i_j\le d_j$.
-If these coefficients are nonnegative, then $f$ is nonnegative on every
-nonnegative integer tuple.
-\end{lemma}
-\begin{proof}
-In one variable, the binomial polynomials of successive degrees form a
-basis. For $\Delta f(u)=f(u+1)-f(u)$, Pascal's identity gives
-$\Delta\binom{u}{i}=\binom{u}{i-1}$ for $i>0$, while constants have
-zero difference. Evaluating successive differences at zero therefore gives
-\[
-                  f(u)=\sum_{i=0}^d(\Delta^i f)(0)\binom{u}{i}.
-\]
-Apply the same identity one coordinate at a time. Each binomial factor
-is nonnegative at nonnegative integers.
-\end{proof}
+For all $141\,872$ instances with $\Delta\le r$, including
+$108\,005$ with $r\le n$, the suite compares clique lists as sets
+with exhaustive tests of $r$-subsets. In the 44 cases containing
+a $K_{r+1}$ it checks the required rejection, then takes the union
+of lists obtained by deleting each vertex of that clique in turn.
+At these orders only one such component fits, and every $r$-clique
+survives at least one deletion. All lists agree. Independently,
+the ten fixed template profiles are obtained by enumerating
+independent subsets and testing which can occur as color classes.
+These enumerations are confined to the tests.
 
-\begin{table}[htbp]
-\centering\small
-\caption{Newton coefficients checked on nonnegative integer variables.
-The coordinate order is the order in the second column.}
-\label{tab:newton}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcr@{}}
-\toprule
-Polynomial & Variables & Degree bounds & Count\\
-\midrule
-$a((km-h-g)P+kg)-hP^2-1$ & $x,y,g,v$ & $(3,2,1,1)$ & 48\\
-$km-L_0-L_1-2(k-2)$ & $i,j,u,v$ & $(1,1,1,1)$ & 16\\
-$16p^3-(2p^2+1)(3p+1)$ & $z$ & $3$ & 4\\
-$256N^7-32N^4\cdot6N^3-2N\cdot32N^3$ & $z$ & $7$ & 8\\
-\bottomrule
-\end{tabular*}
-\end{table}
+\paragraph{Branch checks.}
+At these small orders every ordinary component at equality lies in
+the singleton or pairing range after padding. Separate regressions
+start \alg{imbalance} from equal colorings and check the lifted near
+colorings. They record one component descent, six clique descents
+and one square descent. The word \texttt{0123102301231023} on
+$C_{16}^2$ forces one endpoint rotation. Each of six port outcomes
+occurs once, namely a free change, an even or odd unbranched path,
+reaching the second port and discarding the added edge, and a
+branch after an even or odd prefix.
 
-For the first row of Table~\ref{tab:newton} substitute
-\[
- a=x+2,\quad k=a+1+y,\quad m=g+2+v,\quad h=m+x,\quad P=2k-1-a .
-\]
-These substitutions cover Case 2 of Lemma~\ref{lem:independent}, since
-$x=h-m\ge0$, $a\le k-1$ and $g<t\le m-1$. The row certifies the
-strict reverse of the first inequality in \eqref{eq:forced} after
-multiplication by $P$. The subtraction of one encodes strictness over
-the integers. For the second row put
-\[
-   (q_0,q_1,f_0,f_1)=(i+1,j+1,u+1,v+1),\quad
-   k=q_0+q_1+1,\quad m=f_0+f_1,
-\]
-with $L_0,L_1$ as in \eqref{eq:need}. This checks the inequality
-in \eqref{eq:slack}.
-In the last two rows take $p=z+1$ and $N=z+1$, respectively, for
-Lemma~\ref{lem:rounds} and \eqref{eq:probebound}.
-Multiplication gives the listed coordinate degrees as upper bounds.
-The program takes forward differences along each coordinate of the
-grid, retaining the first entry at each order. All 76 coefficients
-are nonnegative.
+With one accessible class, a four-color repair makes nine exchanges
+through eight replacement bicliques and uses one three-color child.
+To exercise the general search, augment Proposition~\ref{prop:example}
+by four diamonds on consecutive groups of four vertices starting at
+$12,16,20,24$. In each group omit the last pair and assign the
+vertices in order to $S,L,X,Y$. Join 14 to $19,23,27$. The resulting
+$K_4$-free graph has $\Delta=5$, $\Theta=8$ and class sizes
+$6,8,7,7$. Repair takes one nontrivial vacancy shift and $3\,355$
+candidate edits. Both tests enter through \alg{try\_moves}.
 
-\subsection{Execution checks}
+A separate control injects \alg{ConstructionGap} after the three
+pair augmentations on a six-vertex path. It checks that the ledger
+is validated once before the same exception propagates. This tests
+the exit mechanism without assuming a genuine failure of the search.
+The branch counts are separate from the additional equality and
+four-color totals below. The former count outer calls, with separate
+ledgers for three-color children. Randomness is confined to seeded
+test inputs.
 
-The exhaustive test covers all $33\,867$ labeled simple graphs of orders
-one through six. For each graph it runs every admissible $k$ through
-$n+1$, giving $129\,067$ runs. A separate routine checks the labels,
-each edge and the class sizes. These runs use $50\,902$ shifts and
-$26\,201\,351$ probes.
+\paragraph{Recorded results.}
+The ordinary and optimized isolated interpreter runs, with warnings
+treated as errors, both exited with status zero and empty standard
+error. Their standard outputs agreed byte for byte. The common
+SHA-256 digest is
+\begin{center}
+\small\texttt{ecc6b29a2dc0075b91f8ea0b89cca6a3f361805ac240a8bad34bcb43f42fec74}
+\end{center}
+The recorded output follows. The estimates for arbitrary orders are
+proved in Sections~\ref{sec:cost} and~\ref{sec:eqcost}. These finite
+checks do not constitute formal proofs of the algorithms or of the
+external structural and existence theorems.
 
-A further 177 constructed and 300 seeded instances cover the strict
-boundary, every remainder for $2\le k\le10$, disconnected graphs,
-a $4\,097$-bit palette and incidence trees forcing a backup insertion
-and a clique restoration. The separate observed maxima over these
-477 runs are 42 nodes, 67 rounds, 64 shifts, 116 selection steps and
-$2\,999\,156$ probes.
+\noindent\begin{minipage}{\linewidth}
+\fontsize{7}{9}\selectfont
+\begin{verbatim}
+PASS
+AST eval/exec/compile/__import__ 0/0/0/0
+semantic and budget negative controls 34
+injected ConstructionGap / validated before propagation 1 1
+labeled graphs 33867 runs 129067 shifts 46663 probes 31012981
+quota instances 1164 tight-edge charge checked
+adversarial and seeded runs 531 max nodes/rounds/shifts/steps/probes 42 173 166 370 13756666
+batch moves / short exchanges / openings / peels / backups 3 13 12 158 1
+strict stress probes / rounds / full shifts / short rounds / private tests / work 49344032 6514 1159 4823 26 279776848
+equality labeled graphs / runs / CLW / tight 33867 144721 141872 16183
+equality YES / clique NO / parity NO / augmentations 144661 44 16 285956
+partition oracle / NO / disagreements 144721 60 0
+clique lists / r <= n / forbidden / disagreements 141872 108005 44 0
+rigid template profiles 10
+five-color mutual-switch search states 2
+direct tests of triple repair, circuit, imbalance, square, ports and vacancy passed
+branches component/clique/square/turn 1 6 1 1 ports free/even/odd/drop/branch-even/odd 1 1 1 1 1 1
+cleanings / replacements / vacancy shifts / edits 9 8 1 3355
+equality additional runs / seeded subset / NO / reports 943 560 70 171
+clique removals / folds / edge additions / near / paths / candidates / DP transitions 109 20 71352 9820 9811 8 364
+strict calls / circuit uses / template visits / switch trials 18 83 55144 0
+four-color near tests / seeded / constructed 7447 7444 3
+access calls by count / children / cleanings / triangles / matchings 2471 2582 2599 2471 1 4 1
+\end{verbatim}
+\end{minipage}
 
-The $1\,164$ quota tests comprise $1\,162$
-bipartite instances and two direct tests of the independent-side
-routine on stars. A separate test checks the tight-edge charge.
-The finite arithmetic loops count
-$102\,399$ parameter checks.
+\section{Limits of the equality construction and open problems}\label{sec:limits}
 
-Each of 12 negative controls is rejected for its specified reason.
-They include the deletion at the start of \secname{sec:short},
-a proposed batch of zero gain, adjacent charges, invalid colorings
-and corrupted counters. The program exhausts all assignments for
-the eight instances of Proposition~\ref{prop:sharp} with $1\le k\le4$.
-A syntax-tree audit checks the import list, dynamic calls, assertions,
-true division and noninteger numeric literals.
+The strict algorithm uses independence of all degree-at-least-$k$
+vertices and the last unit in \eqref{eq:edge}. Both can fail at
+equality. Conversely, admissibility survives deletions and the hole
+walk always repairs propriety. The remaining difficulty is to restore
+the class sizes when several classes cannot reach the vacancy.
+
+For example, in an inaccessible union $B$ of $b=r-a$ classes there
+are $bs+1$ vertices. Each meets every accessible class, so an edge
+inside $B$ loses at least $2a$ in degree sum on restriction and
+$\Theta(G[B])\le2b$. Equality can persist. In the exchange proofs
+of~\cite{WPore,PWclw}, a solo choice can require a fresh balance of
+$B-v$. A surplus exchange can require balancing a set obtained by
+removing two vertices and inserting a center. Subsequent exchanges
+can change the inaccessible set or its internal edges. The available
+path searches, matchings and bounded sequences of clique deletions
+do not by themselves bound the total number of such calls.
+
+There are two distinct counting issues. In the Ore argument~\cite{WPore}
+the incidence potential sums rational costs with denominators depending
+on local incidence parameters. A polynomial range alone gives no
+inverse-polynomial lower bound on a positive change in the sum.
+Even a bound on the number of local changes for one fixed family
+would leave the cost of its descendants. Two separate balancing calls
+at palette $r-1$ per stage already allow an exponential recursion tree
+as a function of $r$. The same issue arises in the maximum-degree
+argument even with its simpler degree estimates. This explains the
+limit of a direct running-time deduction from those proofs. It gives
+no lower bound for construction.
+
+\begin{enumerate}[label=\textbf{Problem \arabic*.},leftmargin=*]
+\item Under $\Theta(G)\le2k-1$, can one find an equitable $k$-coloring
+deterministically in $O(kn^2)$ time, matching
+KKMS~\cite[Theorem~4]{KKMS} for small palettes?
+\item Is there a uniform polynomial-time construction on all admissible
+graphs with $\Theta(G)\le2r$ for $r\ge4$, or on all admissible graphs
+with $\Delta(G)\le r$ for $r\ge5$? Theorem~\ref{thm:imbalance} and
+the transfers of Section~\ref{sec:test} would extend either construction
+to all affirmative disconnected instances in the corresponding domain.
+\end{enumerate}
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
-\setlength{\itemsep}{.48em}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.24em}
+
+\bibitem{B}
+R.~L. Brooks,
+\doi{10.1017/S030500410002168X}{On colouring the nodes of a network},
+\emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), no.~2, 194--197.
+
+\bibitem{CDKWY}
+Y. Chang, L. DeBiasio, H.~A. Kierstead, S. Wei and J. Yan,
+\href{https://arxiv.org/abs/2608.12207}{The Hajnal--Szemer\'edi theorem
+in digraphs revisited}, arXiv:2608.12207 (2026).
+
+\bibitem{CLW}
+B.-L. Chen, K.-W. Lih and P.-L. Wu,
+\doi{10.1006/eujc.1994.1047}{Equitable coloring and the maximum degree},
+\emph{European J. Combin.} \textbf{15} (1994), no.~5, 443--447.
 
 \bibitem{CLSW}
 Y. Cheng, Z. Li, W. Sun and G. Wang,
-\href{https://arxiv.org/abs/2511.03957}{A step toward Chen-Lih-Wu conjecture},
-preprint, arXiv:2511.03957 (2025).
+\href{https://arxiv.org/abs/2511.03957}{A step toward Chen--Lih--Wu conjecture},
+arXiv:2511.03957 (2025).
 
 \bibitem{DGH}
 H. Dai, L. Gan, J. Han and J. Hu,
@@ -1309,14 +3216,13 @@ research summary on L. Gan's publications page.
 \bibitem{DB}
 L. DeBiasio,
 \href{https://arxiv.org/abs/2612.15724}{A shortcut to the
-Hajnal--Szemer\'edi theorem}, preprint, arXiv:2612.15724 (\mbox{December 2026}).
+Hajnal--Szemer\'edi theorem}, arXiv:2612.15724 (2026).
 
 \bibitem{HS}
 A. Hajnal and E. Szemer\'edi,
-\href{https://old.renyi.hu/bolyai_archivum/04-2.PDF}{Proof of a
-conjecture of P. Erd\H{o}s}, in \emph{Combinatorial Theory and Its
-Applications, II} (Balatonf\"ured, 1969), Colloq. Math. Soc. J\'anos
-Bolyai \textbf{4}, North-Holland, 1970, 601--623.
+Proof of a conjecture of P. Erd\H{o}s, in \emph{Combinatorial Theory
+and Its Applications, II} (Balatonf\"ured, 1969), Colloq. Math. Soc.
+J\'anos Bolyai \textbf{4}, North-Holland, Amsterdam, 1970, 601--623.
 
 \bibitem{KKshort}
 H.~A. Kierstead and A.~V. Kostochka,
@@ -1330,6 +3236,24 @@ H.~A. Kierstead and A.~V. Kostochka,
 coloring}, \emph{J. Combin. Theory Ser.~B} \textbf{98} (2008),
 no.~1, 226--234.
 
+\bibitem{KK09}
+H.~A. Kierstead and A.~V. Kostochka,
+\emph{Ore-type versions of Brooks' theorem},
+J. Combin. Theory Ser.~B \textbf{99} (2009), no.~2, 298--305,
+\doi{10.1016/j.jctb.2008.06.007}{doi:10.1016/j.jctb.2008.06.007}.
+
+\bibitem{KK10}
+H.~A. Kierstead and A.~V. Kostochka,
+\emph{Equitable versus nearly equitable coloring and the Chen--Lih--Wu conjecture},
+Combinatorica \textbf{30} (2010), no.~2, 201--216,
+\doi{10.1007/s00493-010-2420-7}{doi:10.1007/s00493-010-2420-7}.
+
+\bibitem{KK12}
+H.~A. Kierstead and A.~V. Kostochka,
+\doi{10.1002/jgt.20630}{Every 4-colorable graph with maximum degree 4
+has an equitable 4-coloring},
+\emph{J. Graph Theory} \textbf{71} (2012), no.~1, 31--48.
+
 \bibitem{KKMS}
 H.~A. Kierstead, A.~V. Kostochka, M. Mydlarz and E. Szemer\'edi,
 \doi{10.1007/s00493-010-2483-5}{A fast algorithm for equitable coloring},
@@ -1338,7 +3262,7 @@ H.~A. Kierstead, A.~V. Kostochka, M. Mydlarz and E. Szemer\'edi,
 \bibitem{KKX}
 H.~A. Kierstead, A. Kostochka and Z. Xiang,
 \doi{10.1007/978-3-032-18810-6_12}{Results and problems on equitable
-coloring of graphs}, in \emph{Sum(m)it 280. Surveys in Extremal
+coloring of graphs}, in \emph{Sum(m)it280. Surveys in Extremal
 Combinatorics and Combinatorial Geometry}, Bolyai Soc. Math. Stud.
 \textbf{32}, Springer, 2026, 231--260.
 
@@ -1348,6 +3272,18 @@ K. Milans (presenter),
 coloring under an Ore-type condition}, REGS problem list, 2012.
 Problem of H.~A. Kierstead, A.~V. Kostochka, M. Mydlarz and
 E. Szemer\'edi.
+
+\bibitem{PWclw}
+Q. Peng and P. Wu,
+\emph{Proof of the Chen--Lih--Wu Conjecture on Equitable Coloring},
+Zenodo (2026),
+\doi{10.5281/zenodo.25111901}{doi:10.5281/zenodo.25111901}.
+
+\bibitem{WPore}
+P. Wu and Q. Peng,
+\emph{Proof of the Kierstead--Kostochka Ore-Type Equitable Coloring Conjecture},
+Zenodo (2026),
+\doi{10.5281/zenodo.25112948}{doi:10.5281/zenodo.25112948}.
 
 \end{thebibliography}
 \end{document}
