@@ -1,130 +1,142 @@
-# Cubic-Time Equitable Coloring under the Strict Ore Bound and Polynomial-Time Equality Algorithms
+# Fast Equitable Coloring under the Strict Ore Bound and Algorithms at Equality
 
-**Version 2.0.0** · December 12, 2026 · MIT
+**Version 3.0.0** · December 13, 2026 · [MIT](LICENSE)
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
+[Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Standalone implementation](verify_kkms_ore_polytime.py)
+[Paper](main.pdf) · [Manuscript source](main.tex) · [Standalone implementation and finite tests](verify_kkms_ore_polytime.py) · [Citation metadata](CITATION.cff)
 
-An equitable coloring is proper and its class sizes differ by at most one, counting empty classes. The Ore degree Θ is the maximum endpoint degree sum over the edges, or zero for an edgeless graph.
+An equitable coloring partitions a finite simple graph into independent classes whose sizes differ by at most one, counting empty classes. The Ore degree $\Theta$ is the largest sum of endpoint degrees on an edge, or zero on an edgeless graph. For order $rs$, an equal coloring has all classes of size $s$. A near coloring has one class of size $s-1$, one of size $s+1$ and all others of size $s$.
 
-| Promise on an n-vertex simple graph | Deterministic result | Word time | Words of space |
+## Deterministic guarantees
+
+Let $n$ and $m$ be the order and edge count, and $M=2n$. The table uses $1\le k<n$ or $3\le r<n$. The decision and construction results at equality include disconnected graphs. Construction includes a correct negative answer whenever no equitable coloring exists.
+
+| Hypothesis | Output | Word operations | Words of space |
 |---|---|---:|---:|
-| Θ ≤ 2k − 1, k ≥ 1 | Equitable k-coloring | O(n³) | O(n²) |
-| Θ ≤ 2r, r ≥ 3 | Exact decision | O(n³) | O(n²) |
-| Θ ≤ 6, r = 3 | Coloring or correct negative | O(n²⁰) | O(n⁴) |
-| Δ ≤ 4, r = 4 | Coloring or correct negative | O(n²⁰) | O(n⁴) |
-| Θ ≤ 2r, r ≥ 3, ordinary components reduce to Section 6 base cases | Coloring or correct negative | O(n²⁰) | O(n⁴) |
+| $\Theta\le 2k-1$ | Equitable $k$-coloring | $O(kn^2)$ | $O(n+m)$ |
+| $n=ks$, nonedge degree sums at least $2(n-k)-1$ in $J$ | $K_s$-factor of $J$ | $O(kn^2)$ | $O(n^2)$ |
+| $\Theta\le 2r$ | Exact decision | $O(n+m)$ | $O(n+m)$ |
+| $\Theta\le 2r$, equal coloring supplied | Rigidity or near coloring | $O(n^2)$ | $O(n^2)$ |
+| $r=3$, $\Theta\le 6$ | Construction | $O(n^2)$ | $O(n^2)$ |
+| $r=4$, $\Theta\le 8$ | Construction | $O(n^3)$ | $O(n^2)$ |
+| $r=5$, $\Delta\le 5$ | Construction | $O(n^4)$ | $O(n^2)$ |
+| $\Theta\le 2r$, ordinary components reduce to base cases | Construction | $O(rn^2)$ | $O(n^2)$ |
+| $\Delta\le r$ | Construction | $O(M^{18}(1+M^2)^{r-3})$ | $O(n^6)$ |
 
-The strict algorithm resolves KKMS Conjecture 5 uniformly in the palette size. For n = ks it also constructs a clique factor of order-s cliques in the complement. The last row includes inputs where every ordinary component has order at most 2r or satisfies Θ < 2r.
+The strict algorithm resolves [Kierstead, Kostochka, Mydlarz and Szemeredi, Conjecture 5](https://doi.org/10.1007/s00493-010-2483-5) with the same time bound they gave under $\Delta<k$. It stores the active padding clique once per current node. Each padding row skips its owner in that shared list. The scan cost is unchanged and the total storage is $O(n+m)$ words. Complementation costs $O(n^2)$ time and words and needs no padding. The directed OHS 1 reduction also gives a polynomial-time acyclic equitable partition, with $O(\min(k,n)n^2)$ for the undirected coloring step.
 
-## Exact decision at equality
+The word-RAM bounds use indexed rows and deterministic scans. Edge lists and adjacency lists can be checked in $O(n+m)$ time. Reading a full adjacency matrix adds $O(n^2)$ time. For promised coloring and decision inputs with palette at least $n$, distinct labels take $O(n)$ time and words with empty classes implicit. The Python edge-list routines read and validate the edges even on that branch.
 
-For every n ≥ 1 and r ≥ 3 under Θ ≤ 2r, `decision` takes deterministic O(n³) time and O(n²) words. A clique of order r + 1 forces a negative answer. Otherwise remove the t complete bipartite components of order 2r with odd shores. The answer is negative exactly when t = 1, the remaining order is divisible by r, and every proper r-coloring of the remainder has equal class sizes. The empty remainder is rigid.
+## Decision, compensation and construction
 
-Sections 8 and 10 give the algorithm and proof. A degree above r rules out rigidity. For r in {3, 4, 5}, each fixed connected template tries each surviving root once. Deletion cannot create an induced copy at a failed root. With the restricted rows available this takes O(n) time and O(n) additional space. For cliques, a vertex of degree r − 1 has only its closed neighborhood as a candidate. At degree r the omitted neighbor must belong to every missing pair in the neighborhood. Intersecting those pairs yields at most two candidates per vertex. Listing them once costs O(nr²), and scanning them for deletion costs O(nr). The decision code uses an adjacency matrix, ordered lists and indexed flags throughout.
+A component is exceptional if it is $K_{r+1}$ or a complete bipartite graph of order $2r$ with odd shores. All others are ordinary. A graph is admissible if it satisfies $\Theta\le 2r$ and has no exceptional component.
 
-Kierstead and Kostochka give the [disconnected criterion and rigidity characterization](https://doi.org/10.1016/j.jctb.2008.06.007) in Theorems 10 and 22 and Lemma 23. Their [maximum-degree classification](https://doi.org/10.1007/s00493-010-2420-7) supplies Theorem 4, Proposition 1, Lemmas 1 and 8, Corollary 3 and Figures 1–3. Section 8 proves proper r-colorability separately by low-degree deletion, Brooks' theorem and reverse greedy insertion. The negative answers require no equitable existence theorem. For positive answers beyond Theorem 1.3 we use the [main theorem of Wu and Peng, Section 1](https://doi.org/10.5281/zenodo.25112948) only for equitable colorings of ordinary components. When Δ ≤ r, [Peng and Wu, Theorem A, Section 1](https://doi.org/10.5281/zenodo.25111901) suffices. Section 9 constructs the imbalance needed for compensation.
+1. A clique of order $r+1$ rules out proper coloring. Otherwise remove all $t$ exceptional bicliques, leaving $R$.
+2. The only remaining negative case has exactly one such biclique, the order of $R$ divisible by $r$, and $R$ rigid. Rigidity means every proper $r$-coloring has equal sizes. The empty graph is rigid.
+3. An odd-shore biclique contributes a singleton, a triple and $r-2$ pairs. Two or more such components can cancel their deviations. A single one can compensate unequal totals on $R$ or a near coloring constructed from equal totals on a nonrigid $R$.
+
+Section 6 uses the [Ore rigidity theorem](https://doi.org/10.1016/j.jctb.2008.06.007) and [basic graph classification](https://doi.org/10.1007/s00493-010-2420-7) of Kierstead and Kostochka. Each fixed template tries a root once. A clique pivot either removes a whole clique or ends the test. A live minimum-degree check pays for the one possible failed pivot. General positive decisions outside the constructive domains use the [Wu and Peng Ore existence theorem](https://doi.org/10.5281/zenodo.25116096). At maximum degree at most $r$, the [Peng and Wu existence theorem](https://doi.org/10.5281/zenodo.25116079) also suffices. Section 9 constructs the ordinary colorings in this range without an equitable existence oracle.
+
+Section 7 starts with a supplied equal coloring. Section 8 starts from the graph alone. Its reduction chain uses the first eligible high vertex or clique and stops at order $r$, order $2r$ or a strict Ore bound. In particular the reduction guarantee covers graphs in which each ordinary component has order at most $2r$ or Ore degree below $2r$. The implementation continues on supported residual instances.
+
+Section 9 gives $O_r(n^{2r+12})$ time for each fixed palette under $\Delta\le r$, and also $n^{O(1+s\log r)}$ for connected admissible inputs with $s=\lceil n/r\rceil\ge2$ under this bound. Deterministic polynomial-time construction with exponent independent of $r$ (uniformly across arbitrary palettes, in particular $r=\Theta(n)$) remains open under the Ore bound from $r=5$ and under the maximum-degree bound from $r=6$.
+
+For the single-hole walk, [Kostochka and Nakprasit, Theorem 2](https://doi.org/10.1016/j.tcs.2005.09.031) gives the prescribed count extension under the maximum-degree hypothesis. Section 8.4 treats conflicting edge insertions under the Ore bound and sums the work over the insertion sequence. The local exchanges in Sections 8.5, 8.9, 8.11 and 8.12 adapt [Peng and Wu, Lemmas 2.1, 2.2, 3.2 and 3.3](https://doi.org/10.5281/zenodo.24989368).
 
 ## Python interface
 
-Use Python 3 and the standard library. Supply a positive integer order, one pair of distinct integer endpoints per edge on vertices `0, ..., n-1`, and an integer palette in the stated range. The solvers reject repeated undirected edges. Returned label lists follow vertex order and use labels starting at 1. Palettes at least n use distinct labels with empty classes implicit.
-
-```python
-from verify_kkms_ore_polytime import (
-    Counts, Ledger, equitable, decision, exact,
-    verify_classes, verify_obstruction,
-)
-
-edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)]
-counts = Counts()
-colors = equitable(6, edges, 3, counts=counts)
-verify_classes(6, edges, 3, colors)
-
-# A single odd-shore biclique fails. Two copies compensate.
-star = [(0, v) for v in range(1, 6)]
-both = star + [(u + 6, v + 6) for u, v in star]
-print(decision(6, star, 3), decision(12, both, 3))  # False True
-ledger = Ledger()
-colors = exact(12, both, 3, log=ledger)
-verify_classes(12, both, 3, colors)
-tag = exact(12, both, 3, report=True)
-verify_obstruction(12, both, 3, tag)
-```
+Use Python 3 and the standard library. Give one pair of distinct integer endpoints per undirected edge. Reversed duplicates are rejected. Vertices and colors are **zero-based**. Label vectors follow vertex order. Add one to a returned color for the paper's $[k]$ or $[r]$ convention.
 
 | Entry point | Contract |
 |---|---|
-| `equitable(n, edges, k, counts=None)` | Returns labels under the strict promise. |
-| `decision(n, edges, r, log=None)` | Returns a Boolean on the entire equality domain in deterministic cubic time and quadratic space. |
-| `exact(n, edges, r, report=False, log=None)` | Returns labels or `None` for a true negative. Outside the guaranteed domains an affirmative instance can raise `ConstructionGap` when the sufficient repair search is exhausted. |
-| `exact(..., report=True)` | Returns an exceptional component when present, as `("clique", vertices)` or `("odd", shore1, shore2)`. Otherwise construction has the same scope. A biclique report alone can occur on a colorable graph. |
+| `strict(n, edges, k)` | Returns equitable labels under the strict promise. |
+| `decision(n, e, r)` | Returns a Boolean on the whole equality domain. |
+| `compensate(g, f, r)` | Takes adjacency rows and a proper equal label vector. Returns near labels, or `None` if rigid. Build the rows with `rows(n, edges)`. |
+| `exact(n, edges, r)` | Returns equitable labels or `None` on a negative decision. |
+| `factor(n, e, k)` | Takes edges of $J$ and the number of cliques. Returns a list of vertex sets. Requires positive $n$, $k$ dividing $n$ and the stated nonedge bound. |
+| `OutOfDomain` | A positive decision reached an unsupported residual graph during construction. |
+| `Rejected` | An explicit input, certificate, invariant or budget check failed. |
 
-Use a fresh `Counts()` for each strict call and a fresh `Ledger()` for each equality call if recording events. `Rejected` signals a failed input, certificate, invariant or budget check. Preserve the edge list for separate certificate checks if the solver consumes a one-shot iterable.
+The optional component report of Theorem 1.7 can be obtained from the component scan. `classify(g, r)` returns ordinary components and pairs of odd shores, or `(None, [])` for a forbidden clique. To list that clique, select a component of size $r+1$ with all degrees $r$ from `comps(g, range(len(g)))`. A single biclique report alone does not certify failure.
+
+```python
+from verify_kkms_ore_polytime import (
+    OutOfDomain, Rejected, compensate, decision, exact, factor, rows, strict,
+)
+
+cycle = [(i, (i + 1) % 6) for i in range(6)]
+labels = strict(6, cycle, 3)
+near = compensate(rows(6, cycle), labels, 3)
+complete = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+pairs = factor(6, complete, 3)
+
+star = [(0, i) for i in range(1, 6)]
+both = star + [(u + 6, v + 6) for u, v in star]
+print(decision(6, star, 3), decision(12, both, 3))  # False True
+print(exact(6, star, 3))                           # None
+labels = exact(12, both, 3)
+```
 
 ## Reproduction
 
-Run both commands from this directory. No packages or data files are required.
+Run both commands from this directory with each interpreter, Python 3.13.5 and 3.12.14. No third-party packages or external data are needed.
 
 ```sh
 OMP_NUM_THREADS=1 python3 -W error -I -B verify_kkms_ore_polytime.py
 OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_kkms_ore_polytime.py
 ```
 
-The recorded runs both exited 0 with empty stderr and byte-identical stdout. The SHA-256 of stdout was `ecc6b29a2dc0075b91f8ea0b89cca6a3f361805ac240a8bad34bcb43f42fec74`.
+All four recorded runs exited 0 with zero stderr bytes and byte-identical JSON on stdout. The result had `status: "PASS"` and `ast_audit: [0, 0, 0, 0]`. The four counts cover `assert` statements, true division, floating-point or complex literals, and calls named `float`, `complex`, `eval`, `exec`, `compile` or `__import__`. The largest resident sizes observed in the two modes were 72.53 MiB on 3.13.5 and 80.31 MiB on 3.12.14. These figures describe whole interpreter runs in the test environment and do not measure the word-RAM space bound.
 
-The sweep covers every labeled simple graph of orders 1 through 6. Strict palettes range from ⌊Θ/2⌋ + 1 through n + 1. Equality palettes run from 3 through max(3, n + 1) subject to Θ ≤ 2r. At these orders the ordinary components need only the singleton or pairing base cases.
-
-- An independent restricted-growth enumeration precomputes all balanced partitions up to permutation of the colors. A partition is proper exactly when its within-class pairs avoid the input edges. This test calls neither `classify` nor `decision`. It agreed with `decision` on all 144,721 instances, including all 60 negatives. The suite also checked their component reports.
-- The clique test compared the candidate sets with brute-force r-subsets on all 141,872 cases with Δ ≤ r, including 108,005 with r ≤ n. In 44 cases a forbidden clique of order r + 1 triggered the required rejection. Taking the union over single-vertex deletions from that clique recovers all r-cliques. There were zero disagreements. The ten fixed template profiles use independent-set masks only in the tests.
-- Starting from equal colorings, `imbalance` completed one component descent, six clique descents and one square descent. The word `0123102301231023` on the square of the 16-cycle forced one endpoint rotation. Each port outcome occurred once, covering a free recoloring, even and odd paths, reaching the second port and dropping the added edge, and branching after even and odd prefixes. Every lifted near coloring was checked.
-- Two regressions enter through `try_moves`. With one accessible class, nine exchanges reached eight replacement bicliques and used one three-color child. Adding four diamonds and edges (14,19), (14,23), (14,27) to the twelve-vertex example gave a 28-vertex graph with Δ = 5 and Θ = 8. The generic search repaired it with one vacancy shift and 3,355 candidate edits.
-- A control injected `ConstructionGap` after three pair augmentations on a six-vertex path. It observed one successful ledger validation before the same exception propagated. This checks the exit path and supplies no example of natural exhaustion.
-
-| Counter group | Scope |
+| SHA-256 input | Digest |
 |---|---|
-| Strict | `Counts.validate` uses padded order N. Private tests, probes and weighted event charges have ceilings 24N³, 512N³ and 1024N³. Section 5 bounds the remaining word operations separately. The displayed maxima are coordinatewise. |
-| Decision | `Ledger.validate_decision` checks at most one rigidity call, T ≤ 2³⁰n template trials, S ≤ 4n row scans and P ≤ nS + ⌊n³/2⌋ + 11T probes. |
-| Construction | `Ledger.validate` uses M = 2n, including on `ConstructionGap`. Additional runs count outer calls. Three-color children validate their own ledgers. The branch regressions are reported separately. |
-| Four-color near tests | Access counts correspond to one, two and three accessible classes. A repair can restart with increased access. |
+| `verify_kkms_ore_polytime.py` (4,856 lines, 173,753 bytes) | `9093ff04886f50b81eafa578a19e264fff8823c4bd7ce80ecbe64187a4e1c9ba` |
+| [Raw JSON stdout](verification.json) (10,017 bytes, including the final newline) | `31fe35211a7f79ca586ed8c40efcaa7721e905f01193b55c44c7b899d4356648` |
 
-### Recorded counter report
+### Recorded checks
 
-```text
-PASS
-AST eval/exec/compile/__import__ 0/0/0/0
-semantic and budget negative controls 34
-injected ConstructionGap / validated before propagation 1 1
-labeled graphs 33867 runs 129067 shifts 46663 probes 31012981
-quota instances 1164 tight-edge charge checked
-adversarial and seeded runs 531 max nodes/rounds/shifts/steps/probes 42 173 166 370 13756666
-batch moves / short exchanges / openings / peels / backups 3 13 12 158 1
-strict stress probes / rounds / full shifts / short rounds / private tests / work 49344032 6514 1159 4823 26 279776848
-equality labeled graphs / runs / CLW / tight 33867 144721 141872 16183
-equality YES / clique NO / parity NO / augmentations 144661 44 16 285956
-partition oracle / NO / disagreements 144721 60 0
-clique lists / r <= n / forbidden / disagreements 141872 108005 44 0
-rigid template profiles 10
-five-color mutual-switch search states 2
-direct tests of triple repair, circuit, imbalance, square, ports and vacancy passed
-branches component/clique/square/turn 1 6 1 1 ports free/even/odd/drop/branch-even/odd 1 1 1 1 1 1
-cleanings / replacements / vacancy shifts / edits 9 8 1 3355
-equality additional runs / seeded subset / NO / reports 943 560 70 171
-clique removals / folds / edge additions / near / paths / candidates / DP transitions 109 20 71352 9820 9811 8 364
-strict calls / circuit uses / template visits / switch trials 18 83 55144 0
-four-color near tests / seeded / constructed 7447 7444 3
-access calls by count / children / cleanings / triangles / matchings 2471 2582 2599 2471 1 4 1
+| Test family | Coverage |
+|---|---:|
+| All labeled graphs of orders 1 through 6 | 33,867 |
+| Strict runs on those graphs | 129,067 |
+| Active subsets of a padding clique of order 0 through 8 | 511 |
+| Equality runs with an independent partition oracle | 144,721, including 60 negatives and 0 disagreements |
+| Independent compensation comparisons | 47,167 |
+| Rooted clique checks against exhaustive omissions | 661,978 |
+| Nonclique templates and single-edge deletions | 10 and 168 |
+| Additional strict and equality stress inputs | 1,068 and 993 |
+| Complement factors and direct compensation cases | 40 and 20 |
+| Three-color near states in the specified six-vertex family | 1,008 |
+| Four-color near states | 34,552, including 5,364 with maximum degree five |
+| Five-color tests | 2,400 seeded near states, 5 special cases and 120 construction inputs |
+| Dense maximum-degree constructions, $r=3,\ldots,9$ | 506 |
+| Planted near states at the same palettes | 350 (20, 30, 40, 50, 60, 70, 80) |
+| Additional `exact` constructions at $r=6,7$ | 4, including disconnected compensation at seven |
+| Vacancy shifts in Lemma 9.7 | 14 (12 new short class, 1 intermediate class, 1 retained contact case) |
+| Integer descent identity checks | 2,560 |
+| Negative controls | 31 |
+
+The small sweep uses strict palettes from $\lfloor\Theta/2\rfloor+1$ through $n+1$ and eligible equality palettes from 3 through $\max(3,n+1)$. Restricted-growth words enumerate balanced partitions independently of the decision procedure. The rooted clique tests compare the chosen omissions in order. The four further maximum-degree examples include two modified bicliques, a six-regular bipartite circulant on 18 vertices and one $K_{7,7}$ together with a seven-regular bipartite circulant on 28 vertices. Two controls check `OutOfDomain` on positive Ore inputs at five and six colors.
+
+### What the padding test checks
+
+For every subset of the dummy vertices of a clique of order zero through eight, `padding_test` compares the implicit rows to those of an explicit induced graph, including the row lengths, order and inactive vertices. It also checks that every active dummy row uses the same backing tuple. The witness graphs have a fixed three-vertex path as their original part.
+
+### What the shift tests check
+
+After shifting the vacancy, `finish_after_shift` inspects all payer contacts in the current partition. If a payer misses a class, it recomputes a route to the vacancy, inserts the payer and balances the remaining side. The check runs before making a new helper or retesting the old root. The group check also requires the contacts assumed by the counting argument.
+
+The 30-vertex case moves vertex 4 out of a class and makes that class available to vertex 19. In a 35-vertex case the same payer still sees the new short class but loses its sole contact in an intermediate class. A third case keeps the contacts and must continue to the two-color search. Eleven further cases use $2\le b\le12$ inaccessible colors. All fourteen call the near-coloring repair directly. They do not establish that the top-level insertion order produces those exact states. The suite does not enumerate all possible deletion histories, prescribed replays or collisions between requests.
+
+The JSON separates test counts, calls, cumulative counters, per-call maxima and maximum-degree experiments. Selected counters include 1,135,477 strict candidate pops and 6,623 clique descents in compensation. These are finite checks of answers, witnesses and selected loop bounds. The all-orders proofs and word-RAM costs are in the manuscript.
+
+### Comparing the two storage schemes
+
+The separate [padding comparison](compare_padding.py) loads two independent copies of the solver and substitutes explicit clique rows for the shared rows in one copy. All coloring decisions use the same algorithm and scan order. The comparison checks the entire label vector and independently checks the label range, edge constraints and class sizes. The explicit reference is used only for testing.
+
+```sh
+python3 -I -B -W error compare_padding.py
 ```
 
-These are finite checks. The all-orders correctness and complexity arguments are in the manuscript. The general construction problem at equality remains open for r ≥ 4 under the Ore promise and r ≥ 5 under the maximum-degree promise.
-
-## Public files
-
-| File | Contents |
-|---|---|
-| [main.pdf](main.pdf) | Manuscript |
-| [main.tex](main.tex) | Editable manuscript source |
-| [verify_kkms_ore_polytime.py](verify_kkms_ore_polytime.py) | Algorithms, validators and finite suite |
-| [README.md](README.md) | Usage and reproduction |
-| [CITATION.cff](CITATION.cff) | Citation metadata |
-| [.zenodo.json](.zenodo.json) | Deposit metadata |
-| [LICENSE](LICENSE) | MIT license |
+[Recorded result](padding_comparison.json) from Python 3.13.5 and Python 3.12.14 with optimization enabled on the latter. Both returned byte-identical output. The 129,343 comparisons comprise the 129,067 strict runs on orders one through six, 240 seeded cases of orders 7 through 65, and 36 edgeless graphs or paths with $n=ks+1$, $s\in\{1,2,3\}$ and $k\in\{4,12,30,64,128,256\}$. There were 55,479 calls with nonempty padding, including 33,246 with $k-1$ padding vertices. These counts overlap the main suite. The general space proof is in Section 5.2 and the proof of Theorem 1.1.
