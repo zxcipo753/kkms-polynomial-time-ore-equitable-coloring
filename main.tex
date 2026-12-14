@@ -36,29 +36,32 @@
 
 \title{\bfseries Fast Equitable Coloring under the Strict Ore Bound and Algorithms at Equality}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 13, 2026}
+\date{December 14, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-If every edge has degree sum below $2k$, we find an equitable
-$k$-coloring in deterministic $O(kn^2)$ time using $O(n+m)$ words.
-This settles a conjecture of Kierstead, Kostochka, Mydlarz and
-Szemer\'edi, matching their time bound for $\Delta<k$. We complete
-one class across a cut before recursing on disjoint subgraphs.
-When one side is smaller than a class, we bound the cost of its
-exchanges over the whole recursion tree.
+We construct an equitable $k$-coloring in deterministic $O(kn^2)$
+time and $O(n+m)$ words if every edge has degree sum less than $2k$.
+This proves a conjecture of Kierstead, Kostochka, Mydlarz and
+Szemer\'edi. We complete a single class across a cut before recursing
+on disjoint subgraphs. An independent set of high-degree vertices
+controls the work at cuts with one side shorter than a class.
 
-For degree sums at most $2r$, $r\ge3$, we decide equitable
-$r$-colorability in linear time using Kierstead and Kostochka's
-rigidity theorem and Wu and Peng's existence theorem. Given an equal
-coloring, we either create a unit imbalance or certify rigidity in
-$O(n^2)$ time. This lets us balance components against one another.
-Construction takes
-quadratic time for three colors and cubic time for four under the
-Ore bound, and quartic time for five under $\Delta\le5$. Under
-$\Delta\le r$ we obtain a polynomial algorithm for each fixed $r$
-by postponing recursive coloring until a successful exchange is known.
+At degree sum at most $2r$, $r\ge3$, we give a linear-time decision
+algorithm using the rigidity theorem of Kierstead and Kostochka and
+the existence theorem of Wu and Peng. From an equal coloring we can
+create a unit imbalance or certify rigidity in quadratic time.
+Construction from scratch takes quadratic time for three colors,
+cubic time for four, and quartic time for five if $\Delta\le5$.
+For $\Delta\le r$ it takes polynomial time for every fixed $r$.
+
+For arbitrary $r\ge3$, let $h$ count vertices of degree at least $r/16$.
+We construct a coloring or decide nonexistence in linear time
+for $n\le2r+1$. For $n>2r+1$ and $h<n/16$ we take $O(n+m+rh^2)$
+time, or linear time if also $h\le r$.
+After coloring the high-degree vertices we finish in linear time
+by using each displaced vertex only once.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -114,21 +117,26 @@ takes $O(n^2)$ time and space.
 \end{proof}
 
 \begin{corollary}[Directed Ore condition OHS~1]\label{cor:digraph}
-Let $D$ be a loopless digraph on $n$ vertices, $k\ge2$, and put
+Let $D$ be a loopless digraph on $n\ge1$ vertices, with at most one
+arc per ordered pair. Opposite arcs are allowed. Let $k\ge2$ and put
 $\mu(v)=\min\{d_D^+(v),d_D^-(v)\}$. If $\mu(x)+\mu(y)<2k$ on every
 arc $xy$, an equitable partition into $k$ acyclic induced subdigraphs
-can be found deterministically in polynomial time. The equitable coloring step takes
-$O(\min\{k,n\}n^2)$ time.
+can be found deterministically in $O(\min\{k,n\}n^2)$ time.
 \end{corollary}
 \begin{proof}
 Use the reduction of Chang et al.~\cite[Lemma~2.2 and Theorem~1.6]{CDKWY}.
-Start with any vertex order. If more than $\mu(v)$ backward arcs meet
-$v$, move it to the better end. Placing it first leaves $d_D^-(v)$
-such arcs and placing it last leaves $d_D^+(v)$, with all other arcs
-unchanged. Each move strictly decreases the total, so at most $|E(D)|$
-moves suffice. The backward arcs form a feedback arc set whose underlying
-simple graph has degrees at most $\mu(v)$. Apply Theorem~\ref{thm:main}
-to this graph. Within each color class all arcs go forward.
+For $k\ge n$ take singletons and empty classes. Otherwise put vertices
+with $d^-\le d^+$ first, followed by the others. Charge a backward
+arc to its head in the first group or, if its head is in the second
+group, to its tail there. There are at most $\sum_v\mu(v)<2kn$
+such arcs. If more than $\mu(v)$ backward arcs meet $v$, move it to
+the better end. Placing it first leaves $d_D^-(v)$ such arcs and
+placing it last leaves $d_D^+(v)$, with all other arcs unchanged.
+Each move decreases the total and takes $O(n)$ time by updating the
+positions and incident counts and scanning for the next violation.
+The underlying simple graph of the final backward arcs has degrees
+at most $\mu(v)$. Apply Theorem~\ref{thm:main}. Within each class
+all arcs go forward.
 \end{proof}
 
 \begin{proposition}[Sharpness]\label{prop:sharp}
@@ -180,7 +188,7 @@ existence oracle.
 \begin{theorem}[Quadratic-time compensation from an equal coloring]\label{thm:imbalance}
 Let $n\ge1$, $r\ge3$, $r\mid n$ and $\Theta(G)\le2r$. Given any
 equal $r$-coloring, a deterministic algorithm certifies rigidity or
-constructs a near $r$-coloring in $O(n^2)$ time and $O(n^2)$ words,
+constructs a near $r$-coloring in $O(n^2)$ time and $O(n+m)$ words,
 uniformly in $r$.
 \end{theorem}
 
@@ -211,13 +219,31 @@ a deterministic algorithm constructs an equitable $r$-coloring or
 correctly answers no, including on disconnected graphs with odd-shore
 $K_{r,r}$ components. For $r<n$ and $M=2n$ it uses
 \[
-    O\bigl(M^{18}(1+M^2)^{r-3}\bigr)
+    O\bigl(M^{18}(1+rM)^{r-3}\bigr)
     \quad\text{word operations and}\quad O(n^6)\quad\text{words},
 \]
 with absolute implicit constants. In particular the time is
-$O_r(n^{2r+12})$ for each fixed $r$. For $r\ge n$ the promised case
+$O_r(n^{r+15})$ for each fixed $r$. For $r\ge n$ the promised case
 takes $O(n)$ time and words. On connected admissible inputs with
 $s=\lceil n/r\rceil\ge2$ the time is also $n^{O(1+s\log r)}$.
+\end{theorem}
+
+The next result starts by allowing one extra color. It requires
+neither a fixed clique bound nor an equitable coloring theorem
+at equality.
+
+\begin{theorem}[Few vertices of large degree]\label{thm:tail}
+Let $r\ge3$, $n\ge1$ and $\Theta(G)\le2r$. Put
+$h=|\{v:16d_G(v)\ge r\}|$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $n\le2r+1$, one can construct an equitable $r$-coloring
+or correctly answer no in $O(n+m)$ time.
+\item If $n>2r$ and $h<n/16$, the only obstruction is a
+$K_{r+1}$ component. Construction or rejection takes
+$O(n+m+rh^2)$ time, improving to $O(n+m)$ for $h\le r$.
+\end{enumerate}
+Both algorithms are deterministic and use $O(n+m)$ words.
+In particular $m<rn/512$ suffices for an $O(n+m^2/r)$ algorithm.
 \end{theorem}
 
 \begin{table}[htbp]
@@ -233,12 +259,14 @@ Hypothesis & Task & Word time & Words\\
 $\Theta<2k$ & Coloring & $O(kn^2)$ & $O(n+m)$\\
 Corollary~\ref{cor:factor} & Clique factor & $O(kn^2)$ & $O(n^2)$\\
 $\Theta\le2r$ & Decision & $O(n+m)$ & $O(n+m)$\\
-$\Theta\le2r$, equal input & Compensation & $O(n^2)$ & $O(n^2)$\\
+$\Theta\le2r$, equal input & Compensation & $O(n^2)$ & $O(n+m)$\\
 $\Theta\le6$, $r=3$ & Construction & $O(n^2)$ & $O(n^2)$\\
 $\Theta\le8$, $r=4$ & Construction & $O(n^3)$ & $O(n^2)$\\
 $\Delta\le5$, $r=5$ & Construction & $O(n^4)$ & $O(n^2)$\\
 Theorem~\ref{thm:construction}(iv) & Construction & $O(rn^2)$ & $O(n^2)$\\
-$\Delta\le r$ & Construction & $O(M^{18}(1+M^2)^{r-3})$ & $O(n^6)$\\
+$\Delta\le r$ & Construction & $O(M^{18}(1+rM)^{r-3})$ & $O(n^6)$\\
+$\Theta\le2r$, $n\le2r+1$ & Construction & $O(n+m)$ & $O(n+m)$\\
+$\Theta\le2r$, $h<n/16$ & Construction & $O(n+m+rh^2)$ & $O(n+m)$\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -296,7 +324,28 @@ complement they construct clique factors with the clique order bounded
 in terms of $c$. Dai, Gan, Han and Hu~\cite{DGH} describe a related
 parameterized algorithm for $k=\lceil n/r\rceil$ with $r\ge3$ fixed,
 large $n$, and an additive parameter in the Ore bound.
-Our exponent is independent of both $k$ and the clique order.
+The exponent in Theorem~\ref{thm:main} is independent of both $k$
+and the clique order.
+
+Subsequent work of Wu and Peng~\cite[Theorems~1, 2 and~3A]{WPfast}
+gives a subcubic algorithm for $\Delta<k$, an $O(n+m^2/k)$
+algorithm for the full strict range, and a subcubic bound for
+$2k<n\le3k$ under that same strict hypothesis.
+Their bounded-clique algorithm~\cite[Theorems~1.1 and~1.2]{WPbounded}
+has a uniform polynomial bound for $\Delta\le r$ at fixed clique
+number and an Ore extension under an additional independent-set
+condition. These results use the constructions below.
+We use neither as a black box.
+
+Kostochka and Nakprasit~\cite[Theorem~1]{KN} proved existence
+under $\Delta\le r$, $m\le rn/5$ and $r,n\ge46$ in the absence
+of $K_{r+1}$. Theorem~\ref{thm:tail} allows degrees above $r$ but
+requires few vertices above a smaller threshold. It combines their
+idea of removing one color~\cite[Corollary~2]{KN} with the
+high-degree initialization of~\cite[Theorem~2B]{WPfast}.
+The point is that a rough upper bound on each initial class size
+suffices. Once direct placement fails, a fixed supply of vertices
+in full classes pays for all remaining placements.
 
 The strict construction starts with DeBiasio's cut proof of the
 maximum-degree theorem~\cite[Lemma~2.1 and Proposition~A.1]{DB}. It finishes
@@ -1427,8 +1476,7 @@ of any equitable existence theorem.
 \paragraph{Equitable colorability.}
 The main theorem of Wu and Peng~\cite[Section~1]{WPore} gives
 equitable $r$-colorings of ordinary components. We use this input
-only for positive decisions beyond Theorems~\ref{thm:construction}
-and~\ref{thm:fixed}. For $\Delta\le r$ the connected assertion
+only for positive decisions outside our constructive cases. For $\Delta\le r$ the connected assertion
 of Peng and Wu~\cite[Theorem~A]{PWclw} would also suffice. The
 construction in Section~\ref{sec:fixed} starts with an empty edge set
 and needs neither assertion. The negative decisions use neither.
@@ -1459,7 +1507,8 @@ Conjecture~8 for connected graphs of order at most $n$ with
 $\Theta\le2r$. For an $r$-colorable graph of order $n$ under this
 bound, they characterize failure by $r\mid n$ and the presence
 of an odd-shore biclique whose deletion leaves an $r$-decomposable
-graph. The connected hypothesis follows from~\cite{WPore}.
+graph. Wu and Peng~\cite[Section~1]{WPore} prove the connected
+hypothesis and state the resulting disconnected characterization.
 We give the transfer argument below so that only the ordinary
 components of the given input need equitable colorings.
 
@@ -1722,8 +1771,8 @@ the unused color. Row scans suffice.
 \end{proof}
 
 \begin{lemma}[Preserving nonrigidity]\label{lem:keep}
-At a nonrigid stage with the current equal coloring $f$, suppose
-$\Delta\le r$ and $Q$ is an $r$-clique. In one descent we
+Suppose $G$ is nonrigid with a given equal $r$-coloring $f$,
+$\Delta\le r$ and an $r$-clique $Q$. In one descent we
 can obtain a near coloring or pass to an equal coloring of a smaller
 nonrigid graph with a direct lift. At most two port trials suffice
 for $r\ge6$, and at most $\binom r2$ for $3\le r\le5$.
@@ -2195,11 +2244,16 @@ indicated searches. The terminal two-cycle calculation, even
 rescanning both cycles for every starting pair, costs $O(n^2)$
 once. Save removed identifiers, boundary incidences and the lift
 type. Keep only a current graph and one trial graph. All restorations
-cost $O(nr)$ by Lemma~\ref{lem:dense}. Thus $O(n^2)$ time and words
-suffice, including validation of the supplied and returned colorings.
+cost $O(nr)$ by Lemma~\ref{lem:dense}. This gives $O(n^2)$ time.
+For space, first validate $f$ and use a single row and an array of
+$r$ marks to take move (a) if any vertex has degree below $r-1$.
+Otherwise $nr\le 2m+n$ already on the input. Store rows and color
+histograms in $O(nr)$ words, reusing them from stage to stage.
+A lift records $O(r)$ incidences, and the $O(r^2)$ matching
+workspace is reusable. Thus $O(n+m)$ words suffice throughout.
 \end{proof}
 
-\section{Reductions, edge insertion and low-degree constructions at equality}\label{sec:reduce}
+\section[Reductions, edge insertion and low-degree constructions at equality]{Reductions, edge insertion and\\low-degree constructions at equality}\label{sec:reduce}
 
 We construct the colorings of the ordinary components required by
 Proposition~\ref{prop:test}. Each reduction removes exactly one
@@ -2232,46 +2286,71 @@ For definiteness choose the first eligible vertex, edge or list in
 the scans below. The reduction domain in Theorem~\ref{thm:construction}
 uses this procedure, with no search over histories.
 
-\subsection{Short augmentations at order twice the palette}
+\subsection{Pairs and singletons}
 
 \begin{lemma}\label{lem:pair}
-On an admissible graph of order $2r$ one can construct an equal
-coloring by $r$ augmentations in the complement, each of length at
-most five.
+On an admissible graph with $r<n\le2r$ one can find an equitable
+$r$-coloring in $O(n+m)$ time and words. The matching in the
+complement uses $n-r$ augmentations of length at most five.
 \end{lemma}
 \begin{proof}
-On a nonedge $xy$ of the complement $J$ we have
-$d_J(x)+d_J(y)=2(2r-1)-d_G(x)-d_G(y)\ge2r-2$.
-Grow a matching, first using an edge between unmatched vertices if
-one exists. Otherwise take any two unmatched vertices $x,y$. Try all
-alternating paths $x,u,u',y$ with $uu'$ matched, in both orientations.
-If none works, each matched edge receives at most two incidences
-from $x,y$ together. All unmatched vertices are independent, so
+We need $n-r$ disjoint pairs in $J=\overline G$. Use the greedy
+scan and length-three augmentations of the strict case
+\cite[Proposition~P]{WPfast}. We give the details because at
+equality the last augmentation may need two matched edges.
+
+Take the first vertex of a list of unprocessed vertices and pair it
+with its first available nonneighbor in $G$. Remove the pair or put
+the first vertex aside unmatched if the scan fails. Stop on reaching
+the target size or exhausting the list. In the latter case the set
+$P$ of unmatched vertices is independent in $J$ and will only shrink.
+
+With $j<n-r$ pairs take any $x,y\in P$, $x\ne y$.
+Look for a matched edge whose orientation $uv$ permits replacement
+by $xu,vy$ in $J$. If none exists, every matched edge receives
+at most two incidences from $x,y$ together. Thus
 \[
-        2r-2\le d_J(x)+d_J(y)\le 2|\text{matching}|\le2r-2 .
+       2(n-r)-2\le d_J(x)+d_J(y)\le2j\le 2(n-r)-2 .
 \]
-Only $x,y$ remain unmatched, and every matched pair receives exactly
-two incidences.
+Only one augmentation remains and each pair receives exactly two
+incidences. The ends of each matched edge either both see only $x$,
+both see only $y$, or one sees both and the other neither.
 
-Partition the matched vertices into $A,B,C,D$ according as they see
-only $x$, only $y$, both or neither. Absence of a length-three
-augmentation forces the matching to pair $A$ internally, $B$ internally
-and $C$ with $D$. Any edge $uv$ from $A\cup D$ to $B\cup D$ joins
-distinct matched pairs and gives the augmentation $x,u',u,v,v',y$,
-where primes denote mates.
+Suppose $|P|\ge3$. Try $x,z$ and $y,z$ for each other $z\in P$.
+If all fail, on each matched edge the contact counts of any such
+triple sum to two in each pair of rows. Thus each of the three
+vertices sees just one end, necessarily the same end to avoid
+augmentation. Let $D$ consist of the unseen ends. An edge $uv$ of
+$J[D]$ gives the augmentation $x,u',u,v,v',y$, where primes denote
+mates. Otherwise $D\cup P$ is independent in $J$ and has size
+$n-j=r+1$, contradicting admissibility.
 
+It remains that $P=\{x,y\}$, so $n=2r$. Partition the matched vertices
+into $A,B,C,D$ according as they see only $x$, only $y$, both or
+neither. The matching pairs $A$ internally, $B$ internally and $C$
+with $D$. An edge $uv$ from $A\cup D$ to $B\cup D$ joins distinct
+pairs and gives the same augmentation of length five.
 If no such edge exists and $z\in D$, then $d_J(z)\le |C|$.
 Applying the nonedge inequality to $xz$ gives
 $|A|+2|C|\ge2r-2=|A|+|B|+2|C|$, so $B$ is empty. Likewise $A$ is
-empty. Now $D\cup\{x,y\}$ is an independent $(r+1)$-set in $J$,
-contrary to admissibility in $G$. If $D$ is empty so is $C$, and
-$A\cup\{x\},B\cup\{y\}$ have odd orders and no edges between them in
-$J$. In $G$ they give an exceptional biclique by saturation.
-Thus the scans always augment. The final matched pairs are the classes.
+empty. Now $D\cup\{x,y\}$ gives a forbidden clique in $G$.
+If $D$ is empty so is $C$, and
+$A\cup\{x\},B\cup\{y\}$ have odd orders and no edges between them
+in $J$. In $G$ they give an exceptional biclique by saturation.
+
+Work with the rows of $G$. Greedy skips cost distinct incidences.
+Mark the rows of two unmatched vertices separately and scan the
+matched edges in both orientations. Each failed edge costs an
+incidence at one of the two vertices, which leave $P$ on success.
+For the final triple tests mark $x,y$ once. If a third vertex is
+needed, test the first triple directly. After its failure each of
+$x,y$ sees just one end per pair in $J$, so a pair failing with
+a later $z$ costs an incidence of $G$ at $z$. Each such row pays
+at most twice. For the one length-five search mark each candidate
+row in turn and scan the opposite set until an edge of $J$ is
+found. Each skip costs a row entry or a diagonal position.
+Clear marks using the same rows. These charges give the linear bound.
 \end{proof}
-A table for the complement takes $O(r^2)$ words. Scanning all
-unmatched pairs, all oriented matching edges and all candidate middle
-edges takes $O(r^2)$ per augmentation, hence $O(r^3)$ time.
 
 \subsection{High degrees and cliques}
 
@@ -2368,6 +2447,7 @@ can be suppressed at the representative of degree at most two. A
 record of $O(r)$ entries suffices for the inverse step, including
 both sets of external contacts for each folded pair. With the possibly
 short list first, Lemma~\ref{lem:dense} gives $O(r^2)$ per lift.
+For the pair base case compress active indices once.
 Pairing or one strict leaf fits $O(rN^2)$ time. The entire chain
 therefore takes $O(rN^2)$ time and $O(N^2)$ words.
 
@@ -2428,17 +2508,24 @@ clique, or by one of the two arcs on the odd cycle, choosing even
 total length. The first interior vertex has no incident chord.
 \end{proof}
 
-\begin{lemma}\label{lem:hole}
-A conflicting insertion can always be made proper with equal or near
-sizes.
+\begin{lemma}[One additional occurrence]\label{lem:hole}
+Suppose $r\ge3$, $\Theta(G)\le2r$ and $G$ contains no $K_{r+1}$.
+Given any proper $r$-coloring of $G-v$, one can color $G$ so that
+one count increases by one and all others stay fixed. In particular,
+a conflicting insertion into an equal coloring can be made proper
+with equal or near sizes.
 \end{lemma}
 \begin{proof}
-Uncolor a lower-degree end of the inserted edge. The resulting hole
-has degree at most $r$. At any hole use a missing color if there is
-one. Otherwise its $r$ neighbors have distinct colors. Copy the
-color of the next neighbor on a walk into the hole, making that
-neighbor the new hole. This is proper on the colored vertices
-and preserves the incomplete color counts.
+At the hole $v$, use a missing color if possible. If $d(v)>r$,
+some color occurs just once in its neighborhood since $d(v)\le2r-1$.
+Copy that color into the hole and uncolor its unique neighbor of
+that color. This neighbor has degree below $r$ and can be colored
+immediately. Copying preserves the incomplete color counts.
+
+We may therefore start with a hole of degree at most $r$.
+At any such hole either a color is free or the $r$ neighbors have
+distinct colors. In the latter case we can move the hole to any one
+of them by copying as above.
 
 If the component contains a vertex of degree below $r$, follow a
 shortest path to such a vertex, testing for a free color at every
@@ -2456,17 +2543,15 @@ were blocked at each return, the first and last letters would always
 be the same unordered pair of distinct colors. Over $\ell-1$ rotations
 this requires every consecutive cyclic pair of letters to consist of
 these two colors. Alternation on an odd number of positions is
-impossible. A free color is therefore found. Only the initial removal
-and the final insertion change the color totals, proving the claim.
+impossible. A free color is therefore found. Only this final placement changes
+the incomplete counts. For a conflicting edge uncolor one endpoint
+and apply the assertion in the graph including that edge.
 \end{proof}
 
-For $r\ge3$, $\Delta\le r$ and no $K_{r+1}$, starting the walk at
-a single uncolored vertex $v$ recovers the extension theorem of
-Kostochka and Nakprasit~\cite[Theorem~2]{KN}. From any proper
-$r$-coloring of $G-v$ we obtain one of $G$ in which one color count
-increases by one and all other counts stay fixed. Equal initial counts
-therefore give equity. For edge insertion we also need the walk under
-the Ore bound and a bound on its total cost over all insertions.
+For $\Delta\le r$ this is the extension theorem of Kostochka
+and Nakprasit~\cite[Theorem~2]{KN}. The initial move at degree
+above $r$ allows us to prescribe the missing vertex also under
+the Ore bound. We will use this freedom in Section~\ref{sec:tail}.
 
 \begin{lemma}\label{lem:support}
 At the three stated residual palettes, all insertions before the
@@ -4037,6 +4122,14 @@ their edges. We specify how to replace the affected pair while
 retaining all other deletions, including those made possible by
 previous splices.
 
+Three graphs occur in this argument. A request starts from the
+payer graph $B$. Its choice of start is made in the smaller graph
+$D$ left by the deletions. The exchanges themselves take place
+back in $B$, before any splice. Only then do we run the saved
+deletions on the changed graph. In particular, adjacency in $D$
+need not certify an edge in $B$. The distinction matters when a
+lift fails and we need two nonadjacent vertices for a solo exchange.
+
 At one state exhaust the local test in any legal order. Save the
 ordered pairs and centers of its $m$ deletions. Put $q=s-m$ and
 write $C,D$ for the surviving centers and side. Use $B$ for the
@@ -4174,8 +4267,18 @@ $uv$ on $Q$. The edges $cu,cv$ are original. Both side incidences
 of each of $u,v$ are used on $Q$, leaving just one contact in $X$.
 Since $X$ has not changed, both were solo at $c$ before the request.
 
-Test $uv$ in the original $G[B]$. A splice can make $u,v$ adjacent
-during replay. If the original edge is absent, apply
+\paragraph{Which edge must be tested?}
+Consider just the local effect of two deletions. Suppose $B$ contains
+a path component $u i j v$, with $ij$ scheduled before $uv$ at
+different centers. Deleting $ij$ splices $u$ to $v$. Deleting
+$uv$ then leaves neither endpoint in $D$. Start a request at $y\in D$.
+If the entrant $p$ sees $u,v$ and their center $c$, then $O+p$
+contains the five-cycle $p u i j v p$. Replaying $ij$ contracts
+it to a triangle. At $uv$ all three ports are $p$, although
+$uv$ was absent from $B$. This illustrates the splice rule alone,
+irrespective of earlier exit tests.
+
+Thus test $uv$ in the original $G[B]$. If the edge is absent, apply
 Lemma~\ref{lem:exchange} in the original state to the two nonadjacent
 solos. The graph $B-u$ consists of paths and even cycles. Its total order
 is even, so it balances and the trial returns.
@@ -4462,12 +4565,14 @@ fit $cN^{18}$ nonrecursive work with an absolute $c$.
 
 For fixed top order $N$ let $T_r$ bound the work at palette $r$
 on divisible admissible inputs of order at most $N$. The children
-above never require further padding. Thus
+above never require further padding. There are at most $rN/2$
+insertions and at most one call at each smaller palette per insertion. Thus
 \[
- T_r\le cN^{18}+N^2\sum_{j=3}^{r-1}T_j
-       \le cN^{18}(1+N^2)^{r-3}
+ T_r\le cN^{18}+rN\sum_{j=3}^{r-1}T_j
+       \le cN^{18}(1+rN)^{r-3}
 \]
-by induction and the finite geometric sum. Store at most $N$
+by induction, bounding $(1+jN)^{j-3}$ by $(1+rN)^{j-3}$
+before summing the geometric progression. Store at most $N$
 queued states or $N^2$ endpoint reports of size $O(N^2)$ each.
 Keep just one trial at a time, reusing its workspace. Histories,
 tables and an explicit stack of at most $N$ nested calls fit
@@ -4500,14 +4605,213 @@ orders sum to at most $M=2n$. Replacing $N$ by $M$ gives the
 stated absolute bound. If $r\ge n$ assign distinct labels directly.
 \end{proof}
 
+\section{Few vertices of large degree}\label{sec:tail}
+
+Here we prove Theorem~\ref{thm:tail}. We first prepare two ways
+of using a hole, one to reduce the palette and one to make a triple.
+In the first, the strict algorithm will
+be used only on the vertices of large degree, with $r+1$ colors.
+Reducing their palette to $r$ may leave their class sizes unequal.
+The rest of the graph will absorb this discrepancy.
+
+\subsection{Starting with one extra color}
+
+\begin{lemma}\label{lem:load}
+Let $F$ have order $h>r\ge3$, Ore degree at most $2r$ and no
+$K_{r+1}$. In $O(rh^2)$ time and $O(h+|E(F)|)$ words we can find
+a proper $r$-coloring in which every class has size at most
+\begin{equation}\label{eq:initialload}
+   \left\lceil\frac{h}{r+1}\right\rceil+
+   \left\lfloor\frac{h}{r+1}\right\rfloor < \frac{3h}{r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Follow the proof of~\cite[Corollary~2]{KN} with the Ore versions
+of both steps. Apply Theorem~\ref{thm:main} with $r+1$ colors.
+Delete a smallest class and reinsert its vertices one at a time
+by Lemma~\ref{lem:hole}. At most $\lfloor h/(r+1)\rfloor$
+increments are made, even if all go to the same class.
+
+For the cost, allow $O(rh)$ per insertion for updating the graph,
+finding a component and routing an ordinary hole. A component
+requiring a circuit is $r$-regular. All its edges are saturated,
+so it cannot acquire another incidence, and it will never be used
+again. In such a component of order $t$, the searches of
+Lemma~\ref{lem:circuit} cost $O(rt^2)$ with compact indices.
+Use one traversal per deleted vertex for the end block and one
+per exterior contact for the shortest exterior path.
+To find a shortest cycle, for each vertex start a simultaneous
+breadth-first search from its neighbors with the vertex deleted.
+Minimize the sum of the two tree distances plus one over edges
+joining distinct search regions. Indeed a shortest path between
+two neighbors crosses two regions, and the two tree distances
+plus that crossing edge are no longer than the path.
+Triangle tests by row marking and extending a clique fit the same
+bound. Generate the repeated walk cyclically, spending $O(r)$ per
+step and $O(rt^2)$ altogether. As $\sum t\le h$, this fits the
+claimed time. Rows, marks, queues and one stored cycle suffice.
+\end{proof}
+
+\subsection{One vertex beyond the pairing range}
+
+At order $2r+1$ the desired classes are pairs except for one triple.
+The freedom to choose the triple makes the hole walk particularly short.
+A shift copies a unique neighboring color into the hole and leaves
+the former holder uncolored.
+
+\begin{lemma}\label{lem:triple}
+Suppose $|G|=2r+1$, $r\ge3$, $\Theta(G)\le2r$ and $G$ has no
+$K_{r+1}$. Given an equal $r$-coloring of $G-v$ with $d(v)\le r$,
+at most three shifts suffice to reach a hole with a free color.
+The search takes $O(n+m)$ time and words.
+\end{lemma}
+\begin{proof}
+Try a free color at $v$, then try each single shift, undoing failures.
+If none works, $v$ has one neighbor $a_i$ of each color $i$.
+Write $b_i$ for the other vertex of color $i$. Each $a_i$ has degree
+at most $r$ and after a shift sees all $r$ colors. Thus it has
+degree $r$ and, besides $v$, meets exactly one of $a_j,b_j$ for
+each $j\ne i$.
+
+If $a_i$ misses two others $a_j,a_k$ in $N(v)$, then $b_i$ sees
+both and has degree at most $r$. Try the walk $v,a_j,b_i$.
+The last hole misses color $j$ unless it sees $b_j$, since $v$
+misses $b_i$. In that event start afresh along $v,a_k,b_i$.
+Now $b_i$ sees both $a_j,b_j$ in color $j$, leaving a free color.
+
+Otherwise the missing edges in $N(v)$ form a matching. There is
+at least one, say $a_i a_j$, by clique exclusion. Any third $a_k$
+sees both ends. Shift along $v,a_i,a_k,a_j$. Each copied color
+is unique at the time of the shift, and the last hole sees both
+$v$ and $b_i$ in color $i$. Fill it with a free color.
+
+The first trials cost one row scan per neighbor, with touched
+marks cleared after use. Only after all fail do we inspect the
+$r$ rows against all of $N(v)$. Then $r^2\le2m$ since all these
+neighbors have degree $r$. A constant number of further walks suffices.
+\end{proof}
+
+Three shifts can be necessary for a given pairing. Take $r=4$,
+join $v$ to all four $a_i$, and give the $a_i$ all edges except
+$a_1a_2,a_3a_4$. Make the $b_i$ a clique and add $a_i b_{\pi(i)}$
+for $\pi=(12)(34)$. This graph is $4$-regular and connected.
+Start with $a_i,b_i$ of color $i$. By symmetry the first shift
+goes to $a_1$. The hole sees all four colors, as it still does
+after moving to any of $v,a_3,a_4,b_2$.
+
+\subsection{Finishing in linear time}
+
+We adapt the displacement in~\cite[Theorem~2B]{WPfast}. There a
+degree ordering bounds the number of full scans after direct
+placement fails. Here we fix the supply of vertices for
+displacements at the first failure. We then fill one destination
+at a time, so that its new prohibitions can be recorded as they
+arise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Use distinct labels for $r\ge n$. Reject a clique component
+$K_{r+1}$. Up to order $2r$ the only other possible exception is
+a single odd-shore biclique occupying the graph, which fails by
+Proposition~\ref{prop:sharp}. Apply Lemma~\ref{lem:pair} otherwise.
+
+For $n=2r+1$, choose a nonisolated $v$ of degree at most $r$
+by taking the lower-degree end of any edge, or any vertex if
+there are no edges. An odd-shore biclique component of order
+$2r$, if present, contains $v$. By saturation no exceptional
+component can appear on deleting $v$. Thus $G-v$ is admissible.
+Apply Lemma~\ref{lem:pair} and then Lemma~\ref{lem:triple}.
+Each shift preserves the partial counts, so the final step
+creates precisely one triple.
+
+Assume now $n>2r+1$. Let $H=\{v:16d_G(v)\ge r\}$, with $h=|H|<n/16$.
+Call its vertices heavy and all others light. Put $q=\lfloor n/r\rfloor$.
+Assign capacity $q+1$ to $n-rq$ classes and $q$ to the rest.
+We first place every heavy vertex. For each class still below capacity
+we bound the sum of the original degrees of its heavy members by $D$.
+
+\paragraph{Initialization.}
+For $n\ge 11r/4$ give distinct labels on $H$ if $h\le r$, and
+otherwise use Lemma~\ref{lem:load} on $G[H]$. The latter load is
+less than $3h/r<3(q+1)/16\le q$. Take $D=2r$ in the distinct
+case and $D=6h$ otherwise, since all degrees are below $2r$.
+
+For $2r<n<11r/4$ there are $3r-n>r/4>h$ classes of capacity two.
+Fill some of them with the independent set $U=\{v:d_G(v)>r\}$ as
+follows. If $|U|$ is odd, pair some $x\in U$ with a nonneighbor
+outside $U$. Such a pair exists since a complete join would give
+degree sum at least $n$ on every crossing edge. The other side is
+nonempty since $|U|\le h$. Scanning all vertices against each marked
+row in $U$ costs $O(n+m)$ since $n<3r$ and $r|U|\le2m$.
+Pair the remaining members of $U$ among themselves. Give each
+unplaced heavy vertex a different unused label. We can now take
+$D=r$ since every vertex of degree above $r$ is in a full class.
+
+\paragraph{Freezing the supply.}
+Place light vertices in any order into unfilled classes that
+miss their neighborhoods. Suppose the first failure is at $x_0$.
+At most $d(x_0)<r/16$ classes are unfilled. Each already contains
+a neighbor of $x_0$, so the number $R$ of unplaced vertices, including $x_0$,
+satisfies $R\le qd(x_0)$. Set aside as donors all light vertices
+now in full classes. Never add donors. Fill each remaining class
+$A$ to capacity before starting the next one.
+
+For the next unplaced $x$, seek an unused donor $y$ missing $A$
+whose class has no neighbor of $x$. Move $y$ to $A$ and put $x$
+in its place. Only $A$ grows and all heavy vertices stay fixed.
+To prove availability, count the excluded vertices in the entire graph.
+At the freeze, the initially unfilled classes and all unplaced
+vertices together account for at most $(q+1)d(x_0)$ vertices.
+At most $h$ further vertices are heavy and at most $R$ donors
+have since been used.
+Classes meeting $N(x)$ exclude at most $(q+1)d(x)$ vertices.
+Finally $A$ has at most $q$ members, whence
+\[
+   \sum_{v\in A}d(v)\le D+(q-1)r/16 .
+\]
+Indeed one heavy vertex leaves at most $q-1$ light vertices,
+and in its absence $D\ge r$ more than covers the extra light vertex.
+The total excluded is therefore less than
+\[
+                   n/16+(4q+1)r/16+D .
+\]
+For $q=2$ this is at most $n/16+25r/16$ below $11r/4$ and
+$n/16+41r/16$ otherwise, both less than $n$ in their ranges.
+For $q\ge3$ we have $D\le 2n/3$ and $(4q+1)r\le13n/3$,
+so the bound is at most $n$. The strict inequality leaves a donor.
+
+\paragraph{Implementation.}
+In the direct stage mark the colors on $N(x)$ and scan a linked
+list of unfilled classes up to the first unmarked one. Clear the
+marks by the same row. This takes $O(1+d(x))$ even at failure.
+For displacements maintain one doubly linked list of available
+donors per color and a list of the nonempty lists. At the start
+of $A$ temporarily unlink all available donors adjacent to its
+members. After each arrival in $A$ do the same for the new row.
+Record only actual removals and restore them when $A$ is full.
+A donor used for a displacement is removed permanently before
+scanning its row. Each donor left on a list retains its original
+color. Scanning the nonempty lists for a color missed by $x$
+again costs $O(1+d(x))$. The destination classes are disjoint
+and never serve as sources. Thus their row scans and all temporary
+removals and restorations cost $O(n+m)$ in total.
+
+This proves the stated bounds, without any need to exclude
+odd-shore components when $n>2r$. Finally $h\le32m/r$ by summing
+degrees, so $m<rn/512$ gives $h<n/16$ and $rh^2=O(m^2/r)$.
+For $r<n$, $m\le n+m^2/r$, and the promised direct case handles
+$r\ge n$.
+\end{proof}
+
 \section{Computational verification}\label{sec:verification}
 
 The standalone program \program{} checks its output colorings.
 The routines \alg{strict} and \alg{factor} construct colorings and
-clique factors. At equality \alg{decision} returns a Boolean and
+clique factors. Of the $40$ factor tests, $32$ have $k<n$ and eight
+test the direct case $k=n$. At equality \alg{decision} returns a
+Boolean. For Theorems~\ref{thm:construction} and~\ref{thm:fixed},
 \alg{exact} returns a coloring or \alg{None} for a negative answer.
-On a positive input outside the supported residual cases, \alg{exact}
-can raise \alg{OutOfDomain}. Given an equal coloring,
+On other positive inputs it can raise \alg{OutOfDomain}, even if
+the separate routine \alg{sparse} applies. Given an equal coloring,
 \alg{compensate} returns a near coloring or \alg{None} for rigidity.
 Labels start at zero. Even for palettes of size at least $n$,
 \alg{strict}, \alg{decision} and \alg{exact} validate the edge list.
@@ -4576,38 +4880,55 @@ Fourteen near colorings exercise the vacancy shift in
 Lemma~\ref{lem:helpers}. In twelve cases a payer misses the new short
 class. In one it still meets that class but misses an intermediate
 class. In the remaining case every contact survives. We check both the branch taken and the final coloring.
-The tests do not exhaust deletion orders or replay collisions.
+The recorded run enters prescribed replay once. No trial records an
+improvement of the saved order. The arguments for repeated replacements and
+collisions in Section~\ref{sec:collision} are analytic.
 The counters check selected costs on finite inputs. The general
 bounds follow from the analysis of the indexed algorithms.
 
-\section{Limits and open problems}\label{sec:limits}
+\paragraph{Additional constructions.}
+The separate routine \alg{sparse} implements Theorem~\ref{thm:tail},
+including the linear pair algorithm. The base suite retains its
+matrix implementation at order $2r$. The program
+\alg{check\_sparse.py} compares the new pair routine with a subset
+recursion for maximum matching on all $76{,}990$ eligible labeled
+graph--palette cases with $3\le r<n\le 2r$ and $n\le6$.
+Two further examples force both types of length-five augmentation.
+For Lemma~\ref{lem:triple} it tests all $75{,}861$ eligible graphs
+with three prescribed pairs and a fixed hole, and checks all walks
+of length at most two on the four-color example.
+It checks the one-vertex extension on all $141{,}152$ proper inputs
+with a fixed hole, up to five vertices, at $r=3,4$ under
+Lemma~\ref{lem:hole}, and on a triangular prism requiring the
+circuit routine. Among $298$ further inputs, twelve force
+displacements into two successive classes. No finite enumeration
+is needed for the proofs.
 
-Theorem~\ref{thm:main} gives the strict bound uniformly in the
-palette. At equality, postponing the child construction bounds the
-number of calls within one repair. Successive inserted edges can
-still require calls on overlapping vertex sets. Even a polynomial
-number of calls per level can multiply over many palettes. A further
-difficulty with the Ore exchanges in~\cite{WPore} is that the
-potentials involve rational contributions with varying denominators.
-A bound on their range alone gives no polynomial bound on the
-number of strict changes. The integer descent \eqref{eq:convex}
-uses the maximum-degree hypothesis.
+\section{Limits of the constructions}\label{sec:limits}
 
-\paragraph{Problem 1.}
-Is there a deterministic polynomial-time construction, with exponent
-independent of $r$ and holding uniformly across arbitrary palettes
-(in particular $r=\Theta(n)$), for every admissible graph with
-$\Theta\le2r$ for $r\ge5$, or with $\Delta\le r$ for $r\ge6$?
-Under $\Delta\le r$, Theorem~\ref{thm:fixed} settles every fixed
-palette, leaving uniform-in-$r$ polynomial time open.
+The strict cut algorithm separates the children before coloring
+either of them. At equality, delaying the recursive call prevents
+a failed trial from generating a subtree. Successive edge insertions
+can still require fresh colorings on overlapping sets. In
+Theorem~\ref{thm:tail} we avoid those calls because the large-degree
+vertices can be colored with considerable slack. When their number
+is unrestricted, the bound on the size of a class in
+\eqref{eq:initialload} can exceed its final capacity.
 
-\paragraph{Problem 2.}
-Across the full unrestricted strict Ore regime $\Theta\le2k-1$
-(in particular when $k=\Theta(n)$ with class size $s_0=\lceil n/k\rceil\ge4$
-and large degree excess $\Delta-(k-1)$), can one construct an equitable
-$k$-coloring deterministically in uniformly subcubic time
-$O(n^{3-\varepsilon})$ for some absolute $\varepsilon>0$?
-Can one also obtain an edge-sensitive $O(n(m+n))$ bound?
+\paragraph{Construction at equality.}
+Is there a deterministic polynomial-time construction for all
+admissible graphs with $\Theta\le2r$, with an exponent independent
+of $r$? The same question under $\Delta\le r$ concerns growing
+palettes and unrestricted clique number, in view of
+Theorem~\ref{thm:fixed} and~\cite[Theorem~1.1]{WPbounded}.
+
+\paragraph{Time below equality.}
+Is there an absolute $\varepsilon>0$ giving a deterministic
+$O(n^{3-\varepsilon})$ construction throughout $\Theta<2k$?
+The edge-sensitive bound of~\cite[Theorem~2]{WPfast} can still be
+cubic for $k=\Theta(n)$ and $m=\Theta(n^2)$. The same work gives
+power savings for $\Delta<k$, for classes of size at most three,
+and for a range of bounded excess above $k-1$.
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -4718,13 +5039,25 @@ Zenodo (2026),
 Q. Peng and P. Wu,
 \emph{Proof of the Chen--Lih--Wu Conjecture on Equitable Coloring},
 Zenodo (2026),
-\doi{10.5281/zenodo.25116079}{doi:10.5281/zenodo.25116079}.
+\doi{10.5281/zenodo.25153755}{doi:10.5281/zenodo.25153755}.
 
 \bibitem{WPore}
 P. Wu and Q. Peng,
 \emph{Proof of the Kierstead--Kostochka Ore-Type Equitable Coloring Conjecture},
 Zenodo (2026),
-\doi{10.5281/zenodo.25116096}{doi:10.5281/zenodo.25116096}.
+\doi{10.5281/zenodo.25160806}{doi:10.5281/zenodo.25160806}.
+
+\bibitem{WPfast}
+P. Wu and Q. Peng,
+\emph{A deterministic subcubic algorithm for Hajnal--Szemer\'edi
+equitable coloring}, Zenodo (2026),
+\doi{10.5281/zenodo.25141386}{doi:10.5281/zenodo.25141386}.
+
+\bibitem{WPbounded}
+P. Wu and Q. Peng,
+\emph{Uniform polynomial-time equitable coloring for bounded-clique
+graphs at exact maximum-degree and Ore thresholds}, Zenodo (2026),
+\doi{10.5281/zenodo.25155498}{doi:10.5281/zenodo.25155498}.
 
 \end{thebibliography}
 \end{document}

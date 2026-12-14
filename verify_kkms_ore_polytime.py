@@ -4771,7 +4771,7 @@ def controls():
     e7.append((13,14))
     validate(rows(15,e7), exact(15,e7,7), 7)
     tests["fixed_delta_exact"] += 1
-    # Disconnected r=7: one odd K_{7,7} compensated by a nonrigid 21-vertex 7-regular circulant.
+    # Disconnected r=7: one odd K_{7,7} compensated by a nonrigid 28-vertex 7-regular circulant.
     # Bipartite 7-regular circulant on 14+14=28 vertices (divisible by 7, K_8-free, not K_{7,7}, nonrigid!)
     e_reg7 = [(u,14+(u+j)%14) for u in range(14) for j in range(7)]
     nd, ed = union(biclique(7,7), (28, e_reg7))

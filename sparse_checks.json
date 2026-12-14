@@ -1,0 +1,52 @@
+{
+  "finish": {
+    "cases": {
+      "clique": 22,
+      "hubs": 180,
+      "multiple_destinations": 12,
+      "padded_components": 66,
+      "star": 18
+    },
+    "operations": {
+      "destinations": 24,
+      "high_hole": 14,
+      "insertions": 58,
+      "last_0": 3,
+      "odd_top": 5,
+      "restored": 12,
+      "swaps": 96
+    }
+  },
+  "holes": {
+    "paths": {
+      "circuit": 1,
+      "high_hole": 288,
+      "route": 3282
+    },
+    "prism": 1,
+    "tested": 141152
+  },
+  "last": {
+    "five_color": 1,
+    "fixed_pairs": 75861,
+    "paths": {
+      "last_0": 64477,
+      "last_1": 11016,
+      "last_2": 176,
+      "last_3": 192
+    },
+    "sharp": 1
+  },
+  "pairs": {
+    "negative": 60,
+    "paths": {
+      "five_many": 1,
+      "five_two": 259,
+      "three": 4755,
+      "tight": 291
+    },
+    "planted": 2,
+    "tested": 76990
+  },
+  "status": "PASS"
+}
