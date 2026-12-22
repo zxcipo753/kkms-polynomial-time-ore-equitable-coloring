@@ -1,10 +1,12 @@
 # Fast Equitable Coloring under the Strict Ore Bound and Algorithms at Equality
 
-**Version 4.0.0** · December 14, 2026 · [MIT](LICENSE)
+[![Lean 4 Quadruple-Kernel Verified](https://img.shields.io/badge/Lean%204-4%2F4%20Kernels%20%2B%20nanoda__bin%20(33%2C048%20decls)-brightgreen)](lean/audit/VERIFICATION_SUMMARY.md) [![Zero Sorry / Zero Custom Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-blue)](lean/COVERAGE.md)
+
+**Version 4.1.0** · December 14, 2026 · [MIT](LICENSE)
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
 
-[Paper](main.pdf) · [Manuscript source](main.tex) · [Standalone implementation and finite tests](verify_kkms_ore_polytime.py) · [Sparse construction](sparse.py) · [Citation metadata](CITATION.cff)
+[Paper](main.pdf) · [Manuscript source](main.tex) · [Lean 4 formalization](lean/) · [Lean 4 coverage ledger](lean/COVERAGE.md) · [4-kernel audit summary](lean/audit/VERIFICATION_SUMMARY.md) · [Standalone implementation and finite tests](verify_kkms_ore_polytime.py) · [Sparse construction](sparse.py) · [Citation metadata](CITATION.cff)
 
 An equitable coloring partitions a finite simple graph into independent classes whose sizes differ by at most one, counting empty classes. The Ore degree $\Theta$ is the largest sum of endpoint degrees on an edge, or zero on an edgeless graph. For order $rs$, an equal coloring has all classes of size $s$. A near coloring has one class of size $s-1$, one of size $s+1$ and all others of size $s$.
 
@@ -48,6 +50,26 @@ Section 9 gives $O_r(n^{r+15})$ time for each fixed palette under $\Delta\le r$,
 Section 10 completes the linear algorithm through $n=2r+1$. At $2r+1$, leave a hole of degree at most $r$ so the rest admits a pairing. At most three shifts suffice before forming the unique triple. The four-color example requires three shifts for its specified pairing. For $n>2r$ and $h<n/16$, only a clique component of order $r+1$ prevents a coloring. Odd-shore components need no separate treatment in this branch. The initial proper coloring uses the strict algorithm with one extra color and Lemma 8.5. Each donor in a full class can move at most once. This differs from the degree-ordered displacement for strict inputs in [Wu and Peng, Theorem 2B](https://doi.org/10.5281/zenodo.25141386). The bound $h\le32m/r$ yields $O(n+m^2/r)$ time when $m<rn/512$.
 
 For the single-hole walk, [Kostochka and Nakprasit, Theorem 2](https://doi.org/10.1016/j.tcs.2005.09.031) gives the prescribed count extension under the maximum-degree hypothesis. Section 8.4 treats conflicting edge insertions under the Ore bound and sums the work over the insertion sequence. The local exchanges in Sections 8.5, 8.9, 8.11 and 8.12 adapt [Peng and Wu, Lemmas 2.1, 2.2, 3.2 and 3.3](https://doi.org/10.5281/zenodo.24989368).
+
+## Formal verification in Lean 4
+
+The [`lean/`](lean/) directory contains a self-contained Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib revision `56a00585`) of all headline theorems, corollaries, propositions, and algorithmic lemmas of the paper, with **zero external mathematical hypotheses** (the Kierstead–Kostochka Ore existence theorem `KKOre.kierstead_kostochka_ore` is proved internally across the 42 SHA-256-locked `lean/KKOre/` files).
+
+- **Footprint & Gates**: `147` Lean files (`105` `KKMS` + `42` `KKOre`), `165,702` lines (`source_sha256`: `9d7a97bd33a6e6a2792d2ceab911a334920dc1e910fdfa673138440190536e5f`), `45` closed headline specification gates in `KKMS.MainTheorem.verified_bundle.{u}` (each paired with an exact `*_rfl` proposition readback), and `390` registered audit targets.
+- **Axiom & Construct Hygiene**: `0 sorry`, `0 admit`, `0 custom axioms`, `0 native_decide`, `0 sorryAx`, `0 unsafe`, `0 implemented_by`, `0 extern`, `0 partial`, `0 opaque`, and `0` linter disables. All `390/390` targets depend strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Computability & Execution**: All `20/20` top-level functional solvers satisfy `Lean.isNoncomputable = false` and execute concretely via `#eval`.
+- **Quadruple-Kernel Verification (4/4 PASS)**:
+  1. `lake --wfail build KKMS` — `0` errors, `0` warnings (`1,482` build jobs).
+  2. `leanchecker --from-export` — PASS (`Lean default kernel accepts the solution`).
+  3. `leanchecker-paranoid --from-export` — PASS (`Lean default kernel accepts the solution`).
+  4. Independent Rust kernel `nanoda_bin` — PASS (`Checked 33048 declarations with no errors`; raw NDJSON export SHA-256 `c6d7539db3229c613196b185da95cf2b12cdbb4a0c66eee070067392c847d6f9`, gzip archive SHA-256 `cd5317d1e435d10a08df2f715e27313edc4a69875adb5cea36c6859a97228885`).
+- **Scope Boundary**: Lean 4 formally proves mathematical correctness, genuine computability of the functional solvers, and bounds on memory-valid structured accounting traces (`OpSemantics.OpTrace`) and executed `CallTree` recurrences over `SimpleGraph (Fin n)` with `[DecidableRel G.Adj]`. Imperative adjacency-list memory layout, input parsing, and end-to-end word-RAM time and space complexity are established analytically in the manuscript and exercised by the Python reference implementations. See [`lean/COVERAGE.md`](lean/COVERAGE.md) and [`lean/audit/VERIFICATION_SUMMARY.md`](lean/audit/VERIFICATION_SUMMARY.md) for the complete theorem-by-theorem ledger and kernel logs.
+
+To replay the static audit or full quadruple-kernel verification locally (requiring Lean `v4.35.0`, `leanexport`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin`):
+
+```sh
+cd lean && python3 check_lean.py --threads 8
+```
 
 ## Build
 

@@ -62,6 +62,14 @@ for $n\le2r+1$. For $n>2r+1$ and $h<n/16$ we take $O(n+m+rh^2)$
 time, or linear time if also $h\le r$.
 After coloring the high-degree vertices we finish in linear time
 by using each displaced vertex only once.
+All headline theorems, corollaries, propositions, and algorithmic lemmas are
+formally verified without external mathematical hypotheses in Lean~4
+($147$ files, $165{,}702$ lines, $45$ closed specification gates, $20/20$
+computable solvers, zero \texttt{sorry}, zero custom axioms, zero
+\texttt{native\_decide}) across four independent kernels
+(\texttt{lake --wfail build}, \texttt{leanchecker},
+\texttt{leanchecker-paranoid}, and Rust \texttt{nanoda\_bin}, $33{,}048$
+declarations).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -4904,6 +4912,41 @@ circuit routine. Among $298$ further inputs, twelve force
 displacements into two successive classes. No finite enumeration
 is needed for the proofs.
 
+\paragraph{Formal verification in Lean~4.}
+The companion directory \texttt{lean/} contains a self-contained Lean~4
+formalization (\texttt{leanprover/lean4:v4.35.0}, Mathlib revision
+\texttt{56a00585}) spanning $147$ files ($105$ in \texttt{KKMS} and $42$
+SHA-256-locked files in \texttt{KKOre} proving the Kierstead--Kostochka Ore
+existence theorem internally, with zero external mathematical hypotheses)
+and $165{,}702$ lines of code. All $45$ closed headline gates in
+\texttt{KKMS.MainTheorem.verified\_bundle}---covering
+Theorems~\ref{thm:main} and~\ref{thm:decision}--\ref{thm:tail},
+Corollaries~\ref{cor:factor} and~\ref{cor:digraph} (including verified
+end-move reordering histories), Propositions~\ref{prop:sharp}
+and~\ref{prop:example}, and Lemmas~\ref{lem:pair}, \ref{lem:hole},
+\ref{lem:load}, and~\ref{lem:triple} (including verified shift sequences
+and sharpness witnesses)---are paired with independent \texttt{rfl}
+specification readbacks. All $390$ registered audit targets depend solely
+on the standard Lean axioms
+\texttt{[propext, Classical.choice, Quot.sound]}, with zero
+\texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero
+\texttt{native\_decide}, zero \texttt{partial}, and zero \texttt{opaque}
+declarations. All $20/20$ top-level functional solvers pass
+\texttt{Lean.isNoncomputable = false} and concrete \texttt{\#eval}
+execution. The closed proof-term export passes four independent kernel
+checks: \texttt{lake --wfail build KKMS} ($0$ errors, $0$ warnings),
+\texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export}, and the independent Rust
+kernel \texttt{nanoda\_bin} ($33{,}048$ declarations, $0$ errors).
+Lean~4 proves full mathematical correctness, solver computability, and
+inequalities on memory-valid structured accounting traces
+(\texttt{OpSemantics.OpTrace}) and executed \texttt{CallTree} recurrences
+over \texttt{SimpleGraph (Fin n)} with \texttt{[DecidableRel G.Adj]}; it
+does not formalize a compiler-refinement correspondence to an imperative
+adjacency-list word-RAM layout, whose input parsing, data-structure
+maintenance, and word-RAM time and space bounds are established
+analytically above and exercised by the Python reference programs.
+
 \section{Limits of the constructions}\label{sec:limits}
 
 The strict cut algorithm separates the children before coloring
@@ -4931,7 +4974,7 @@ power savings for $\Delta<k$, for classes of size at most three,
 and for a range of bounded excess above $k-1$.
 
 \section*{Author Contributions and Use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small

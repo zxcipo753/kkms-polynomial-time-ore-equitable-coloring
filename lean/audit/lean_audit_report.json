@@ -1,0 +1,2772 @@
+{
+  "file_count": 147,
+  "source_sha256": "9d7a97bd33a6e6a2792d2ceab911a334920dc1e910fdfa673138440190536e5f",
+  "targets": [
+    "KKMS.MainTheorem.theorem1_1_strictOre",
+    "KKMS.MainTheorem.theorem1_1_existence",
+    "KKMS.MainTheorem.corollary1_4_cliqueFactor",
+    "KKMS.MainTheorem.corollary1_5_digraphOHS1",
+    "KKMS.MainTheorem.proposition1_6_sharpness",
+    "KKMS.MainTheorem.proposition7_10_limitExample",
+    "KKMS.MainTheorem.theorem9_1_imbalance",
+    "KKMS.MainTheorem.theorem1_3_construction",
+    "KKMS.MainTheorem.theorem1_2_decision_of_kkOre",
+    "KKMS.MainTheorem.theorem1_1_strictOre_rfl",
+    "KKMS.MainTheorem.theorem1_1_existence_rfl",
+    "KKMS.MainTheorem.corollary1_4_cliqueFactor_rfl",
+    "KKMS.MainTheorem.corollary1_5_digraphOHS1_rfl",
+    "KKMS.MainTheorem.proposition1_6_sharpness_rfl",
+    "KKMS.MainTheorem.proposition7_10_limitExample_rfl",
+    "KKMS.MainTheorem.theorem9_1_imbalance_rfl",
+    "KKMS.MainTheorem.theorem1_3_construction_rfl",
+    "KKMS.MainTheorem.theorem1_2_decision_of_kkOre_rfl",
+    "KKMS.MainTheorem.theorem1_2_decision",
+    "KKMS.MainTheorem.theorem1_2_decision_rfl",
+    "KKMS.MainTheorem.theorem1_1_strictOreSpace",
+    "KKMS.MainTheorem.theorem1_1_strictOreSpace_rfl",
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace",
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace_rfl",
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1",
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1_rfl",
+    "KKMS.MainTheorem.proposition1_4_sharpness",
+    "KKMS.MainTheorem.proposition1_4_sharpness_rfl",
+    "KKMS.MainTheorem.theorem1_5_linear_decision",
+    "KKMS.MainTheorem.theorem1_5_linear_decision_rfl",
+    "KKMS.MainTheorem.proposition8_10_limitExample",
+    "KKMS.MainTheorem.proposition8_10_limitExample_rfl",
+    "KKMS.MainTheorem.theorem1_6_compensationStages",
+    "KKMS.MainTheorem.theorem1_6_compensationStages_rfl",
+    "KKMS.MainTheorem.theorem1_7_reductionChain",
+    "KKMS.MainTheorem.theorem1_7_reductionChain_rfl",
+    "KKMS.MainTheorem.theorem1_8_fixedDecision",
+    "KKMS.MainTheorem.theorem1_8_fixedDecision_rfl",
+    "KKMS.MainTheorem.theorem1_7_componentConstruction",
+    "KKMS.MainTheorem.theorem1_7_componentConstruction_rfl",
+    "KKMS.MainTheorem.theorem1_7_componentReport",
+    "KKMS.MainTheorem.theorem1_7_componentReport_rfl",
+    "KKMS.MainTheorem.theorem1_6_compensationSearch",
+    "KKMS.MainTheorem.theorem1_6_compensationSearch_rfl",
+    "KKMS.MainTheorem.verified_bundle",
+    "KKOre.kierstead_kostochka_ore",
+    "KKMS.admissible_equitable",
+    "KKMS.EqualityDecision.hereditary",
+    "KKMS.EqualityDecision.obstruction_iff",
+    "KKMS.Compact.scan_spec",
+    "KKMS.Compact.padding_degree",
+    "KKMS.Compact.padding_le",
+    "KKMS.Compact.incidence_original",
+    "KKMS.Compact.originalRow_spec",
+    "KKMS.Compact.originalRow_total",
+    "KKMS.Compact.frontier_slots",
+    "KKMS.Compact.frontier_disjoint",
+    "KKMS.ShortStack.init",
+    "KKMS.ShortStack.miss",
+    "KKMS.ShortStack.refresh",
+    "KKMS.weighted_short_rounds",
+    "KKMS.strictOreColor_weighted",
+    "KKMS.StrictSpaceCost.indexed_bound",
+    "KKMS.backEdgeCount",
+    "KKMS.Linear.local_probes",
+    "KKMS.Linear.pivots_spec",
+    "KKMS.Linear.finish_spec",
+    "KKMS.Linear.components_spec",
+    "KKMS.Linear.classify_eq",
+    "KKMS.Linear.rigidity_spec",
+    "KKMS.Linear.decision_spec",
+    "KKMS.SwitchRadius.replay",
+    "KKMS.SwitchRadius.radius",
+    "KKMS.SwitchRadius.search_size",
+    "KKMS.Compensation.block_size",
+    "KKMS.Compensation.square_size",
+    "KKMS.Compensation.descent_bound",
+    "KKMS.Compensation.stages",
+    "KKMS.ReductionChain.base_sound",
+    "KKMS.ReductionChain.immediate",
+    "KKMS.ReductionChain.padded_spec",
+    "KKMS.ReductionChain.construct_spec",
+    "KKMS.DenseLift.assign_spec",
+    "KKMS.DenseLift.common",
+    "KKMS.LeafRouting.redirect_spec",
+    "KKMS.LeafRouting.leaves",
+    "KKMS.FixedCounting.queue_impossible",
+    "KKMS.FixedCounting.payments",
+    "KKMS.FixedCounting.certificate",
+    "KKMS.FixedCounting.pressure",
+    "KKMS.FixedCounting.potential_bound",
+    "KKMS.FixedCounting.strict_descent",
+    "KKMS.FixedCounting.replay_progress",
+    "KKMS.FixedCounting.payment_sum",
+    "KKMS.FixedCounting.two_helpers",
+    "KKMS.FixedCounting.many_helpers",
+    "KKMS.FixedSchedule.geometric",
+    "KKMS.FixedSchedule.CallTree.cost",
+    "KKMS.FixedSchedule.CallTree.fixed_bounds",
+    "KKMS.FixedSchedule.palette_depth",
+    "KKMS.FixedPalette.balanced_exception",
+    "KKMS.FixedPalette.direct",
+    "KKMS.SwitchRadius.test_spec",
+    "KKMS.SwitchRadius.trace_of_success",
+    "KKMS.SwitchRadius.search_spec",
+    "KKMS.ShortStack.hit",
+    "KKMS.ShortStack.complete",
+    "KKMS.ShortStack.inspect_spec",
+    "KKMS.ShortStack.push_bound",
+    "KKMS.ShortStack.exchange",
+    "KKMS.PortTrials.used_edge",
+    "KKMS.PortTrials.third",
+    "KKMS.PortTrials.second",
+    "KKMS.PortTrials.select_spec",
+    "KKMS.PortTrials.largeTrial_spec",
+    "KKMS.MixedConstruction.cap",
+    "KKMS.MixedConstruction.peelFour_spec",
+    "KKMS.MixedConstruction.four_components",
+    "KKMS.MixedConstruction.includes_chain",
+    "KKMS.MixedConstruction.construct_spec",
+    "KKMS.Linear.report_spec",
+    "KKMS.Compact.read_row",
+    "KKMS.Compact.shared_capacity",
+    "KKMS.Compact.index_slots",
+    "KKMS.Compact.rootNode_eq",
+    "KKMS.indexedColor_eq",
+    "KKMS.Compact.incidence_slots",
+    "KKMS.Compact.workspace",
+    "KKMS.StageSearch.portTest_spec",
+    "KKMS.StageSearch.switches_spec",
+    "KKMS.StageSearch.local_states",
+    "KKMS.StageSearch.descend_spec",
+    "KKMS.StageSearch.initial",
+    "KKMS.StageSearch.budget",
+    "KKMS.StageSearch.solve_spec",
+    "KKMS.FixedSchedule.halving",
+    "KKMS.FixedSchedule.cutoff",
+    "KKMS.FixedSchedule.logarithmic_depth",
+    "KKMS.FixedSchedule.CallTree.connected_cost",
+    "KKMS.FixedSchedule.CallTree.connected_bound",
+    "KKMS.MainTheorem.theorem1_7_soloFive",
+    "KKMS.MainTheorem.theorem1_7_soloFive_rfl",
+    "KKMS.MainTheorem.theorem1_8_accessPhase",
+    "KKMS.MainTheorem.theorem1_8_accessPhase_rfl",
+    "KKMS.MainTheorem.theorem1_8_contactMatching",
+    "KKMS.MainTheorem.theorem1_8_contactMatching_rfl",
+    "KKMS.HelperChoice.root_mem",
+    "KKMS.HelperChoice.row_bound",
+    "KKMS.HelperChoice.select_spec",
+    "KKMS.HelperChoice.exposed_count",
+    "KKMS.HelperChoice.helper_spec",
+    "KKMS.HelperChoice.conflicts_spec",
+    "KKMS.ExposureQueue.seed",
+    "KKMS.ExposureQueue.patch",
+    "KKMS.ExposureQueue.step",
+    "KKMS.ExposureQueue.exhausted",
+    "KKMS.ExposureQueue.search_spec",
+    "KKMS.ExposureQueue.maximum",
+    "KKMS.ExposureQueue.loop_spec",
+    "KKMS.ExposureQueue.solve_spec",
+    "KKMS.ExposureQueue.doubles_spec",
+    "KKMS.ShortStack.rows_eq",
+    "KKMS.ShortStack.enqueue_spec",
+    "KKMS.ShortStack.remainder",
+    "KKMS.ShortStack.beginInterval",
+    "KKMS.ShortStack.Account.finish",
+    "KKMS.ShortStack.Account.advance",
+    "KKMS.ShortStack.Account.single",
+    "KKMS.ShortStack.Account.inspect_bounds",
+    "KKMS.ShortStack.Account.triple",
+    "KKMS.cutSearchStep_short_spec",
+    "KKMS.cutSearchLoop_spec",
+    "KKMS.runCutSearch_spec",
+    "KKMS.unaryChild",
+    "KKMS.binaryChildren",
+    "KKMS.strictNode_spec",
+    "KKMS.strictOreSpace_spec",
+    "KKMS.place_spec",
+    "KKMS.Compact.visit_inv",
+    "KKMS.Compact.execution_space",
+    "KKMS.Imbalance.atCenter_sound",
+    "KKMS.Imbalance.missing_none",
+    "KKMS.Imbalance.center_none",
+    "KKMS.ImbalanceRegular.regular_counts",
+    "KKMS.LargeBlocks.probe_spec",
+    "KKMS.LargeBlocks.front_spec",
+    "KKMS.LargeBlocks.blocks",
+    "KKMS.LargeBlocks.closed_mutual",
+    "KKMS.LargeBlocks.lost",
+    "KKMS.LargeBlocks.contact_spec",
+    "KKMS.LargeBlocks.overlap_spec",
+    "KKMS.LargeBlocks.switch_spec",
+    "KKMS.LargeBlocks.large_spec",
+    "KKMS.LargeBlocks.start_spec",
+    "KKMS.DenseLift.restore_counted",
+    "KKMS.DenseLift.restore_spec",
+    "KKMS.PortWalk.walk_spec",
+    "KKMS.PortWalk.start_spec",
+    "KKMS.PortWalk.writes_bound",
+    "KKMS.PortWalk.separate_eq",
+    "KKMS.SquareSearch.first_eq",
+    "KKMS.SquareSearch.first_bound",
+    "KKMS.SquareSearch.run_eq",
+    "KKMS.SquareSearch.visits",
+    "KKMS.PathIndex.fill_spec",
+    "KKMS.PathIndex.location_spec",
+    "KKMS.PathIndex.rotate_eq",
+    "KKMS.PathIndex.shift_eq",
+    "KKMS.CycleSearch.trace_spec",
+    "KKMS.CycleSearch.writes_bound",
+    "KKMS.CycleSearch.index_bound",
+    "KKMS.CycleSearch.turn_spec",
+    "KKMS.CycleSearch.run_spec",
+    "KKMS.CycleSearch.work_bound",
+    "KKMS.FixedPhase.shift_spec",
+    "KKMS.FixedPhase.contacts",
+    "KKMS.FixedPhase.size",
+    "KKMS.FixedPhase.capacity",
+    "KKMS.FixedPhase.induced_degree",
+    "KKMS.FixedPhase.labels",
+    "KKMS.FixedPhase.route_eq",
+    "KKMS.FixedPhase.route_spec",
+    "KKMS.FixedPhase.stalled",
+    "KKMS.AccessTree.edge_iff",
+    "KKMS.AccessTree.build_spec",
+    "KKMS.AccessTree.valid",
+    "KKMS.AccessTree.terminal_spec",
+    "KKMS.RepairFour.soloExit_spec",
+    "KKMS.SoloFive.pair_spec",
+    "KKMS.SoloFive.child",
+    "KKMS.SoloFive.repair_spec",
+    "KKMS.SoloFive.one",
+    "KKMS.Insertion.five_spec",
+    "KKMS.Insertion.improve_spec",
+    "KKMS.DirectDeparture.extend_spec",
+    "KKMS.DirectDeparture.three_spec",
+    "KKMS.DirectDeparture.fourFrom_spec",
+    "KKMS.DirectDeparture.fiveFrom_spec",
+    "KKMS.DirectDeparture.attempt_spec",
+    "KKMS.DirectDeparture.three_complete",
+    "KKMS.DirectDeparture.fourFrom_complete",
+    "KKMS.DirectDeparture.fiveFrom_complete",
+    "KKMS.Insertion.firstPass_spec",
+    "KKMS.Insertion.advance_spec",
+    "KKMS.Insertion.loop_spec",
+    "KKMS.Insertion.edge_count",
+    "KKMS.Insertion.run_spec",
+    "KKMS.Insertion.subgraph",
+    "KKMS.Insertion.prefix_spec",
+    "KKMS.Insertion.four_complete",
+    "KKMS.Insertion.trace_bound",
+    "KKMS.Insertion.trace_prefix",
+    "KKMS.Insertion.trace_depth",
+    "KKMS.ContactRows.group_spec",
+    "KKMS.ContactRows.read",
+    "KKMS.ContactRows.total",
+    "KKMS.ContactRows.contacts",
+    "KKMS.ContactRows.double",
+    "KKMS.ContactRows.missing_eq",
+    "KKMS.ContactRows.incoming_eq",
+    "KKMS.ContactRows.outgoing_eq",
+    "KKMS.ContactRows.center_eq",
+    "KKMS.ContactRows.indexed_eq",
+    "KKMS.ContactRows.start_eq",
+    "KKMS.CutBuckets.advanceLow_eq",
+    "KKMS.CutBuckets.mark_spec",
+    "KKMS.CutBuckets.batch_spec",
+    "KKMS.buildReservation_of_batch",
+    "KKMS.CutBuckets.changed_bound",
+    "KKMS.CutBuckets.rekey_eq",
+    "KKMS.CutBuckets.advance_eq",
+    "KKMS.CutBuckets.all_length",
+    "KKMS.CutBuckets.cover",
+    "KKMS.ComponentVolumes.powers",
+    "KKMS.ComponentVolumes.component_edges",
+    "KKMS.ComponentVolumes.weighted_lists",
+    "KKMS.ResidualChain.finish_spec",
+    "KKMS.ResidualChain.solve_spec",
+    "KKMS.ResidualChain.padded_spec",
+    "KKMS.ResidualChain.piece_spec",
+    "KKMS.MixedConstruction.continueChain_spec",
+    "KKMS.MainTheorem.theorem1_1_strictOreRAM",
+    "KKMS.MainTheorem.theorem1_1_strictOreRAM_rfl",
+    "KKMS.MainTheorem.theorem1_6_compensationRAM",
+    "KKMS.MainTheorem.theorem1_6_compensationRAM_rfl",
+    "KKMS.MainTheorem.theorem1_7_fullConstruction",
+    "KKMS.MainTheorem.theorem1_7_fullConstruction_rfl",
+    "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction",
+    "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction_rfl",
+    "KKMS.MainTheorem.theorem1_8_fullConstruction",
+    "KKMS.MainTheorem.theorem1_8_fullConstruction_rfl",
+    "KKMS.MainTheorem.theorem1_8_scheduledConstruction",
+    "KKMS.MainTheorem.theorem1_8_scheduledConstruction_rfl",
+    "KKMS.MainTheorem.theorem1_1_strictOreOp",
+    "KKMS.MainTheorem.theorem1_1_strictOreOp_rfl",
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorOp",
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorOp_rfl",
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1Op",
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1Op_rfl",
+    "KKMS.MainTheorem.theorem1_5_linearDecisionOp",
+    "KKMS.MainTheorem.theorem1_5_linearDecisionOp_rfl",
+    "KKMS.MainTheorem.theorem1_6_compensationLinearOp",
+    "KKMS.MainTheorem.theorem1_6_compensationLinearOp_rfl",
+    "KKMS.MainTheorem.theorem1_7_fullConstructionOp",
+    "KKMS.MainTheorem.theorem1_7_fullConstructionOp_rfl",
+    "KKMS.MainTheorem.theorem1_7_dynamicChainOp",
+    "KKMS.MainTheorem.theorem1_7_dynamicChainOp_rfl",
+    "KKMS.MainTheorem.theorem1_8_fixedPaletteOp",
+    "KKMS.MainTheorem.theorem1_8_fixedPaletteOp_rfl",
+    "KKMS.MainTheorem.theorem1_9_smallOrderOp",
+    "KKMS.MainTheorem.theorem1_9_smallOrderOp_rfl",
+    "KKMS.MainTheorem.theorem1_9_sparseHeavyOp",
+    "KKMS.MainTheorem.theorem1_9_sparseHeavyOp_rfl",
+    "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp",
+    "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp_rfl",
+    "KKMS.MainTheorem.lemma10_1_loadOp",
+    "KKMS.MainTheorem.lemma10_1_loadOp_rfl",
+    "KKMS.MainTheorem.lemma10_2_threeShiftOp",
+    "KKMS.MainTheorem.lemma10_2_threeShiftOp_rfl",
+    "KKMS.MainTheorem.lemma8_1_linearPairOp",
+    "KKMS.MainTheorem.lemma8_1_linearPairOp_rfl",
+    "KKMS.MainTheorem.lemma8_5_moveHoleOp",
+    "KKMS.MainTheorem.lemma8_5_moveHoleOp_rfl",
+    "KKMS.StrictRAM.liveWords_at_visit",
+    "KKMS.StrictRAM.ramWork_bound",
+    "KKMS.StrictRAM.strictOreRAM_spec",
+    "KKMS.StrictOp.strictOreOp_spec",
+    "KKMS.DigraphOp.cliqueFactorOp_spec",
+    "KKMS.DigraphOp.reorderLoop_validReorderSeq",
+    "KKMS.DigraphOp.digraphOp_spec",
+    "KKMS.DigraphOp.totalBackArcs_twoGroupInitOrd_le_sum_mu",
+    "KKMS.DigraphOp.sum_mu_lt_two_kn",
+    "KKMS.LinearOp.decisionOp_spec",
+    "KKMS.CompensationRAM.LiveLayout.liveWords_eq_budget",
+    "KKMS.CompensationRAM.LiveLayout.liveWords_quadratic",
+    "KKMS.CompensationRAM.ramOps_bound",
+    "KKMS.CompensationRAM.compensationRAM_spec",
+    "KKMS.CompensationLinear.SparseLiveLayout.linear_space",
+    "KKMS.CompensationLinear.compensationOp_spec",
+    "KKMS.LinearPairAndHole.moveHoleAny_spec",
+    "KKMS.LinearPairAndHole.moveHoleAnyOp_spec",
+    "KKMS.LinearPairAndHole.linearPairOp_spec",
+    "KKMS.LinearPairAndHole.ValidShiftSeq_displaced_card_le",
+    "KKMS.LinearPairAndHole.threeShiftSearch_spec",
+    "KKMS.LinearPairAndHole.threeShiftOp_spec",
+    "KKMS.LinearPairAndHole.tripleSharp_spec",
+    "KKMS.Section10.solveLoadOp_spec",
+    "KKMS.Section10.solveTailSmallOp_spec",
+    "KKMS.Section10.solveTailSparseOp_spec",
+    "KKMS.Section10.solveTailSparseOp_edge_corollary",
+    "KKMS.FourOreClean.solveOneAccFourOre",
+    "KKMS.FourOreCleanTwo.cleanAllFourA2",
+    "KKMS.FourOreTwoPayer.solveTwoAccFourOre",
+    "KKMS.FourOreOnePayer.solveThreeAccFourOre",
+    "KKMS.FourOreOnePayer.repairNearFourOre",
+    "KKMS.FourOreOnePayer.solveResidualFourOre_exists",
+    "KKMS.FourOreOnePayer.solveOrdinaryFourOreEquitable_exists",
+    "KKMS.FourOreOnePayer.solveFourOre_full",
+    "KKMS.FiveTwoPayer.solveThreeAccFive",
+    "KKMS.FiveColorExact.solveTwoAccFive",
+    "KKMS.FiveColorExact.repairNearFiveExact",
+    "KKMS.FiveColorExact.solveResidualFiveExact_exists",
+    "KKMS.FiveColorExact.solveOrdinaryFiveExactEquitable_exists",
+    "KKMS.FiveColorExact.solveFiveExact_full",
+    "KKMS.Section8Theorem.reachesBase_of_smallOrStrict",
+    "KKMS.Section8Theorem.ordinarySolver_spec",
+    "KKMS.Section8Theorem.solveSection8Op_cost_bounds",
+    "KKMS.Section8Theorem.solveSection8Op_spec",
+    "KKMS.Section8Theorem.solveSection8_spec",
+    "KKMS.Section8Theorem.solveSection8_spec_textbook",
+    "KKMS.Section8Theorem.pathGraph_section8_r4_r5",
+    "KKMS.FixedOneInacc.solveOneInacc_spec",
+    "KKMS.FixedChains.soloExchange_spec",
+    "KKMS.FixedChainLoop.cleanAllBicliques_spec",
+    "KKMS.FixedBoundary.solveBoundary_fn_spec",
+    "KKMS.FixedHelpers.initHelperEnv_fn_spec",
+    "KKMS.FixedLocalEngine.runLocalEngine_fn_spec",
+    "KKMS.FixedReplayCore.testBipartiteReplay_fn_spec",
+    "KKMS.FixedReplayTwo.solveReplayTwo_fn_spec",
+    "KKMS.FixedReplayReq.runRequest_fn_spec",
+    "KKMS.FixedReplayPin.pinSurviving_deg2_fn_spec",
+    "KKMS.FixedDescent.solveDescent_fn_spec",
+    "KKMS.FixedBalance.attachOddBicliques_spec",
+    "KKMS.FixedTheorem.solvePhaseFixed_fn_spec",
+    "KKMS.FixedTheorem.solveNearFixed_fn_spec",
+    "KKMS.FixedTheorem.solveDivisibleStep_fn_spec",
+    "KKMS.FixedTheorem.solveOrdinaryFixed_fn_spec",
+    "KKMS.FixedTheorem.solveFixedByComponents_fn_spec",
+    "KKMS.FixedMain.solveFixedFullOp_spec",
+    "KKMS.FixedMain.solveFixedFull_spec"
+  ],
+  "computable_solvers": [
+    "KKMS.StrictOp.strictOreOp",
+    "KKMS.DigraphOp.cliqueFactorOp",
+    "KKMS.DigraphOp.digraphOp",
+    "KKMS.LinearOp.decisionOp",
+    "KKMS.CompensationLinear.compensationOp",
+    "KKMS.LinearPairAndHole.moveHoleAny",
+    "KKMS.LinearPairAndHole.moveHoleAnyOp",
+    "KKMS.LinearPairAndHole.linearPairOp",
+    "KKMS.LinearPairAndHole.threeShiftOp",
+    "KKMS.Section10.solveLoadOp",
+    "KKMS.Section10.solveTailSmallOp",
+    "KKMS.Section10.solveTailSparseOp",
+    "KKMS.Section8Theorem.ordinarySolver",
+    "KKMS.Section8Theorem.solveSection8Op",
+    "KKMS.Section8Theorem.solveSection8",
+    "KKMS.FixedTheorem.divOracleFixed",
+    "KKMS.FixedTheorem.solveOrdinaryFixed_fn",
+    "KKMS.FixedTheorem.solveFixedByComponents_fn",
+    "KKMS.FixedMain.solveFixedFullOp",
+    "KKMS.FixedMain.solveFixedFull"
+  ],
+  "computability_and_eval": "COMPUTABILITY_OK\n(\"1_strictOreOp\", true, true, 42888)\n(\"2_cliqueFactorOp\", true, true, 42965)\n(\"3_digraphOp\", true, true, 0)\n(\"4_decisionOp\", true, some true)\n(\"5_compensationOp\", true, true)\n(\"6_moveHoleAny\", 0)\n(\"7_moveHoleAnyOp\", true, true, 0)\n(\"8_linearPairOp\", true, true)\n(\"9_threeShiftOp\", true, true, 3)\n(\"10_solveLoadOp\", true, true)\n(\"11_solveTailSmallOp\", true, true)\n(\"12_solveTailSparseOp\", true, true)\n(\"13_ordinarySolver\", 2)\n(\"14_solveSection8Op\", true, 1924919213667189012343367811143176537, true, 1924919213667189012343367811143176507)\n(\"15_solveSection8\", true, 692970916920188044443612412011543547)\n(\"16_divOracleFixed\", 2, 36)\n(\"17_solveOrdinaryFixed_fn\", 2, 36)\n(\"18_solveFixedByComponents_fn\", true, 1)\n(\"19_solveFixedFullOp\", true, true, 45)\n(\"20_solveFixedFull\", true, 45)",
+  "build_ran": true,
+  "total_lines": 165702,
+  "axioms": {
+    "KKMS.MainTheorem.theorem1_1_strictOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_existence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_4_cliqueFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_5_digraphOHS1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition1_6_sharpness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition7_10_limitExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem9_1_imbalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_3_construction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_2_decision_of_kkOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOre_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_existence_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_4_cliqueFactor_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_5_digraphOHS1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition1_6_sharpness_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition7_10_limitExample_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem9_1_imbalance_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_3_construction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_2_decision_of_kkOre_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_2_decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_2_decision_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreSpace_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition1_4_sharpness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition1_4_sharpness_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_5_linear_decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_5_linear_decision_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition8_10_limitExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.proposition8_10_limitExample_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationStages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationStages_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_reductionChain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_reductionChain_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fixedDecision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fixedDecision_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_componentConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_componentConstruction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_componentReport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_componentReport_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationSearch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationSearch_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.verified_bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKOre.kierstead_kostochka_ore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.admissible_equitable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.EqualityDecision.hereditary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.EqualityDecision.obstruction_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.scan_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.padding_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.padding_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.incidence_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.originalRow_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.originalRow_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.frontier_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.frontier_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.init": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.miss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.refresh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.weighted_short_rounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.strictOreColor_weighted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StrictSpaceCost.indexed_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.backEdgeCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.local_probes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.pivots_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.finish_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.components_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.classify_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.rigidity_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.decision_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.replay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.search_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compensation.block_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compensation.square_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compensation.descent_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compensation.stages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ReductionChain.base_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ReductionChain.immediate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ReductionChain.padded_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ReductionChain.construct_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DenseLift.assign_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DenseLift.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LeafRouting.redirect_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LeafRouting.leaves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.queue_impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.pressure": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.potential_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.strict_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.replay_progress": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.payment_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.two_helpers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedCounting.many_helpers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.CallTree.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.CallTree.fixed_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.palette_depth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPalette.balanced_exception": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPalette.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.test_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.trace_of_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SwitchRadius.search_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.inspect_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.push_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortTrials.used_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortTrials.third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortTrials.second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortTrials.select_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortTrials.largeTrial_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.peelFour_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.four_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.includes_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.construct_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Linear.report_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.read_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.shared_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.index_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.rootNode_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.indexedColor_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.incidence_slots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.workspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.portTest_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.switches_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.local_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.descend_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.StageSearch.solve_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.halving": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.logarithmic_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.CallTree.connected_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedSchedule.CallTree.connected_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_soloFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_soloFive_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_accessPhase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_accessPhase_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_contactMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_contactMatching_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.root_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.row_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.select_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.exposed_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.helper_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.HelperChoice.conflicts_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.patch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.exhausted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.search_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.loop_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.solve_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ExposureQueue.doubles_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.rows_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.enqueue_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.beginInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.Account.finish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.Account.advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.Account.single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.Account.inspect_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ShortStack.Account.triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.cutSearchStep_short_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.cutSearchLoop_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.runCutSearch_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.unaryChild": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.binaryChildren": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.strictNode_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.strictOreSpace_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.place_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.visit_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Compact.execution_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Imbalance.atCenter_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Imbalance.missing_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Imbalance.center_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ImbalanceRegular.regular_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.probe_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.front_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.closed_mutual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.lost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.contact_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.overlap_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.switch_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.large_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LargeBlocks.start_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DenseLift.restore_counted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DenseLift.restore_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortWalk.walk_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortWalk.start_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortWalk.writes_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PortWalk.separate_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SquareSearch.first_eq": [],
+    "KKMS.SquareSearch.first_bound": [],
+    "KKMS.SquareSearch.run_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SquareSearch.visits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PathIndex.fill_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PathIndex.location_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PathIndex.rotate_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.PathIndex.shift_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.trace_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.writes_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.index_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.turn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.run_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CycleSearch.work_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.shift_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.contacts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.induced_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.labels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.route_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.route_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedPhase.stalled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.AccessTree.edge_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.AccessTree.build_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.AccessTree.valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.AccessTree.terminal_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.RepairFour.soloExit_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SoloFive.pair_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SoloFive.child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SoloFive.repair_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.SoloFive.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.five_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.improve_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.extend_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.three_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.fourFrom_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.fiveFrom_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.attempt_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.three_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.fourFrom_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DirectDeparture.fiveFrom_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.firstPass_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.advance_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.loop_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.edge_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.run_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.subgraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.prefix_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.four_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.trace_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Insertion.trace_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.group_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.read": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.contacts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.double": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.missing_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.incoming_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.outgoing_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.center_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.indexed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ContactRows.start_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.advanceLow_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.mark_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.batch_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.buildReservation_of_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.changed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.rekey_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.advance_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.all_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CutBuckets.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ComponentVolumes.powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ComponentVolumes.component_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ComponentVolumes.weighted_lists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ResidualChain.finish_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ResidualChain.solve_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ResidualChain.padded_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.ResidualChain.piece_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MixedConstruction.continueChain_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreRAM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreRAM_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationRAM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationRAM_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_fullConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_fullConstruction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fullConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fullConstruction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_scheduledConstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_scheduledConstruction_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_1_strictOreOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_2_cliqueFactorOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1Op": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.corollary1_3_digraphOHS1Op_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_5_linearDecisionOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_5_linearDecisionOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationLinearOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_6_compensationLinearOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_fullConstructionOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_fullConstructionOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_dynamicChainOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_7_dynamicChainOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fixedPaletteOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_8_fixedPaletteOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_smallOrderOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_smallOrderOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_sparseHeavyOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_sparseHeavyOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma10_1_loadOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma10_1_loadOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma10_2_threeShiftOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma10_2_threeShiftOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma8_1_linearPairOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma8_1_linearPairOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma8_5_moveHoleOp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.MainTheorem.lemma8_5_moveHoleOp_rfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StrictRAM.liveWords_at_visit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StrictRAM.ramWork_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.StrictRAM.strictOreRAM_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.StrictOp.strictOreOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DigraphOp.cliqueFactorOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DigraphOp.reorderLoop_validReorderSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DigraphOp.digraphOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DigraphOp.totalBackArcs_twoGroupInitOrd_le_sum_mu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.DigraphOp.sum_mu_lt_two_kn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearOp.decisionOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CompensationRAM.LiveLayout.liveWords_eq_budget": [
+      "propext"
+    ],
+    "KKMS.CompensationRAM.LiveLayout.liveWords_quadratic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.CompensationRAM.ramOps_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.CompensationRAM.compensationRAM_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.CompensationLinear.SparseLiveLayout.linear_space": [
+      "propext",
+      "Quot.sound"
+    ],
+    "KKMS.CompensationLinear.compensationOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.moveHoleAny_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.moveHoleAnyOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.linearPairOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.ValidShiftSeq_displaced_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.threeShiftSearch_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.threeShiftOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.LinearPairAndHole.tripleSharp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section10.solveLoadOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section10.solveTailSmallOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section10.solveTailSparseOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section10.solveTailSparseOp_edge_corollary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreClean.solveOneAccFourOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreCleanTwo.cleanAllFourA2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreTwoPayer.solveTwoAccFourOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreOnePayer.solveThreeAccFourOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreOnePayer.repairNearFourOre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreOnePayer.solveResidualFourOre_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreOnePayer.solveOrdinaryFourOreEquitable_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FourOreOnePayer.solveFourOre_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveTwoPayer.solveThreeAccFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveColorExact.solveTwoAccFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveColorExact.repairNearFiveExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveColorExact.solveResidualFiveExact_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveColorExact.solveOrdinaryFiveExactEquitable_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FiveColorExact.solveFiveExact_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.reachesBase_of_smallOrStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.ordinarySolver_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.solveSection8Op_cost_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.solveSection8Op_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.solveSection8_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.solveSection8_spec_textbook": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.Section8Theorem.pathGraph_section8_r4_r5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedOneInacc.solveOneInacc_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedChains.soloExchange_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedChainLoop.cleanAllBicliques_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedBoundary.solveBoundary_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedHelpers.initHelperEnv_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedLocalEngine.runLocalEngine_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedReplayCore.testBipartiteReplay_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedReplayTwo.solveReplayTwo_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedReplayReq.runRequest_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedReplayPin.pinSurviving_deg2_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedDescent.solveDescent_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedBalance.attachOddBicliques_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedTheorem.solvePhaseFixed_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedTheorem.solveNearFixed_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedTheorem.solveDivisibleStep_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedTheorem.solveOrdinaryFixed_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedTheorem.solveFixedByComponents_fn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedMain.solveFixedFullOp_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "KKMS.FixedMain.solveFixedFull_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "raw_print_axioms": "'KKMS.MainTheorem.theorem1_1_strictOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_existence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_4_cliqueFactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_5_digraphOHS1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition1_6_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition7_10_limitExample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem9_1_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_3_construction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_2_decision_of_kkOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOre_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_existence_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_4_cliqueFactor_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_5_digraphOHS1_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition1_6_sharpness_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition7_10_limitExample_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem9_1_imbalance_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_3_construction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_2_decision_of_kkOre_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_2_decision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_2_decision_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreSpace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreSpace_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_2_cliqueFactorSpace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_2_cliqueFactorSpace_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_3_digraphOHS1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_3_digraphOHS1_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition1_4_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition1_4_sharpness_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_5_linear_decision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_5_linear_decision_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition8_10_limitExample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.proposition8_10_limitExample_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationStages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationStages_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_reductionChain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_reductionChain_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fixedDecision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fixedDecision_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_componentConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_componentConstruction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_componentReport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_componentReport_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationSearch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationSearch_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKOre.kierstead_kostochka_ore' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.admissible_equitable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.EqualityDecision.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.EqualityDecision.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.scan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.padding_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.padding_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.incidence_original' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.originalRow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.originalRow_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.frontier_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.frontier_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.init' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.miss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.refresh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.weighted_short_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.strictOreColor_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StrictSpaceCost.indexed_bound' depends on axioms: [propext, Quot.sound]\n'KKMS.backEdgeCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.local_probes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.pivots_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.finish_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.components_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.classify_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.rigidity_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.decision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.replay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.search_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compensation.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compensation.square_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compensation.descent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compensation.stages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ReductionChain.base_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ReductionChain.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ReductionChain.padded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ReductionChain.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DenseLift.assign_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DenseLift.common' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LeafRouting.redirect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LeafRouting.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.queue_impossible' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedCounting.payments' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.pressure' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedCounting.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.replay_progress' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedCounting.payment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.two_helpers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedCounting.many_helpers' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedSchedule.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.CallTree.cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.CallTree.fixed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.palette_depth' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedPalette.balanced_exception' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPalette.direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.trace_of_success' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SwitchRadius.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.inspect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.push_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortTrials.used_edge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortTrials.third' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortTrials.second' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortTrials.select_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortTrials.largeTrial_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.peelFour_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.four_components' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.includes_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.construct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Linear.report_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.read_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.shared_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.index_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.rootNode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.indexedColor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.incidence_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.workspace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.portTest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.switches_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.local_states' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.descend_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StageSearch.budget' depends on axioms: [propext, Quot.sound]\n'KKMS.StageSearch.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.halving' depends on axioms: [propext, Quot.sound]\n'KKMS.FixedSchedule.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.logarithmic_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.CallTree.connected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedSchedule.CallTree.connected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_soloFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_soloFive_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_accessPhase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_accessPhase_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_contactMatching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_contactMatching_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.root_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.select_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.exposed_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.helper_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.HelperChoice.conflicts_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.patch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.loop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ExposureQueue.doubles_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.rows_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.enqueue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.beginInterval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.Account.finish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.Account.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.Account.single' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.Account.inspect_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ShortStack.Account.triple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.cutSearchStep_short_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.cutSearchLoop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.runCutSearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.unaryChild' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.binaryChildren' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.strictNode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.strictOreSpace_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.place_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.visit_inv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Compact.execution_space' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Imbalance.atCenter_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Imbalance.missing_none' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Imbalance.center_none' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ImbalanceRegular.regular_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.probe_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.front_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.closed_mutual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.lost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.contact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.overlap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.switch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.large_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LargeBlocks.start_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DenseLift.restore_counted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DenseLift.restore_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortWalk.walk_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortWalk.start_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortWalk.writes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PortWalk.separate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SquareSearch.first_eq' does not depend on any axioms\n'KKMS.SquareSearch.first_bound' does not depend on any axioms\n'KKMS.SquareSearch.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SquareSearch.visits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PathIndex.fill_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PathIndex.location_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PathIndex.rotate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.PathIndex.shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.trace_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.writes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.turn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CycleSearch.work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.shift_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.induced_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.labels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.route_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.route_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedPhase.stalled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.AccessTree.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.AccessTree.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.AccessTree.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.AccessTree.terminal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.RepairFour.soloExit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SoloFive.pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SoloFive.child' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SoloFive.repair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.SoloFive.one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.five_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.improve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.extend_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.three_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.fourFrom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.fiveFrom_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.attempt_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.three_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.fourFrom_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DirectDeparture.fiveFrom_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.firstPass_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.advance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.loop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.prefix_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.four_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.trace_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Insertion.trace_depth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.group_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.read' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.double' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.missing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.incoming_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.outgoing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.indexed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ContactRows.start_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.advanceLow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.mark_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.batch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.buildReservation_of_batch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.changed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.rekey_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.advance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.all_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CutBuckets.cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ComponentVolumes.powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ComponentVolumes.component_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ComponentVolumes.weighted_lists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ResidualChain.finish_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ResidualChain.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ResidualChain.padded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.ResidualChain.piece_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MixedConstruction.continueChain_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreRAM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreRAM_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationRAM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationRAM_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_fullConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_fullConstruction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_dynamicChainConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_dynamicChainConstruction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fullConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fullConstruction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_scheduledConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_scheduledConstruction_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_1_strictOreOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_2_cliqueFactorOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_2_cliqueFactorOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_3_digraphOHS1Op' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.corollary1_3_digraphOHS1Op_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_5_linearDecisionOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_5_linearDecisionOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationLinearOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_6_compensationLinearOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_fullConstructionOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_fullConstructionOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_dynamicChainOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_7_dynamicChainOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fixedPaletteOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_8_fixedPaletteOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_smallOrderOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_smallOrderOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_sparseHeavyOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_sparseHeavyOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_edgeCorollaryOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.theorem1_9_edgeCorollaryOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma10_1_loadOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma10_1_loadOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma10_2_threeShiftOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma10_2_threeShiftOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma8_1_linearPairOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma8_1_linearPairOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma8_5_moveHoleOp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.MainTheorem.lemma8_5_moveHoleOp_rfl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StrictRAM.liveWords_at_visit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StrictRAM.ramWork_bound' depends on axioms: [propext, Quot.sound]\n'KKMS.StrictRAM.strictOreRAM_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.StrictOp.strictOreOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DigraphOp.cliqueFactorOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DigraphOp.reorderLoop_validReorderSeq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DigraphOp.digraphOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DigraphOp.totalBackArcs_twoGroupInitOrd_le_sum_mu' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.DigraphOp.sum_mu_lt_two_kn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearOp.decisionOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CompensationRAM.LiveLayout.liveWords_eq_budget' depends on axioms: [propext]\n'KKMS.CompensationRAM.LiveLayout.liveWords_quadratic' depends on axioms: [propext, Quot.sound]\n'KKMS.CompensationRAM.ramOps_bound' depends on axioms: [propext, Quot.sound]\n'KKMS.CompensationRAM.compensationRAM_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.CompensationLinear.SparseLiveLayout.linear_space' depends on axioms: [propext, Quot.sound]\n'KKMS.CompensationLinear.compensationOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.moveHoleAny_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.moveHoleAnyOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.linearPairOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.ValidShiftSeq_displaced_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.threeShiftSearch_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.threeShiftOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.LinearPairAndHole.tripleSharp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section10.solveLoadOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section10.solveTailSmallOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section10.solveTailSparseOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section10.solveTailSparseOp_edge_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreClean.solveOneAccFourOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreCleanTwo.cleanAllFourA2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreTwoPayer.solveTwoAccFourOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreOnePayer.solveThreeAccFourOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreOnePayer.repairNearFourOre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreOnePayer.solveResidualFourOre_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreOnePayer.solveOrdinaryFourOreEquitable_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FourOreOnePayer.solveFourOre_full' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveTwoPayer.solveThreeAccFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveColorExact.solveTwoAccFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveColorExact.repairNearFiveExact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveColorExact.solveResidualFiveExact_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveColorExact.solveOrdinaryFiveExactEquitable_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FiveColorExact.solveFiveExact_full' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.reachesBase_of_smallOrStrict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.ordinarySolver_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.solveSection8Op_cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.solveSection8Op_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.solveSection8_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.solveSection8_spec_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.Section8Theorem.pathGraph_section8_r4_r5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedOneInacc.solveOneInacc_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedChains.soloExchange_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedChainLoop.cleanAllBicliques_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedBoundary.solveBoundary_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedHelpers.initHelperEnv_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedLocalEngine.runLocalEngine_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedReplayCore.testBipartiteReplay_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedReplayTwo.solveReplayTwo_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedReplayReq.runRequest_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedReplayPin.pinSurviving_deg2_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedDescent.solveDescent_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedBalance.attachOddBicliques_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedTheorem.solvePhaseFixed_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedTheorem.solveNearFixed_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedTheorem.solveDivisibleStep_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedTheorem.solveOrdinaryFixed_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedTheorem.solveFixedByComponents_fn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedMain.solveFixedFullOp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KKMS.FixedMain.solveFixedFull_spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "export": {
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "bytes": 846763698,
+    "lines": 15654462,
+    "sha256": "c6d7539db3229c613196b185da95cf2b12cdbb4a0c66eee070067392c847d6f9",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "KKMS.AccessTree.build_spec",
+      "KKMS.AccessTree.edge_iff",
+      "KKMS.AccessTree.terminal_spec",
+      "KKMS.AccessTree.valid",
+      "KKMS.Compact.execution_space",
+      "KKMS.Compact.frontier_disjoint",
+      "KKMS.Compact.frontier_slots",
+      "KKMS.Compact.incidence_original",
+      "KKMS.Compact.incidence_slots",
+      "KKMS.Compact.index_slots",
+      "KKMS.Compact.originalRow_spec",
+      "KKMS.Compact.originalRow_total",
+      "KKMS.Compact.padding_degree",
+      "KKMS.Compact.padding_le",
+      "KKMS.Compact.read_row",
+      "KKMS.Compact.rootNode_eq",
+      "KKMS.Compact.scan_spec",
+      "KKMS.Compact.shared_capacity",
+      "KKMS.Compact.visit_inv",
+      "KKMS.Compact.workspace",
+      "KKMS.Compensation.block_size",
+      "KKMS.Compensation.descent_bound",
+      "KKMS.Compensation.square_size",
+      "KKMS.Compensation.stages",
+      "KKMS.CompensationLinear.SparseLiveLayout.linear_space",
+      "KKMS.CompensationLinear.compensationOp_spec",
+      "KKMS.CompensationRAM.LiveLayout.liveWords_eq_budget",
+      "KKMS.CompensationRAM.LiveLayout.liveWords_quadratic",
+      "KKMS.CompensationRAM.compensationRAM_spec",
+      "KKMS.CompensationRAM.ramOps_bound",
+      "KKMS.ComponentVolumes.component_edges",
+      "KKMS.ComponentVolumes.powers",
+      "KKMS.ComponentVolumes.weighted_lists",
+      "KKMS.ContactRows.center_eq",
+      "KKMS.ContactRows.contacts",
+      "KKMS.ContactRows.double",
+      "KKMS.ContactRows.group_spec",
+      "KKMS.ContactRows.incoming_eq",
+      "KKMS.ContactRows.indexed_eq",
+      "KKMS.ContactRows.missing_eq",
+      "KKMS.ContactRows.outgoing_eq",
+      "KKMS.ContactRows.read",
+      "KKMS.ContactRows.start_eq",
+      "KKMS.ContactRows.total",
+      "KKMS.CutBuckets.advanceLow_eq",
+      "KKMS.CutBuckets.advance_eq",
+      "KKMS.CutBuckets.all_length",
+      "KKMS.CutBuckets.batch_spec",
+      "KKMS.CutBuckets.changed_bound",
+      "KKMS.CutBuckets.cover",
+      "KKMS.CutBuckets.mark_spec",
+      "KKMS.CutBuckets.rekey_eq",
+      "KKMS.CycleSearch.index_bound",
+      "KKMS.CycleSearch.run_spec",
+      "KKMS.CycleSearch.trace_spec",
+      "KKMS.CycleSearch.turn_spec",
+      "KKMS.CycleSearch.work_bound",
+      "KKMS.CycleSearch.writes_bound",
+      "KKMS.DenseLift.assign_spec",
+      "KKMS.DenseLift.common",
+      "KKMS.DenseLift.restore_counted",
+      "KKMS.DenseLift.restore_spec",
+      "KKMS.DigraphOp.cliqueFactorOp_spec",
+      "KKMS.DigraphOp.digraphOp_spec",
+      "KKMS.DigraphOp.reorderLoop_validReorderSeq",
+      "KKMS.DigraphOp.sum_mu_lt_two_kn",
+      "KKMS.DigraphOp.totalBackArcs_twoGroupInitOrd_le_sum_mu",
+      "KKMS.DirectDeparture.attempt_spec",
+      "KKMS.DirectDeparture.extend_spec",
+      "KKMS.DirectDeparture.fiveFrom_complete",
+      "KKMS.DirectDeparture.fiveFrom_spec",
+      "KKMS.DirectDeparture.fourFrom_complete",
+      "KKMS.DirectDeparture.fourFrom_spec",
+      "KKMS.DirectDeparture.three_complete",
+      "KKMS.DirectDeparture.three_spec",
+      "KKMS.EqualityDecision.hereditary",
+      "KKMS.EqualityDecision.obstruction_iff",
+      "KKMS.ExposureQueue.doubles_spec",
+      "KKMS.ExposureQueue.exhausted",
+      "KKMS.ExposureQueue.loop_spec",
+      "KKMS.ExposureQueue.maximum",
+      "KKMS.ExposureQueue.patch",
+      "KKMS.ExposureQueue.search_spec",
+      "KKMS.ExposureQueue.seed",
+      "KKMS.ExposureQueue.solve_spec",
+      "KKMS.ExposureQueue.step",
+      "KKMS.FiveColorExact.repairNearFiveExact",
+      "KKMS.FiveColorExact.solveFiveExact_full",
+      "KKMS.FiveColorExact.solveOrdinaryFiveExactEquitable_exists",
+      "KKMS.FiveColorExact.solveResidualFiveExact_exists",
+      "KKMS.FiveColorExact.solveTwoAccFive",
+      "KKMS.FiveTwoPayer.solveThreeAccFive",
+      "KKMS.FixedBalance.attachOddBicliques_spec",
+      "KKMS.FixedBoundary.solveBoundary_fn_spec",
+      "KKMS.FixedChainLoop.cleanAllBicliques_spec",
+      "KKMS.FixedChains.soloExchange_spec",
+      "KKMS.FixedCounting.certificate",
+      "KKMS.FixedCounting.many_helpers",
+      "KKMS.FixedCounting.payment_sum",
+      "KKMS.FixedCounting.payments",
+      "KKMS.FixedCounting.potential_bound",
+      "KKMS.FixedCounting.pressure",
+      "KKMS.FixedCounting.queue_impossible",
+      "KKMS.FixedCounting.replay_progress",
+      "KKMS.FixedCounting.strict_descent",
+      "KKMS.FixedCounting.two_helpers",
+      "KKMS.FixedDescent.solveDescent_fn_spec",
+      "KKMS.FixedHelpers.initHelperEnv_fn_spec",
+      "KKMS.FixedLocalEngine.runLocalEngine_fn_spec",
+      "KKMS.FixedMain.solveFixedFullOp_spec",
+      "KKMS.FixedMain.solveFixedFull_spec",
+      "KKMS.FixedOneInacc.solveOneInacc_spec",
+      "KKMS.FixedPalette.balanced_exception",
+      "KKMS.FixedPalette.direct",
+      "KKMS.FixedPhase.capacity",
+      "KKMS.FixedPhase.contacts",
+      "KKMS.FixedPhase.induced_degree",
+      "KKMS.FixedPhase.labels",
+      "KKMS.FixedPhase.route_eq",
+      "KKMS.FixedPhase.route_spec",
+      "KKMS.FixedPhase.shift_spec",
+      "KKMS.FixedPhase.size",
+      "KKMS.FixedPhase.stalled",
+      "KKMS.FixedReplayCore.testBipartiteReplay_fn_spec",
+      "KKMS.FixedReplayPin.pinSurviving_deg2_fn_spec",
+      "KKMS.FixedReplayReq.runRequest_fn_spec",
+      "KKMS.FixedReplayTwo.solveReplayTwo_fn_spec",
+      "KKMS.FixedSchedule.CallTree.connected_bound",
+      "KKMS.FixedSchedule.CallTree.connected_cost",
+      "KKMS.FixedSchedule.CallTree.cost",
+      "KKMS.FixedSchedule.CallTree.fixed_bounds",
+      "KKMS.FixedSchedule.cutoff",
+      "KKMS.FixedSchedule.geometric",
+      "KKMS.FixedSchedule.halving",
+      "KKMS.FixedSchedule.logarithmic_depth",
+      "KKMS.FixedSchedule.palette_depth",
+      "KKMS.FixedTheorem.solveDivisibleStep_fn_spec",
+      "KKMS.FixedTheorem.solveFixedByComponents_fn_spec",
+      "KKMS.FixedTheorem.solveNearFixed_fn_spec",
+      "KKMS.FixedTheorem.solveOrdinaryFixed_fn_spec",
+      "KKMS.FixedTheorem.solvePhaseFixed_fn_spec",
+      "KKMS.FourOreClean.solveOneAccFourOre",
+      "KKMS.FourOreCleanTwo.cleanAllFourA2",
+      "KKMS.FourOreOnePayer.repairNearFourOre",
+      "KKMS.FourOreOnePayer.solveFourOre_full",
+      "KKMS.FourOreOnePayer.solveOrdinaryFourOreEquitable_exists",
+      "KKMS.FourOreOnePayer.solveResidualFourOre_exists",
+      "KKMS.FourOreOnePayer.solveThreeAccFourOre",
+      "KKMS.FourOreTwoPayer.solveTwoAccFourOre",
+      "KKMS.HelperChoice.conflicts_spec",
+      "KKMS.HelperChoice.exposed_count",
+      "KKMS.HelperChoice.helper_spec",
+      "KKMS.HelperChoice.root_mem",
+      "KKMS.HelperChoice.row_bound",
+      "KKMS.HelperChoice.select_spec",
+      "KKMS.Imbalance.atCenter_sound",
+      "KKMS.Imbalance.center_none",
+      "KKMS.Imbalance.missing_none",
+      "KKMS.ImbalanceRegular.regular_counts",
+      "KKMS.Insertion.advance_spec",
+      "KKMS.Insertion.edge_count",
+      "KKMS.Insertion.firstPass_spec",
+      "KKMS.Insertion.five_spec",
+      "KKMS.Insertion.four_complete",
+      "KKMS.Insertion.improve_spec",
+      "KKMS.Insertion.loop_spec",
+      "KKMS.Insertion.prefix_spec",
+      "KKMS.Insertion.run_spec",
+      "KKMS.Insertion.subgraph",
+      "KKMS.Insertion.trace_bound",
+      "KKMS.Insertion.trace_depth",
+      "KKMS.Insertion.trace_prefix",
+      "KKMS.LargeBlocks.blocks",
+      "KKMS.LargeBlocks.closed_mutual",
+      "KKMS.LargeBlocks.contact_spec",
+      "KKMS.LargeBlocks.front_spec",
+      "KKMS.LargeBlocks.large_spec",
+      "KKMS.LargeBlocks.lost",
+      "KKMS.LargeBlocks.overlap_spec",
+      "KKMS.LargeBlocks.probe_spec",
+      "KKMS.LargeBlocks.start_spec",
+      "KKMS.LargeBlocks.switch_spec",
+      "KKMS.LeafRouting.leaves",
+      "KKMS.LeafRouting.redirect_spec",
+      "KKMS.Linear.classify_eq",
+      "KKMS.Linear.components_spec",
+      "KKMS.Linear.decision_spec",
+      "KKMS.Linear.finish_spec",
+      "KKMS.Linear.local_probes",
+      "KKMS.Linear.pivots_spec",
+      "KKMS.Linear.report_spec",
+      "KKMS.Linear.rigidity_spec",
+      "KKMS.LinearOp.decisionOp_spec",
+      "KKMS.LinearPairAndHole.ValidShiftSeq_displaced_card_le",
+      "KKMS.LinearPairAndHole.linearPairOp_spec",
+      "KKMS.LinearPairAndHole.moveHoleAnyOp_spec",
+      "KKMS.LinearPairAndHole.moveHoleAny_spec",
+      "KKMS.LinearPairAndHole.threeShiftOp_spec",
+      "KKMS.LinearPairAndHole.threeShiftSearch_spec",
+      "KKMS.LinearPairAndHole.tripleSharp_spec",
+      "KKMS.MainTheorem.corollary1_2_cliqueFactorOp",
+      "KKMS.MainTheorem.corollary1_2_cliqueFactorOp_rfl",
+      "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace",
+      "KKMS.MainTheorem.corollary1_2_cliqueFactorSpace_rfl",
+      "KKMS.MainTheorem.corollary1_3_digraphOHS1",
+      "KKMS.MainTheorem.corollary1_3_digraphOHS1Op",
+      "KKMS.MainTheorem.corollary1_3_digraphOHS1Op_rfl",
+      "KKMS.MainTheorem.corollary1_3_digraphOHS1_rfl",
+      "KKMS.MainTheorem.corollary1_4_cliqueFactor",
+      "KKMS.MainTheorem.corollary1_4_cliqueFactor_rfl",
+      "KKMS.MainTheorem.corollary1_5_digraphOHS1",
+      "KKMS.MainTheorem.corollary1_5_digraphOHS1_rfl",
+      "KKMS.MainTheorem.lemma10_1_loadOp",
+      "KKMS.MainTheorem.lemma10_1_loadOp_rfl",
+      "KKMS.MainTheorem.lemma10_2_threeShiftOp",
+      "KKMS.MainTheorem.lemma10_2_threeShiftOp_rfl",
+      "KKMS.MainTheorem.lemma8_1_linearPairOp",
+      "KKMS.MainTheorem.lemma8_1_linearPairOp_rfl",
+      "KKMS.MainTheorem.lemma8_5_moveHoleOp",
+      "KKMS.MainTheorem.lemma8_5_moveHoleOp_rfl",
+      "KKMS.MainTheorem.proposition1_4_sharpness",
+      "KKMS.MainTheorem.proposition1_4_sharpness_rfl",
+      "KKMS.MainTheorem.proposition1_6_sharpness",
+      "KKMS.MainTheorem.proposition1_6_sharpness_rfl",
+      "KKMS.MainTheorem.proposition7_10_limitExample",
+      "KKMS.MainTheorem.proposition7_10_limitExample_rfl",
+      "KKMS.MainTheorem.proposition8_10_limitExample",
+      "KKMS.MainTheorem.proposition8_10_limitExample_rfl",
+      "KKMS.MainTheorem.theorem1_1_existence",
+      "KKMS.MainTheorem.theorem1_1_existence_rfl",
+      "KKMS.MainTheorem.theorem1_1_strictOre",
+      "KKMS.MainTheorem.theorem1_1_strictOreOp",
+      "KKMS.MainTheorem.theorem1_1_strictOreOp_rfl",
+      "KKMS.MainTheorem.theorem1_1_strictOreRAM",
+      "KKMS.MainTheorem.theorem1_1_strictOreRAM_rfl",
+      "KKMS.MainTheorem.theorem1_1_strictOreSpace",
+      "KKMS.MainTheorem.theorem1_1_strictOreSpace_rfl",
+      "KKMS.MainTheorem.theorem1_1_strictOre_rfl",
+      "KKMS.MainTheorem.theorem1_2_decision",
+      "KKMS.MainTheorem.theorem1_2_decision_of_kkOre",
+      "KKMS.MainTheorem.theorem1_2_decision_of_kkOre_rfl",
+      "KKMS.MainTheorem.theorem1_2_decision_rfl",
+      "KKMS.MainTheorem.theorem1_3_construction",
+      "KKMS.MainTheorem.theorem1_3_construction_rfl",
+      "KKMS.MainTheorem.theorem1_5_linearDecisionOp",
+      "KKMS.MainTheorem.theorem1_5_linearDecisionOp_rfl",
+      "KKMS.MainTheorem.theorem1_5_linear_decision",
+      "KKMS.MainTheorem.theorem1_5_linear_decision_rfl",
+      "KKMS.MainTheorem.theorem1_6_compensationLinearOp",
+      "KKMS.MainTheorem.theorem1_6_compensationLinearOp_rfl",
+      "KKMS.MainTheorem.theorem1_6_compensationRAM",
+      "KKMS.MainTheorem.theorem1_6_compensationRAM_rfl",
+      "KKMS.MainTheorem.theorem1_6_compensationSearch",
+      "KKMS.MainTheorem.theorem1_6_compensationSearch_rfl",
+      "KKMS.MainTheorem.theorem1_6_compensationStages",
+      "KKMS.MainTheorem.theorem1_6_compensationStages_rfl",
+      "KKMS.MainTheorem.theorem1_7_componentConstruction",
+      "KKMS.MainTheorem.theorem1_7_componentConstruction_rfl",
+      "KKMS.MainTheorem.theorem1_7_componentReport",
+      "KKMS.MainTheorem.theorem1_7_componentReport_rfl",
+      "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction",
+      "KKMS.MainTheorem.theorem1_7_dynamicChainConstruction_rfl",
+      "KKMS.MainTheorem.theorem1_7_dynamicChainOp",
+      "KKMS.MainTheorem.theorem1_7_dynamicChainOp_rfl",
+      "KKMS.MainTheorem.theorem1_7_fullConstruction",
+      "KKMS.MainTheorem.theorem1_7_fullConstructionOp",
+      "KKMS.MainTheorem.theorem1_7_fullConstructionOp_rfl",
+      "KKMS.MainTheorem.theorem1_7_fullConstruction_rfl",
+      "KKMS.MainTheorem.theorem1_7_reductionChain",
+      "KKMS.MainTheorem.theorem1_7_reductionChain_rfl",
+      "KKMS.MainTheorem.theorem1_7_soloFive",
+      "KKMS.MainTheorem.theorem1_7_soloFive_rfl",
+      "KKMS.MainTheorem.theorem1_8_accessPhase",
+      "KKMS.MainTheorem.theorem1_8_accessPhase_rfl",
+      "KKMS.MainTheorem.theorem1_8_contactMatching",
+      "KKMS.MainTheorem.theorem1_8_contactMatching_rfl",
+      "KKMS.MainTheorem.theorem1_8_fixedDecision",
+      "KKMS.MainTheorem.theorem1_8_fixedDecision_rfl",
+      "KKMS.MainTheorem.theorem1_8_fixedPaletteOp",
+      "KKMS.MainTheorem.theorem1_8_fixedPaletteOp_rfl",
+      "KKMS.MainTheorem.theorem1_8_fullConstruction",
+      "KKMS.MainTheorem.theorem1_8_fullConstruction_rfl",
+      "KKMS.MainTheorem.theorem1_8_scheduledConstruction",
+      "KKMS.MainTheorem.theorem1_8_scheduledConstruction_rfl",
+      "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp",
+      "KKMS.MainTheorem.theorem1_9_edgeCorollaryOp_rfl",
+      "KKMS.MainTheorem.theorem1_9_smallOrderOp",
+      "KKMS.MainTheorem.theorem1_9_smallOrderOp_rfl",
+      "KKMS.MainTheorem.theorem1_9_sparseHeavyOp",
+      "KKMS.MainTheorem.theorem1_9_sparseHeavyOp_rfl",
+      "KKMS.MainTheorem.theorem9_1_imbalance",
+      "KKMS.MainTheorem.theorem9_1_imbalance_rfl",
+      "KKMS.MainTheorem.verified_bundle",
+      "KKMS.MixedConstruction.cap",
+      "KKMS.MixedConstruction.construct_spec",
+      "KKMS.MixedConstruction.continueChain_spec",
+      "KKMS.MixedConstruction.four_components",
+      "KKMS.MixedConstruction.includes_chain",
+      "KKMS.MixedConstruction.peelFour_spec",
+      "KKMS.PathIndex.fill_spec",
+      "KKMS.PathIndex.location_spec",
+      "KKMS.PathIndex.rotate_eq",
+      "KKMS.PathIndex.shift_eq",
+      "KKMS.PortTrials.largeTrial_spec",
+      "KKMS.PortTrials.second",
+      "KKMS.PortTrials.select_spec",
+      "KKMS.PortTrials.third",
+      "KKMS.PortTrials.used_edge",
+      "KKMS.PortWalk.separate_eq",
+      "KKMS.PortWalk.start_spec",
+      "KKMS.PortWalk.walk_spec",
+      "KKMS.PortWalk.writes_bound",
+      "KKMS.ReductionChain.base_sound",
+      "KKMS.ReductionChain.construct_spec",
+      "KKMS.ReductionChain.immediate",
+      "KKMS.ReductionChain.padded_spec",
+      "KKMS.RepairFour.soloExit_spec",
+      "KKMS.ResidualChain.finish_spec",
+      "KKMS.ResidualChain.padded_spec",
+      "KKMS.ResidualChain.piece_spec",
+      "KKMS.ResidualChain.solve_spec",
+      "KKMS.Section10.solveLoadOp_spec",
+      "KKMS.Section10.solveTailSmallOp_spec",
+      "KKMS.Section10.solveTailSparseOp_edge_corollary",
+      "KKMS.Section10.solveTailSparseOp_spec",
+      "KKMS.Section8Theorem.ordinarySolver_spec",
+      "KKMS.Section8Theorem.pathGraph_section8_r4_r5",
+      "KKMS.Section8Theorem.reachesBase_of_smallOrStrict",
+      "KKMS.Section8Theorem.solveSection8Op_cost_bounds",
+      "KKMS.Section8Theorem.solveSection8Op_spec",
+      "KKMS.Section8Theorem.solveSection8_spec",
+      "KKMS.Section8Theorem.solveSection8_spec_textbook",
+      "KKMS.ShortStack.Account.advance",
+      "KKMS.ShortStack.Account.finish",
+      "KKMS.ShortStack.Account.inspect_bounds",
+      "KKMS.ShortStack.Account.single",
+      "KKMS.ShortStack.Account.triple",
+      "KKMS.ShortStack.beginInterval",
+      "KKMS.ShortStack.complete",
+      "KKMS.ShortStack.enqueue_spec",
+      "KKMS.ShortStack.exchange",
+      "KKMS.ShortStack.hit",
+      "KKMS.ShortStack.init",
+      "KKMS.ShortStack.inspect_spec",
+      "KKMS.ShortStack.miss",
+      "KKMS.ShortStack.push_bound",
+      "KKMS.ShortStack.refresh",
+      "KKMS.ShortStack.remainder",
+      "KKMS.ShortStack.rows_eq",
+      "KKMS.SoloFive.child",
+      "KKMS.SoloFive.one",
+      "KKMS.SoloFive.pair_spec",
+      "KKMS.SoloFive.repair_spec",
+      "KKMS.SquareSearch.first_bound",
+      "KKMS.SquareSearch.first_eq",
+      "KKMS.SquareSearch.run_eq",
+      "KKMS.SquareSearch.visits",
+      "KKMS.StageSearch.budget",
+      "KKMS.StageSearch.descend_spec",
+      "KKMS.StageSearch.initial",
+      "KKMS.StageSearch.local_states",
+      "KKMS.StageSearch.portTest_spec",
+      "KKMS.StageSearch.solve_spec",
+      "KKMS.StageSearch.switches_spec",
+      "KKMS.StrictOp.strictOreOp_spec",
+      "KKMS.StrictRAM.liveWords_at_visit",
+      "KKMS.StrictRAM.ramWork_bound",
+      "KKMS.StrictRAM.strictOreRAM_spec",
+      "KKMS.StrictSpaceCost.indexed_bound",
+      "KKMS.SwitchRadius.radius",
+      "KKMS.SwitchRadius.replay",
+      "KKMS.SwitchRadius.search_size",
+      "KKMS.SwitchRadius.search_spec",
+      "KKMS.SwitchRadius.test_spec",
+      "KKMS.SwitchRadius.trace_of_success",
+      "KKMS.admissible_equitable",
+      "KKMS.backEdgeCount",
+      "KKMS.binaryChildren",
+      "KKMS.buildReservation_of_batch",
+      "KKMS.cutSearchLoop_spec",
+      "KKMS.cutSearchStep_short_spec",
+      "KKMS.indexedColor_eq",
+      "KKMS.place_spec",
+      "KKMS.runCutSearch_spec",
+      "KKMS.strictNode_spec",
+      "KKMS.strictOreColor_weighted",
+      "KKMS.strictOreSpace_spec",
+      "KKMS.unaryChild",
+      "KKMS.weighted_short_rounds",
+      "KKOre.kierstead_kostochka_ore"
+    ],
+    "decl_counts": {
+      "inductive": 616,
+      "def": 7559,
+      "thm": 23494,
+      "quot": 4,
+      "axiom": 3,
+      "opaque": 2
+    },
+    "total_exported_decls": 31678
+  },
+  "leanchecker_from_export": "Lean default kernel accepts the solution",
+  "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
+  "nanoda_bin": "Checked 33048 declarations with no errors",
+  "nanoda_stdout": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 33048 declarations with no errors",
+  "archive_sha256": "cd5317d1e435d10a08df2f715e27313edc4a69875adb5cea36c6859a97228885",
+  "elapsed_seconds": 916.35,
+  "mode": "full-replay"
+}
