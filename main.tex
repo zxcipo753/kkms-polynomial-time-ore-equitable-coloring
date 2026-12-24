@@ -1,5 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[textwidth=6.42in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[textwidth=6.42in,textheight=9.07in,headheight=15pt,headsep=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype,booktabs,array,enumitem,fancyhdr,xcolor}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
@@ -34,42 +34,35 @@
 \widowpenalty=10000
 \allowdisplaybreaks[1]
 
-\title{\bfseries Fast Equitable Coloring under the Strict Ore Bound and Algorithms at Equality}
+\title{\bfseries Fast Equitable Coloring under the Strict Ore Bound\\and Algorithms at Equality}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 14, 2026}
+\date{December 12, 2026; expanded December 25, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct an equitable $k$-coloring in deterministic $O(kn^2)$
-time and $O(n+m)$ words if every edge has degree sum less than $2k$.
-This proves a conjecture of Kierstead, Kostochka, Mydlarz and
-Szemer\'edi. We complete a single class across a cut before recursing
-on disjoint subgraphs. An independent set of high-degree vertices
-controls the work at cuts with one side shorter than a class.
+We construct an equitable $k$-coloring of an $n$-vertex, $m$-edge
+graph in deterministic $O(kn^2)$ time and $O(n+m)$ words if
+every edge has degree sum less than $2k$. The bound holds for every integer
+$k\ge1$ on a word RAM with adjacency lists. It settles Conjecture~5
+of Kierstead, Kostochka, Mydlarz and Szemer\'edi and matches their
+time bound for maximum degree less than $k$. We complete one color
+class across a cut before recursing on disjoint vertex sets.
+Seeding the cut with vertices of largest degree bounds the work
+at cuts with one side smaller than a class.
 
-At degree sum at most $2r$, $r\ge3$, we give a linear-time decision
-algorithm using the rigidity theorem of Kierstead and Kostochka and
-the existence theorem of Wu and Peng. From an equal coloring we can
-create a unit imbalance or certify rigidity in quadratic time.
-Construction from scratch takes quadratic time for three colors,
-cubic time for four, and quartic time for five if $\Delta\le5$.
-For $\Delta\le r$ it takes polynomial time for every fixed $r$.
-
-For arbitrary $r\ge3$, let $h$ count vertices of degree at least $r/16$.
-We construct a coloring or decide nonexistence in linear time
-for $n\le2r+1$. For $n>2r+1$ and $h<n/16$ we take $O(n+m+rh^2)$
-time, or linear time if also $h\le r$.
-After coloring the high-degree vertices we finish in linear time
-by using each displaced vertex only once.
-All headline theorems, corollaries, propositions, and algorithmic lemmas are
-formally verified without external mathematical hypotheses in Lean~4
-($147$ files, $165{,}702$ lines, $45$ closed specification gates, $20/20$
-computable solvers, zero \texttt{sorry}, zero custom axioms, zero
-\texttt{native\_decide}) across four independent kernels
-(\texttt{lake --wfail build}, \texttt{leanchecker},
-\texttt{leanchecker-paranoid}, and Rust \texttt{nanoda\_bin}, $33{,}048$
-declarations).
+The degree threshold is sharp even for stars. At degree sum at most
+$2r$, $r\ge3$, we decide equitable $r$-colorability in $O(n+m)$ time
+using the rigidity theorem of Kierstead and Kostochka and the
+existence theorem of Wu and Peng. From a given equal coloring we
+can create a unit imbalance or certify rigidity in $O(n^2)$ time.
+Starting from the graph alone, construction or rejection takes
+$O(n^2)$ time for three colors and $O(n^3)$ for four. Under
+$\Delta\le r$ it takes $O_r(n^{r-1})$ time for each fixed $r$.
+For variable $r$ we give a linear-time algorithm through order
+$2r+1$. At larger orders, let $h$ count the vertices of degree at
+least $r/16$. If $h<n/16$, the construction takes $O(n+m+rh^2)$
+time, or linear time when $h\le r$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -83,10 +76,34 @@ replaced this condition by $\Theta(G)<2k$, where
  \Theta(G)=\max_{uv\in E(G)}\bigl(d_G(u)+d_G(v)\bigr),
  \qquad \Theta(G)=0\quad\text{if }E(G)=\varnothing .
 \]
-A vertex can now have $2k-2$ neighbors. Choosing it for a class may
-exclude almost twice as many candidates as under $\Delta<k$. At degree
-sum $2k$ a second difficulty arises. A component with no equitable
-coloring may be balanced by another component. Write $[k]=\{1,\ldots,k\}$.
+Kierstead, Kostochka, Mydlarz and Szemer\'edi (KKMS) gave an
+$O(kn^2)$ algorithm under the maximum-degree hypothesis and asked
+whether a polynomial algorithm exists under the degree-sum
+hypothesis~\cite[Theorem~4 and Conjecture~5]{KKMS}. The latter
+permits a vertex of degree $2k-2$. In particular, choosing just
+one vertex for a class may exclude almost twice as many candidates
+as under $\Delta<k$.
+
+The obstacle to a time bound is repeated recoloring. An exchange in
+the Ore proof~\cite[Lemma~7]{KKore} can call for a fresh coloring
+of a large block after one vertex has left it. A smaller palette bounds
+the depth of these calls, but successive exchanges can revisit almost
+the same set. Our algorithm finishes the exchanges before making
+any recursive call.
+
+For instance, at order $ks$, a cut into parts of
+orders $sq_0+1$ and $sq_1+s-1$, with $q_0+q_1=k-1$ and $s\ge2$,
+leaves one label to share. We must choose one vertex on the first side
+and $s-1$ on the second so that both residual graphs satisfy the
+strict bounds for their own palettes. A side of order less than $s$
+has no palette of its own. This is where the largest degrees help:
+the vertices of degree at least $k$ are independent, and starting
+the cut with the largest of them limits how often this case can arise.
+
+At equality even the star $K_{1,2r-1}$ need not have an equitable
+$r$-coloring, yet two such stars together do. We separate the cost
+of deciding whether the components can compensate one another from
+the cost of finding the component colorings. Write $[k]=\{1,\ldots,k\}$.
 
 \subsection{Results}
 
@@ -102,13 +119,12 @@ The algorithm uses $O(n+m)$ words. For $k\ge n$ it takes $O(n)$
 time and space on a promised input.
 \end{theorem}
 
-This proves Conjecture~5 of Kierstead, Kostochka, Mydlarz and
-Szemer\'edi (KKMS)~\cite{KKMS}, also posed in the REGS list~\cite{REGS},
-by Cheng, Li, Sun and Wang~\cite[Conjecture~1.4]{CLSW} and by Chang,
-DeBiasio, Kierstead, Wei and Yan~\cite[Conjecture~4.1]{CDKWY}.
-The time bound is uniform in $k$ and matches that of
-\cite[Theorem~4]{KKMS} for $\Delta<k$.
+This proves the KKMS conjecture, also recorded in the REGS
+list~\cite{REGS}, by Cheng, Li, Sun and Wang~\cite[Conjecture~1.4]{CLSW}
+and by Chang, DeBiasio, Kierstead, Wei and Yan~\cite[Conjecture~4.1]{CDKWY}.
 Sections~\ref{sec:cut}--\ref{sec:cost} give a self-contained proof.
+The next two consequences use complementation and a feedback arc set,
+respectively.
 
 \begin{corollary}[Complement $K_s$-factor]\label{cor:factor}
 Let $n=ks$ with $1\le k<n$ and $s$ integral. If every pair of distinct
@@ -137,7 +153,9 @@ For $k\ge n$ take singletons and empty classes. Otherwise put vertices
 with $d^-\le d^+$ first, followed by the others. Charge a backward
 arc to its head in the first group or, if its head is in the second
 group, to its tail there. There are at most $\sum_v\mu(v)<2kn$
-such arcs. If more than $\mu(v)$ backward arcs meet $v$, move it to
+such arcs. Indeed $\mu(v)\le 2k-1$ for a nonisolated vertex by
+the arc hypothesis, and $\mu(v)=0$ at an isolate.
+If more than $\mu(v)$ backward arcs meet $v$, move it to
 the better end. Placing it first leaves $d_D^-(v)$ such arcs and
 placing it last leaves $d_D^+(v)$, with all other arcs unchanged.
 Each move decreases the total and takes $O(n)$ time by updating the
@@ -185,13 +203,13 @@ The answer is negative exactly when
 \]
 \end{theorem}
 
-The structural inputs for this test are due to Kierstead and
-Kostochka~\cite{KK09,KK10}. For positive answers on general ordinary
-components with $r\ge5$ we use~\cite{WPore} where the constructions
-below do not apply. Under $\Delta\le r$ the existence result
-of~\cite{PWclw} suffices, and Theorem~\ref{thm:fixed} below gives
-a constructive proof for admissible graphs without an equitable
-existence oracle.
+The obstruction is the disconnected criterion of Kierstead and
+Kostochka~\cite[Theorems~10 and~22]{KK09} with its connected
+hypothesis supplied by Wu and Peng~\cite{WPore}. The algorithmic
+point is to recognize rigidity in a single linear-time computation.
+Outside our constructive cases we use the existence theorem only
+to justify positive answers on ordinary components. The test itself
+never requests a coloring.
 
 \begin{theorem}[Quadratic-time compensation from an equal coloring]\label{thm:imbalance}
 Let $n\ge1$, $r\ge3$, $r\mid n$ and $\Theta(G)\le2r$. Given any
@@ -218,9 +236,10 @@ algorithm can also identify an exceptional component, if present,
 by listing its clique or its two shores.
 \end{theorem}
 
-The component report alone need not settle the decision. For instance,
-two copies of $K_{1,2r-1}$ can compensate one another.
+A report of a single biclique does not settle the decision. Its
+effect depends on the remainder, as in Theorem~\ref{thm:decision}.
 
+\clearpage
 \begin{theorem}[Fixed-palette polynomial construction under the maximum-degree bound]\label{thm:fixed}
 For every $n\ge1$, $r\ge3$ and $n$-vertex graph with $\Delta(G)\le r$,
 a deterministic algorithm constructs an equitable $r$-coloring or
@@ -231,10 +250,19 @@ $K_{r,r}$ components. For $r<n$ and $M=2n$ it uses
     \quad\text{word operations and}\quad O(n^6)\quad\text{words},
 \]
 with absolute implicit constants. In particular the time is
-$O_r(n^{r+15})$ for each fixed $r$. For $r\ge n$ the promised case
+$O_r(n^{r+15})$ by this estimate alone. For $r\ge n$ the promised case
 takes $O(n)$ time and words. On connected admissible inputs with
 $s=\lceil n/r\rceil\ge2$ the time is also $n^{O(1+s\log r)}$.
 \end{theorem}
+
+For fixed $r$ we obtain the sharper bound
+\[
+                         O_r(n^{r-1})
+\]
+in Proposition~\ref{prop:fixedcost}. At six colors, for instance,
+this gives $O(n^5)$ time. The saving comes from counting entire
+families of unsuccessful exchanges together. The exponent still
+depends on $r$.
 
 The next result starts by allowing one extra color. It requires
 neither a fixed clique bound nor an equitable coloring theorem
@@ -273,13 +301,14 @@ $\Theta\le8$, $r=4$ & Construction & $O(n^3)$ & $O(n^2)$\\
 $\Delta\le5$, $r=5$ & Construction & $O(n^4)$ & $O(n^2)$\\
 Theorem~\ref{thm:construction}(iv) & Construction & $O(rn^2)$ & $O(n^2)$\\
 $\Delta\le r$ & Construction & $O(M^{18}(1+rM)^{r-3})$ & $O(n^6)$\\
+$\Delta\le r$, fixed $r$ & Construction & $O_r(n^{r-1})$ & $O(n^6)$\\
 $\Theta\le2r$, $n\le2r+1$ & Construction & $O(n+m)$ & $O(n+m)$\\
-$\Theta\le2r$, $h<n/16$ & Construction & $O(n+m+rh^2)$ & $O(n+m)$\\
+$\Theta\le2r$, $n>2r$, $h<n/16$ & Construction & $O(n+m+rh^2)$ & $O(n+m)$\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\subsection{Model and input}
+\subsection{Model and input}\label{sec:model}
 Table~\ref{tab:summary} collects the bounds for nontrivial palettes.
 Use a word RAM with $O(\log(n+2))$-bit words, arithmetic on indices
 and degrees, and a constant number of words for any fixed power of $n$.
@@ -316,34 +345,36 @@ found a polynomial algorithm~\cite[p.~218]{KKMS}. In 2010,
 Kierstead, Kostochka, Mydlarz and Szemer\'edi gave an $O(kn^2)$
 algorithm for $\Delta(G)<k$~\cite[Theorem~4]{KKMS}.
 
-The difficulty in the 2008 Ore theorem~\cite[Theorem~1]{KKore} is
-repeated recoloring. In the exchange of \cite[Lemma~7]{KKore}, a vertex
-$y$ leaves a block $B$. Induction supplies a fresh equitable coloring
-of $B\setminus\{y\}$ before a vertex enters from the other block.
-Successive exchanges can thus recurse on overlapping sets. Decreasing
-the palette bounds the depth of recursion but gives no polynomial bound
-on the number of calls. See also Kierstead, Kostochka and Xiang~\cite{KKX},
-just before Conjecture~1.
-
-For each fixed $c>0$, Cheng et al.~\cite[Theorem~1.5 and Section~8.1]{CLSW}
-settled the strict algorithmic question for $k\ge cn$ and sufficiently large $n$. Their theorem also
-treats the decision problem at $\Theta(G)\le 2k$ in this range. In the
-complement they construct clique factors with the clique order bounded
+Kierstead, Kostochka and Xiang~\cite[before Conjecture~1]{KKX}
+explain why the overlapping recursive calls in the proof
+of~\cite{KKore} give only an exponential time bound.
+For each fixed $c>0$ and sufficiently large $n$, Cheng et
+al.~\cite[Theorems~1.5, 1.7 and Section~8.1]{CLSW} give polynomial-time
+decision at $\Theta(G)\le 2k$ for $k\ge cn$. Their clique-factor
+construction in the complement settles the strict question in that
+range. Its exponent can depend on the clique order, which is bounded
 in terms of $c$. Dai, Gan, Han and Hu~\cite{DGH} describe a related
 parameterized algorithm for $k=\lceil n/r\rceil$ with $r\ge3$ fixed,
 large $n$, and an additive parameter in the Ore bound.
 The exponent in Theorem~\ref{thm:main} is independent of both $k$
 and the clique order.
 
-Subsequent work of Wu and Peng~\cite[Theorems~1, 2 and~3A]{WPfast}
+Companion work of Wu and Peng~\cite[Theorems~1, 2 and~3A]{WPfast}
 gives a subcubic algorithm for $\Delta<k$, an $O(n+m^2/k)$
 algorithm for the full strict range, and a subcubic bound for
 $2k<n\le3k$ under that same strict hypothesis.
-Their bounded-clique algorithm~\cite[Theorems~1.1 and~1.2]{WPbounded}
-has a uniform polynomial bound for $\Delta\le r$ at fixed clique
-number and an Ore extension under an additional independent-set
-condition. These results use the constructions below.
-We use neither as a black box.
+Since $m\le(k-1)n$, their edge-sensitive bound implies $O(kn^2)$
+and improves on it when $m=o(kn)$ and $k<n$. Their
+Theorem~2A revisits the cut algorithm of Theorem~\ref{thm:main}
+and bounds its time by $O(n(n+m))$. We give the direct
+$O(kn^2)$ proof here. For equality their bounded-clique
+algorithm~\cite[Theorems~1.1 and~1.2]{WPbounded} gives a polynomial
+bound uniform in $r$ for $\Delta\le r$ at fixed clique number
+and an Ore extension under an additional independent-set condition.
+For fixed $r$, the degree bound already gives $\omega(G)\le r+1$.
+That algorithm uses Theorem~\ref{thm:fixed} at its bounded-palette
+leaves. Proposition~\ref{prop:fixedcost} gives the explicit exponent
+$r-1$ directly.
 
 Kostochka and Nakprasit~\cite[Theorem~1]{KN} proved existence
 under $\Delta\le r$, $m\le rn/5$ and $r,n\ge46$ in the absence
@@ -374,6 +405,12 @@ problem~\cite{CLW}, $\Delta\le r$ forces both shores
 of an exceptional biclique to have size $r$, so the parity exception
 occurs only for odd $r$. For ordinary proper coloring in this range
 Brooks' theorem~\cite{B} leaves just $K_{r+1}$.
+Peng and Wu~\cite[Theorem~A]{PWclw} prove the equitable existence
+result under $\Delta\le r$ with the stated exceptions.
+Independently and contemporaneously, Choi and
+Sieniawski~\cite[Theorem~1.6]{CS} proved the connected assertion.
+Section~\ref{sec:fixed} gives a construction with an explicit time
+bound for each fixed palette.
 
 At equality we first separate the obstruction to coloring a component
 from the question of balancing its colors against the rest of the graph.
@@ -386,7 +423,14 @@ in~\cite{PWfive,PWclw,WPore} into searches. A trial records how to
 lift a coloring of a smaller graph. Only a successful trial calls the
 coloring algorithm on that graph. Under $\Delta\le r$ an integer
 descent and a separate argument for two inaccessible colors bound the
-work at each palette, with an exponent that can depend on $r$.
+work at each palette. Section~\ref{sec:fixedcost} counts the
+exchanges shared by all trials at a single state.
+
+The accompanying Lean~4 development verifies the coloring and
+decision specifications and bounds on abstract traces.
+Section~\ref{sec:verification} describes the correspondence with the
+algorithms here. The word-RAM analysis, including
+Proposition~\ref{prop:fixedcost}, is analytic.
 
 \section{Strict Ore coloring by recursive cuts}\label{sec:cut}
 
@@ -799,6 +843,12 @@ $q_0+q_1+1=k$ and $q_0,q_1\ge1$. We need an independent $s$-set $S$
 containing $T$ with $|S\cap V_i|=r_i$. All vertices selected so far
 are excluded from further consideration together with their neighbors.
 
+There are two kinds of choices. A low vertex can be charged to
+the total number of candidates, since its closed neighborhood costs
+at most $k$. If one side has only high candidates, all of them are
+mutually compatible. We can then postpone that side, provided we
+bound how many of its candidates each choice on the other side destroys.
+
 \subsection{How much slack to keep}
 
 Initially put $X_i=V_i\setminus\cl{T}$ and
@@ -945,7 +995,8 @@ follows from Proposition~\ref{prop:full}.
 \section{When a part is shorter than a class}\label{sec:short}
 
 Suppose the search stops with $A$ short and $B=V\setminus A$.
-We now recurse on the entire remainder. After deleting a class we need
+The quotient on $A$ is zero, so the split assigns it no local palette.
+We must recurse on the entire remainder. After deleting a class we need
 the $(k-1)$-bound on every surviving edge, including those within $B$.
 For example, let $k=4$, $s=2$,
 $A=\{x\}$, and give $x$ four neighbors $a,b,u,v$. Add a vertex $w$,
@@ -1205,6 +1256,8 @@ degree $k-1$. A center added to $P$ cannot be adjacent to such a fixed
 vertex either, since that vertex is private to another center. The
 remaining fixed vertices and $R$ lie in $A$. The last claim follows by
 bounding the number protected by the left side of \eqref{eq:account}.
+In particular, filling a place from $P$ cannot use up the last spare:
+we have already counted every member of $P$, selected or not.
 \end{proof}
 
 Call an unprotected vertex a \emph{spare}. Choose the representatives
@@ -1408,7 +1461,8 @@ when a higher-priority rule intervenes before the next pop.
 There are at most $s+1$ interval entries per search by the proof of
 Lemma~\ref{lem:rounds}. Initializations therefore contribute at most
 $N\sum_{\mathcal I}(s+1)\le4N^2$ entries. Every short shift adds at
-most $2K$ entries. Since a short round has at most three shifts, the
+most $2K$ entries. A stack initialization and its eventual pops thus cost $O(KN^2)$
+in total. Since a short round has at most three shifts, the
 additional push and pop work is bounded by
 \[
                  O\left(K^2\sum_{\mathcal I}s^2\right)=O(KN^2).
@@ -1479,15 +1533,19 @@ degree is at least $r$, so the Ore bound forces every component to be
 $r$-regular. Since $r\ge3$, Brooks' theorem~\cite{B} colors each
 component with $r$ colors. Greedy reinsertion in reverse order
 finishes. This proves proper $r$-colorability of $R$ independently
-of any equitable existence theorem.
+of any equitable existence theorem. Alternatively, the hole
+argument of Lemma~\ref{lem:hole} proves this directly by inserting
+vertices one at a time, starting from the empty graph.
 
 \paragraph{Equitable colorability.}
 The main theorem of Wu and Peng~\cite[Section~1]{WPore} gives
 equitable $r$-colorings of ordinary components. We use this input
-only for positive decisions outside our constructive cases. For $\Delta\le r$ the connected assertion
-of Peng and Wu~\cite[Theorem~A]{PWclw} would also suffice. The
+only for positive decisions outside our constructive cases. For $\Delta\le r$ either~\cite[Theorem~A]{PWclw}
+or~\cite[Theorem~1.6]{CS} would suffice. The
 construction in Section~\ref{sec:fixed} starts with an empty edge set
-and needs neither assertion. The negative decisions use neither.
+and needs neither assertion. The negative decisions use neither. The reference in~\cite{WPore}
+to the running time of this test concerns the algorithmic consequence
+only. Its existence proof is independent of this test.
 
 \paragraph{Rigidity.}
 For an $r$-colorable graph of order divisible by $r$ with
@@ -1658,9 +1716,12 @@ that $t=1$, $r\mid |V(R)|$ and $R$ is rigid. An equitable coloring
 of the union would be equal, and its restriction to $R$ would be
 equal too. Each label would then occur twice on the biclique.
 Pairing within its odd shores is impossible. This proves both
-obstructions.
+obstructions. For the converse we only need the existence of an
+equitable coloring on each ordinary component. The following argument
+also shows how to combine supplied equitable component colorings,
+using a near coloring when a single biclique requires it.
 
-For the converse, color each ordinary component equitably.
+Color each ordinary component equitably.
 Align its largest classes
 with the smallest current totals. Adding a common number everywhere
 and then one unit to an initial segment of the smallest totals
@@ -1857,7 +1918,9 @@ Use a missing color immediately. Next deal with a vertex of degree
 $r+1$ by Lemma~\ref{lem:local}. At any vertex of indegree at least
 $r-1$ test its incoming set for completeness. A missing pair gives
 a move, and a complete set gives an $r$-clique with its recipient.
-Each such terminal test takes $O(n+r^2)$ by row marking. Otherwise
+Each such terminal test takes $O(n+r^2)$ by row marking. In the
+degree-$(r+1)$ case, take the repeated pair or scan the row of
+one singleton-colored neighbor as in Lemma~\ref{lem:local}. Otherwise
 all indegrees and outdegrees equal $r-2$, since each outdegree is at
 least $r-2$ and their sums agree. Every degree is $r$, with two
 neighbors of the same color accounting for the two absent outgoing
@@ -2581,7 +2644,8 @@ The walk can be generated as it is used.
 
 \subsection{Access and two-color operations}\label{sec:edits}
 
-In a near coloring draw an arc $U\to V$ between distinct classes if
+Write $S$ and $L$ for the short and long classes of a near coloring.
+Draw an arc $U\to V$ between distinct classes if
 some vertex of $U$ has no neighbor in $V$. Record one such witness.
 A reverse breadth-first search from $S$ finds all \emph{accessible}
 classes, those reaching $S$, including $S$. Write $a$ for their number.
@@ -2589,14 +2653,14 @@ If $L$ is accessible, move one witness along each arc of a simple
 path from $L$ to $S$. In forward order each destination still has its
 original membership on arrival, and the next witness is an original
 member. This restores equality. The same operation starting at a full
-accessible class shifts the vacancy there. If $L$ is inaccessible,
-every vertex in any inaccessible class meets every accessible class.
-Equivalently, move the original witnesses in reverse order, with
+accessible class shifts the vacancy there. One can also
+move the original witnesses in reverse order, with
 each receiving class a subset of its old self. In either ordering
 the moved witnesses give reverse arcs, since the new entrant in
 each old class missed that entire class.
 
-Suppose $L$ does not reach $S$. Write $b=r-a$ and let $D$ consist
+Suppose $L$ does not reach $S$. Every vertex in an inaccessible
+class meets every accessible class. Write $b=r-a$ and let $D$ consist
 of the vertices of the $b$ inaccessible classes. We call them
 \emph{payers} because we shall distribute one unit from each of them
 to its contacts in one accessible class. The graph on them, also
@@ -2771,13 +2835,13 @@ of Sections~\ref{sec:test}--\ref{sec:compensate}, this already gives
 the quadratic three-color algorithm. We can therefore invoke it on
 smaller instances without any assumption about larger palettes.
 
-\subsection{Changing the vacancy}\label{sec:limitexample}
+\subsection{What a single rebalancing can require}\label{sec:limitexample}
 
 \begin{proposition}\label{prop:example}
 There is a connected $K_4$-free graph on twelve vertices with
-$\Delta=4$ and $\Theta=8$ and a near four-coloring in which neither
-choice of one further class permits a repair confined to that class
-and the original short and long classes.
+$\Delta=4$ and $\Theta=8$ that admits an equal four-coloring
+and a near four-coloring with the following property. Neither
+full class of the near coloring occurs in any equal four-coloring.
 \end{proposition}
 \begin{proof}
 Take the classes
@@ -2805,9 +2869,10 @@ use
 \]
 \end{proof}
 
-This example explains why the next repairs may change which class is
-short. They also allow the payer side to be temporarily uncolored,
-so trials of several departures need only one actual construction.
+The obstruction concerns the final equal coloring. An intermediate
+near coloring need only increase access. The next repairs allow the
+vacancy to move and postpone coloring the payer side until a trial
+succeeds.
 
 \subsection{Cleaning the payer graph before coloring it}\label{sec:clean}
 
@@ -3590,69 +3655,63 @@ Each failed path is balanced and contains no movable leaf member.
 Switching it at a helper retains the tree witness, and no tree edge
 enters that helper.
 
-Let $D=\{v\in L:d_X(v)=2\}$. Find a maximum matching of $D$ into
-$X$ on the contact edges, and write $\delta=|D|-|M|$ for its
-deficiency. Alternating augmentations suffice, since the symmetric
-difference with a larger matching contains an augmenting path.
-The surplus-component observation gives $\delta>0$. To reduce this
-integer we use a queue, retaining only the first state exposing
-each initial double. Subscript zero denotes the partition and
-matching at the start of one queue search.
+Let $D=\{v\in L:d_X(v)=2\}$. If we could match $D$ into $X$
+along its edges, the path test on $X$ would already have succeeded:
+a component with more vertices of $L$ than of $X$ would consist on
+its $L$ side entirely of doubles. As in Section~\ref{sec:onefive},
+we enlarge the choice of representatives by allowing a double to
+switch along a helper path. Once switches that simply remove a double are exhausted,
+we can choose every representative before the remaining switches.
 
-\begin{enumerate}
-\item Seed the queue with the $\delta$ unmatched vertices of $D_0$,
-attaching the initial state to each. Process each queued vertex
-once, with its recorded partition and matching.
-\item For the exposed $v$ try leaving it in place and, independently,
-switching its path in each helper. It meets each helper just once.
-Interior vertices on this path have exactly one contact in $X$.
-Indeed internal $L$ vertices spend their extra edge at this helper,
-and internal helper vertices are immovable with two hits in $L$.
-Thus among the doubles only $v$ leaves and only the opposite end
-can enter. If that end is not double, the same matching certifies
-a smaller deficiency. Restart with a new maximum matching.
-\item Otherwise let $w$ be the exposed double, either $v$ or the
-new end. Try each of its two neighbors in $X$. A free neighbor
-decreases the deficiency by augmentation. Otherwise match $w$ there
-and expose the previous mate. If that mate belongs to $D_0$ and has
-no recorded state, record this state and queue it. Use independent
-copies for the alternatives.
-\end{enumerate}
-
-\begin{lemma}\label{lem:queueone}
-Before the queue is exhausted a repair succeeds or the deficiency
-strictly decreases.
+\begin{lemma}[One matching for the helper paths]\label{lem:queueone}
+With the above choice of $X$ and helpers, one bipartite matching
+and at most $|D|$ balanced path switches suffice to finish the phase.
 \end{lemma}
 \begin{proof}
-Suppose otherwise. Let $U\subseteq D_0$ be the processed vertices,
-$V$ the helper ends exposed in the trials and $C=N_X(U\cup V)$,
-where $N_X$ denotes the neighborhood in $X$. The matched subset
-of $X$ never changed. Each initial mate of a vertex in $C$ belongs
-to $U$. It was freed at the first change at that position on the
-recorded history, or can be freed by the present trial. Including
-the initial unmatched vertices gives $|U|\ge |C|+\delta$.
+Each $v\in D$ has exactly one neighbor in each helper, since it
+meets all $r-1$ accessible classes. For each helper $H$ the failed
+test gives a balanced path starting at $v$ and ending at some
+$w_H(v)\in H$. For fixed $H$ these are distinct components for
+distinct starts. Every interior vertex has exactly one neighbor
+in $X$: its two path edges and required contacts with the other
+$r-2$ classes use its whole degree. The end $w_H(v)$ has one or
+two neighbors in $X$. After the switch it replaces $v$ in $L$,
+so the switch either removes this double or replaces it by the end.
 
-On the history first exposing $v\in U$, it has never been freed
-earlier. It stayed in $L$, since a double in $X$ cannot be internal
-to a helper switch. Fix one helper. Its original path from $v$
-persists along this history. A switch there uses a different
-component. A switch at another helper cannot remove an internal
-$L$ vertex of the path because its extra contact is already spent.
-Each new $L$ vertex has just one contact in the fixed helper,
-being double at the switched helper or in $X$. Any new attachment
-would branch or create a second $L$ end, excluded by the repeated
-path tests. This proves persistence by induction.
+Whenever some end has a single neighbor in $X$, switch this
+path, retest for success and, if necessary, recompute the paths.
+Each such switch reduces the number of doubles by one. We are
+left with a family in which every end is double in $X$.
 
-Thus in each helper the recorded ends are distinct original members,
-one per $v\in U$. Counting in the original partition, $L$ and the
-helpers send at least $2(h+1)(|C|+\delta)$ edges to $C$. Some
-$x\in C$ receives at least $2h+3$ of them. Among the $r-h-2$
-nonleaves it then misses at least
+Give each remaining $v$ a list containing its two neighbors in $X$
+and the two neighbors there of each $w_H(v)$. Record a realizing
+path for each choice that needs a switch. For any subfamily $U$
+with union $C\subseteq X$, the starts and ends send $2(h+1)|U|$
+distinct edges to $C$, counting different edges to the same
+representative separately. Each $x\in C$ meets all but at most
+one of the $r-h-2$ nonleaves by Lemma~\ref{lem:leaves}. Hence
 \[
-                   (r-h-2)-(r-2h-3)=h+1,
+              2(h+1)|U|\le(h+3)|C|\le 2(h+1)|C|,
 \]
-contrary to Lemma~\ref{lem:leaves}. Each queue has at most $N$
-states and there are at most $N$ decreases.
+where the last inequality uses $h\ge1$. This is Hall's condition.
+
+Find distinct representatives and use the recorded switches in
+any fixed order. Repeat the path and access tests after each switch,
+stopping on success. To verify that a pending path in $H$ persists,
+a switch at $H$ uses a disjoint component. A switch at a different
+helper cannot remove an interior $L$ vertex of the path: that vertex
+already has its extra contact in $H$, whereas the switch removes
+only the chosen start or a vertex double in the other helper.
+The pending start also stays. Each vertex newly in $L$ meets $H$
+exactly once, since it was immovable and had two contacts in the
+old $L$ or two in $X$. An attachment to the pending path would
+give a branch at an internal vertex or a second $L$ end. In either
+case the repeated tests succeed before that path is used.
+This proves persistence. A new double cannot leave later as an
+interior vertex or as an unused start. The final doubles therefore
+have distinct representatives in $X$, forcing success of the target
+test. Each preliminary switch removed one double and each subsequent
+switch uses a different remaining start.
 \end{proof}
 
 \subsection{Delayed coloring and solo exchanges}\label{sec:lazy}
@@ -4130,13 +4189,22 @@ their edges. We specify how to replace the affected pair while
 retaining all other deletions, including those made possible by
 previous splices.
 
-Three graphs occur in this argument. A request starts from the
-payer graph $B$. Its choice of start is made in the smaller graph
-$D$ left by the deletions. The exchanges themselves take place
-back in $B$, before any splice. Only then do we run the saved
-deletions on the changed graph. In particular, adjacency in $D$
-need not certify an edge in $B$. The distinction matters when a
-lift fails and we need two nonadjacent vertices for a solo exchange.
+The choice of a start and the exchanges themselves use different
+graphs. In particular a splice cannot certify adjacency for a solo
+exchange.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Graph & Edges & Use in a request\\
+\midrule
+$B$ & Original payer edges at this state & Test the original pair\\
+$D$ & Surviving edges and splices & Choose the starting vertex\\
+$O$ & Induced edges with one vertex held aside & Test for an odd cycle after insertion\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
 At one state exhaust the local test in any legal order. Save the
 ordered pairs and centers of its $m$ deletions. Put $q=s-m$ and
@@ -4258,6 +4326,14 @@ and still has its own scheduled or surviving center, so had at most
 one ordinary or $p$ contact by the local bound. The degree of $p$
 on the side drops to at most one at a double port and cannot increase.
 
+There is also a degree issue at the scheduled centers. Each earlier
+continuing insertion saw only the center of its own replaced pair
+in $X$. At that center one old payer left and one entered.
+No other scheduled center gained a payer from those exchanges.
+Only $c$ can gain one at the current step, and the test against
+$H_1$ bounds its payer degree by three if it is scheduled. Thus no
+scheduled center needs a second port.
+
 Before the first double port each splice replaces a three-edge path
 by an edge. If that edge already exists, keep its previous expansion.
 By induction surviving edges expand to paths with disjoint deleted
@@ -4299,8 +4375,9 @@ of a return $p,u,v,c$ form an original four-clique and $Q$ is
 the triangle $puv$.
 
 Choose $u$ missing $y$, possible by bipartiteness of the old $B$.
-It misses all other earlier entrants because their only original
-payer neighbor was their own partner. Its only current helper contact
+It misses every subsequent departure already in the helper,
+since each had only its own retained partner as an original
+payer neighbor. Its only current helper contact
 is consequently unused and original. Counting that contact, $p$,
 the other accessible contacts and $v$ shows its original side
 degree was one. The only possible further old payer neighbor of $v$
@@ -4565,7 +4642,7 @@ helper pairs, two first continuations in the descent, and in the
 two-color search at most $N$ previous roots at an endpoint and two
 extra neighbors to try. Thus $O(N^3)$ trials per iteration suffice.
 There are $O(N^3)$ iterations by \eqref{eq:convex}, the two
-coordinates of replay, the queue bound of Lemma~\ref{lem:queueone}
+coordinates of replay, the switch bound of Lemma~\ref{lem:queueone}
 and the cleaning bound. Tree choices and the boundary tests fit
 these allowances. A phase costs at most $O(N^{14})$. At most $N$
 phases per edge and $N^2$ edges, including the circuit searches,
@@ -4580,8 +4657,8 @@ insertions and at most one call at each smaller palette per insertion. Thus
        \le cN^{18}(1+rN)^{r-3}
 \]
 by induction, bounding $(1+jN)^{j-3}$ by $(1+rN)^{j-3}$
-before summing the geometric progression. Store at most $N$
-queued states or $N^2$ endpoint reports of size $O(N^2)$ each.
+before summing the geometric progression. Store at most $N^2$ path descriptions or endpoint reports
+of size $O(N^2)$ each.
 Keep just one trial at a time, reusing its workspace. Histories,
 tables and an explicit stack of at most $N$ nested calls fit
 $O(N^6)$ words. Neither the full recursion tree nor its size
@@ -4611,6 +4688,109 @@ require at most quadratic additional time and words. Equivalently
 one may pad each large component separately, since their padded
 orders sum to at most $M=2n$. Replacing $N$ by $M$ gives the
 stated absolute bound. If $r\ge n$ assign distinct labels directly.
+\end{proof}
+
+\clearpage
+\subsection{Counting requests for a fixed palette}\label{sec:fixedcost}
+
+The uniform estimate charges every request as though it could traverse
+the whole side. At fixed degree we can use more of the collision
+argument. The expensive case is $b=2$: the saved order can improve
+quadratically many times, but the requests at any one state have
+only linearly many exchanges in total.
+
+\begin{proposition}[Fixed-palette time]\label{prop:fixedcost}
+For every fixed $r\ge3$, on graphs with $\Delta\le r$ an equitable
+$r$-coloring or a correct negative answer can be found deterministically
+in $O_r(n^{r-1})$ time, within the space bound of
+Theorem~\ref{thm:fixed}.
+\end{proposition}
+\begin{proof}
+Use Theorem~\ref{thm:construction} through five colors. Above five
+we bound the work of a single insertion on at most $N$ vertices,
+excluding committed recursive calls. Throughout this proof constants
+may depend on $r$. Rows, class contacts at one vertex and all possible
+ports at one deletion now have bounded size. Rebuilding the access
+digraph, testing terminality, scanning for special components or
+copying a state takes $O_r(N)$ time.
+
+\paragraph{Cost of a local test.}
+For $b\ge3$ even a fresh scan at each deletion gives $O_r(N^2)$
+per exhaustion, including the port trials. For $b=2$ we need the
+following linear implementation. Keep queues for payers missing
+the target, solos at marks, adjacent solo pairs at one unmarked
+center, and centers with a final pair to try. Store a membership
+bit per item and use the priority of Section~\ref{sec:fdlocal}.
+For a fixed center its last two tests use only its payer neighbors,
+their center contacts and their mutual adjacencies. After one
+triangle deletion refresh the affected payers and their incident
+centers, including the ends of a splice or of a reserve prohibition.
+All changed tests are in this bounded neighborhood: the deleted
+payers were solo, and the only remaining payer that can lose a center
+contact is the center port. The other accessible classes and the
+marks of surviving centers stay fixed during a local test.
+Thus initialization and $O(N)$ deletions cost $O_r(N)$ in total.
+A prescribed prefix uses the same updates in its specified order.
+The pinned replay also changes only the ports of each deleted
+triangle. Record a lift in constant time per triangle. At an exit
+the bounded number of pair choices, path and even-cycle orientations,
+and all lifts take $O_r(N)$ by Sections~\ref{sec:edits}
+and~\ref{sec:fdlocal}. No general subset-sum table is needed here.
+
+\paragraph{Two inaccessible colors.}
+Fix the saved state and one helper. Index the reports by endpoint,
+keeping a list of roots at each. Stop at the first return or
+adoption. Among requests completed unsuccessfully before that point,
+no continuing insertion is repeated. Indeed the uniqueness argument in
+Lemma~\ref{lem:collision} uses only the two request histories in
+question. A continuing insertion identifies a pair. A different
+insertion using that pair would be forced next in the first
+request. There it could neither stop nor use the pair again. The incoming departures therefore identify a unique root
+by backwards tracing. The proof applies to any prefix of completed unsuccessful
+requests. There are at most $N$ continuing insertions among them
+and one last exchange per request. The possibly unfinished request
+adds at most $N$ exchanges.
+
+Each exchange may spend $O_r(N)$ on the odd-cycle test and prescribed
+replay. Each endpoint also needs at most two extra neighbor trials.
+As soon as two nonadjacent roots share it, perform the simultaneous
+assignment of Lemma~\ref{lem:collision}. Before such a return
+there are at most two previous roots there, since they form a clique
+in a bipartite graph. Thus the endpoint comparisons, the group check
+and the ordinary replay with further exhaustion also cost $O_r(N)$
+per request. A group check can call a local test only at a terminal
+where the test must return. There are at most $r$ helpers, so each
+state costs $O_r(N^2)$. The pair $(m,-|Y|)$ increases on adoption
+and has at most $(N+1)^2$ values. The phase costs $O_r(N^4)$.
+
+\paragraph{Other phases.}
+At $b\ge3$ the potential in \eqref{eq:convex} is $O_r(N)$,
+since each summand is bounded in terms of $r$. Each iteration tries
+$O_r(N)$ chains, including the two first continuations. A chain
+has length at most $N$. Recomputing contacts and special components
+at each exchange and doing the group and local tests on the clean
+result costs $O_r(N^2)$ per chain. Initial cleaning takes at most
+$N$ chains. At the boundary, even trying each payer and core with
+a fresh scan fits the same phase bound. At $b=1$ the path tests,
+switches and matching of Lemma~\ref{lem:queueone} take $O_r(N^2)$:
+a scan finds all components for each helper, and there are $O_r(N)$
+list entries. There are at most $r$ phases. Routing a hole, including
+a circuit search, fits these bounds.
+
+\paragraph{Recursion.}
+Let $T_j(N)$ be the worst cost of a divisible admissible call on
+at most $N$ vertices with $j$ colors and maximum degree at most $j$.
+The base routines may use the entire divisible input. For $r\ge6$
+there are at most $rN/2$ insertions, each with at most one committed
+call for each smaller palette. Therefore
+\[
+ T_r(N)\le O_r(N^5)+\tfrac12 rN\sum_{j=3}^{r-1}T_j(N).
+\]
+The largest base exponent is four. At $r=6$ both terms are
+$O(N^5)$, and induction gives $T_r(N)=O_r(N^{r-1})$. Padding the
+ordinary remainder at most doubles its order. Component assembly
+and compensation take $O(n^2)$ and the queues and records fit
+the storage already allowed in Theorem~\ref{thm:fixed}.
 \end{proof}
 
 \section{Few vertices of large degree}\label{sec:tail}
@@ -4803,8 +4983,9 @@ again costs $O(1+d(x))$. The destination classes are disjoint
 and never serve as sources. Thus their row scans and all temporary
 removals and restorations cost $O(n+m)$ in total.
 
-This proves the stated bounds, without any need to exclude
-odd-shore components when $n>2r$. Finally $h\le32m/r$ by summing
+At $n=2r+1$ the preceding direct construction already gives
+both assertions whenever the hypotheses overlap. This proves
+the stated bounds, including when odd-shore components are present. Finally $h\le32m/r$ by summing
 degrees, so $m<rn/512$ gives $h<n/16$ and $rh^2=O(m^2/r)$.
 For $r<n$, $m\le n+m^2/r$, and the promised direct case handles
 $r\ge n$.
@@ -4844,108 +5025,62 @@ outside the degree range. The template
 tests compare class-size possibilities and check flexibility after
 each single-edge deletion.
 
-\begin{table}[htbp]
-\centering\small
-\caption{Recorded finite checks. Rows can overlap. The planted runs
-start at near colorings with prescribed access.}\label{tab:checks}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
-\toprule
-Family & Count\\
-\midrule
-Labeled graphs of orders one through six & $33{,}867$\\
-Strict runs on those graphs & $129{,}067$\\
-Active subsets of padding cliques of orders zero through eight & $511$\\
-Equality runs with partition oracle & $144{,}721$\\
-Independent near tests and rooted clique comparisons & $47{,}167$ and $661{,}978$\\
-Templates and single-edge deletions & $10$ and $168$\\
-Strict and equality stress inputs & $1{,}068$ and $993$\\
-Complement factors and direct compensation cases & $40$ and $20$\\
-Three-color near states in the six-vertex family & $1{,}008$\\
-Four-color near states (including maximum degree five) & $34{,}552$ ($5{,}364$)\\
-Five-color seeded, special and construction cases & $2{,}400$, $5$ and $120$\\
-Maximum degree, $3\le r\le9$, dense and planted & $506$ and $350$\\
-Further constructions at $r=6,7$ & $4$\\
-Vacancy shifts with and without loss of contact & $13$ and $1$\\
-Negative controls & $31$\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Table~\ref{tab:checks} summarizes the finite tests. For each tested
-padding subset we compare row lengths and neighbor order with explicit
-rows and check that the active padding rows share one sequence.
-In a separate comparison, the explicit and shared representations
+The shared and explicit representations of the padding clique
 returned identical label vectors on $129{,}343$ inputs, including
-$55{,}479$ with nonempty padding.
+$55{,}479$ with nonempty padding. This comparison changes the row
+representation while keeping the decision rules fixed. It tests
+the implementation of the space saving.
 
-The four additional constructions at six and seven colors include
-a disconnected example requiring compensation. The planted tests
-use $10(r-1)$ cases per palette. We check the identity in
-Lemma~\ref{lem:descent} at $2{,}560$ parameter choices and test
-\alg{OutOfDomain} on two positive Ore instances.
+\paragraph{Testing exchanges.}
+The implementation accepts prescribed near colorings as well as
+graphs. For example, among fourteen tests of the vacancy shift in
+Lemma~\ref{lem:helpers}, twelve lose a contact at the new short
+class, one loses a contact only at an intermediate class, and one
+retains all contacts. Testing just the new short class would miss
+the middle case. Six further instances exercise
+Lemma~\ref{lem:queueone} with one, two or three helpers. They force
+a preliminary switch or a switch chosen by the matching.
+The tests start at the specified states. They give no frequency
+estimate for reaching them during edge insertion.
 
-Fourteen near colorings exercise the vacancy shift in
-Lemma~\ref{lem:helpers}. In twelve cases a payer misses the new short
-class. In one it still meets that class but misses an intermediate
-class. In the remaining case every contact survives. We check both the branch taken and the final coloring.
-The recorded run enters prescribed replay once. No trial records an
-improvement of the saved order. The arguments for repeated replacements and
-collisions in Section~\ref{sec:collision} are analytic.
-The counters check selected costs on finite inputs. The general
-bounds follow from the analysis of the indexed algorithms.
+The two-color tests reach prescribed replay but do not exercise
+a sequence of improvements of the saved order. The companion
+files give the input families and reproduction instructions.
 
-\paragraph{Additional constructions.}
-The separate routine \alg{sparse} implements Theorem~\ref{thm:tail},
-including the linear pair algorithm. The base suite retains its
-matrix implementation at order $2r$. The program
-\alg{check\_sparse.py} compares the new pair routine with a subset
-recursion for maximum matching on all $76{,}990$ eligible labeled
-graph--palette cases with $3\le r<n\le 2r$ and $n\le6$.
-Two further examples force both types of length-five augmentation.
-For Lemma~\ref{lem:triple} it tests all $75{,}861$ eligible graphs
-with three prescribed pairs and a fixed hole, and checks all walks
-of length at most two on the four-color example.
-It checks the one-vertex extension on all $141{,}152$ proper inputs
-with a fixed hole, up to five vertices, at $r=3,4$ under
-Lemma~\ref{lem:hole}, and on a triangular prism requiring the
-circuit routine. Among $298$ further inputs, twelve force
-displacements into two successive classes. No finite enumeration
-is needed for the proofs.
+\paragraph{Small orders and sparse graphs.}
+The routine \alg{sparse} implements Theorem~\ref{thm:tail}, including
+the linear pair algorithm. For $3\le r<n\le2r$ through six vertices,
+\alg{check\_sparse.py} compares it with an independent matching
+recursion. Two examples force the two length-five augmentations.
+At $r=3$ the program tests Lemma~\ref{lem:triple} on every eligible
+graph with three prescribed pairs and a fixed hole. On the four-color
+example it rules out every completion with at most two shifts.
+Other cases force a circuit in Lemma~\ref{lem:hole} or displacements
+into two successive classes. No proof depends on finite tests.
 
-\paragraph{Formal verification in Lean~4.}
-The companion directory \texttt{lean/} contains a self-contained Lean~4
-formalization (\texttt{leanprover/lean4:v4.35.0}, Mathlib revision
-\texttt{56a00585}) spanning $147$ files ($105$ in \texttt{KKMS} and $42$
-SHA-256-locked files in \texttt{KKOre} proving the Kierstead--Kostochka Ore
-existence theorem internally, with zero external mathematical hypotheses)
-and $165{,}702$ lines of code. All $45$ closed headline gates in
-\texttt{KKMS.MainTheorem.verified\_bundle}---covering
-Theorems~\ref{thm:main} and~\ref{thm:decision}--\ref{thm:tail},
-Corollaries~\ref{cor:factor} and~\ref{cor:digraph} (including verified
-end-move reordering histories), Propositions~\ref{prop:sharp}
-and~\ref{prop:example}, and Lemmas~\ref{lem:pair}, \ref{lem:hole},
-\ref{lem:load}, and~\ref{lem:triple} (including verified shift sequences
-and sharpness witnesses)---are paired with independent \texttt{rfl}
-specification readbacks. All $390$ registered audit targets depend solely
-on the standard Lean axioms
-\texttt{[propext, Classical.choice, Quot.sound]}, with zero
-\texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero
-\texttt{native\_decide}, zero \texttt{partial}, and zero \texttt{opaque}
-declarations. All $20/20$ top-level functional solvers pass
-\texttt{Lean.isNoncomputable = false} and concrete \texttt{\#eval}
-execution. The closed proof-term export passes four independent kernel
-checks: \texttt{lake --wfail build KKMS} ($0$ errors, $0$ warnings),
-\texttt{leanchecker --from-export},
-\texttt{leanchecker-paranoid --from-export}, and the independent Rust
-kernel \texttt{nanoda\_bin} ($33{,}048$ declarations, $0$ errors).
-Lean~4 proves full mathematical correctness, solver computability, and
-inequalities on memory-valid structured accounting traces
-(\texttt{OpSemantics.OpTrace}) and executed \texttt{CallTree} recurrences
-over \texttt{SimpleGraph (Fin n)} with \texttt{[DecidableRel G.Adj]}; it
-does not formalize a compiler-refinement correspondence to an imperative
-adjacency-list word-RAM layout, whose input parsing, data-structure
-maintenance, and word-RAM time and space bounds are established
-analytically above and exercised by the Python reference programs.
+\clearpage
+\paragraph{Scope of the formal verification.}
+Lean~4 verifies the output specifications of
+Theorem~\ref{thm:main}, Corollaries~\ref{cor:factor}
+and~\ref{cor:digraph}, and Theorems~\ref{thm:decision}--\ref{thm:tail}.
+Witnesses include the end moves in the directed reduction and a
+sequence of at most three shifts in Lemma~\ref{lem:triple}.
+The development includes a proof of the ordinary-component existence
+result used in Section~\ref{sec:test}. The decision procedure itself
+never calls a coloring algorithm.
+
+Lean also bounds work and storage in abstract traces. On the recursive
+branch of Theorem~\ref{thm:main} the solver supplies a coloring and a
+work estimate. The trace reserves storage, charges the work in one
+block and records the output writes. Bounding this charge leaves
+the cost of computing the entries to the analysis in Sections~\ref{sec:cut}--\ref{sec:cost}.
+The formal solver for Theorem~\ref{thm:fixed} uses an exposure queue
+for one inaccessible color. For two such colors Lean proves the
+disjointness and endpoint properties of Lemma~\ref{lem:collision}
+for pairs of requests. The one-matching proof in
+Lemma~\ref{lem:queueone} and the amortized analysis of entire families
+in Proposition~\ref{prop:fixedcost} are analytic. The traces do not
+verify the Python programs or their running times.
 
 \section{Limits of the constructions}\label{sec:limits}
 
@@ -4958,27 +5093,24 @@ vertices can be colored with considerable slack. When their number
 is unrestricted, the bound on the size of a class in
 \eqref{eq:initialload} can exceed its final capacity.
 
-\paragraph{Construction at equality.}
-Is there a deterministic polynomial-time construction for all
-admissible graphs with $\Theta\le2r$, with an exponent independent
-of $r$? The same question under $\Delta\le r$ concerns growing
-palettes and unrestricted clique number, in view of
-Theorem~\ref{thm:fixed} and~\cite[Theorem~1.1]{WPbounded}.
-
-\paragraph{Time below equality.}
-Is there an absolute $\varepsilon>0$ giving a deterministic
-$O(n^{3-\varepsilon})$ construction throughout $\Theta<2k$?
-The edge-sensitive bound of~\cite[Theorem~2]{WPfast} can still be
-cubic for $k=\Theta(n)$ and $m=\Theta(n^2)$. The same work gives
-power savings for $\Delta<k$, for classes of size at most three,
-and for a range of bounded excess above $k-1$.
+At a fixed palette, the disjointness in
+Lemma~\ref{lem:collision} bounds the requests for a single state.
+It does not relate the states produced by different edge insertions.
+This is where the recurrence in
+Proposition~\ref{prop:fixedcost} still pays a factor of order $n$
+for a smaller palette. Can one construct an equitable coloring in
+polynomial time with an exponent independent of $r$ on all admissible
+graphs with $\Theta\le2r$? This question also appears
+in~\cite[Section~9]{WPbounded}. Even under $\Delta\le r$ the two
+approaches leave a gap when both the palette and the clique number grow.
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
+\clearpage
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{.24em}
+\setlength{\itemsep}{.13em}
 
 \bibitem{B}
 R.~L. Brooks,
@@ -4999,6 +5131,11 @@ B.-L. Chen, K.-W. Lih and P.-L. Wu,
 Y. Cheng, Z. Li, W. Sun and G. Wang,
 \href{https://arxiv.org/abs/2511.03957}{A step toward Chen--Lih--Wu conjecture},
 arXiv:2511.03957 (2025).
+
+\bibitem{CS}
+I. Choi and K. Sieniawski,
+\href{https://arxiv.org/abs/2612.18726}{A proof of the Chen--Lih--Wu
+conjecture on equitable coloring}, preprint, arXiv:2612.18726 (2026).
 
 \bibitem{DGH}
 H. Dai, L. Gan, J. Han and J. Hu,
@@ -5031,15 +5168,13 @@ no.~1, 226--234.
 
 \bibitem{KK09}
 H.~A. Kierstead and A.~V. Kostochka,
-\emph{Ore-type versions of Brooks' theorem},
-J. Combin. Theory Ser.~B \textbf{99} (2009), no.~2, 298--305,
-\doi{10.1016/j.jctb.2008.06.007}{doi:10.1016/j.jctb.2008.06.007}.
+\doi{10.1016/j.jctb.2008.06.007}{Ore-type versions of Brooks' theorem},
+\emph{J. Combin. Theory Ser.~B} \textbf{99} (2009), no.~2, 298--305.
 
 \bibitem{KK10}
 H.~A. Kierstead and A.~V. Kostochka,
-\emph{Equitable versus nearly equitable coloring and the Chen--Lih--Wu conjecture},
-Combinatorica \textbf{30} (2010), no.~2, 201--216,
-\doi{10.1007/s00493-010-2420-7}{doi:10.1007/s00493-010-2420-7}.
+\doi{10.1007/s00493-010-2420-7}{Equitable versus nearly equitable coloring and the Chen--Lih--Wu conjecture},
+\emph{Combinatorica} \textbf{30} (2010), no.~2, 201--216.
 
 \bibitem{KK12}
 H.~A. Kierstead and A.~V. Kostochka,
@@ -5069,38 +5204,28 @@ graphs with low average degree}, \emph{Theoret. Comput. Sci.}
 K. Milans (presenter),
 \href{https://dwest.web.illinois.edu/regs/equitalg.html}{Equitable
 coloring under an Ore-type condition}, REGS problem list, 2012.
-Problem of H.~A. Kierstead, A.~V. Kostochka, M. Mydlarz and
-E. Szemer\'edi.
 
 \bibitem{PWfive}
 Q. Peng and P. Wu,
-\emph{The Chen--Lih--Wu conjecture for maximum degree five},
-Zenodo (2026),
-\doi{10.5281/zenodo.24989368}{doi:10.5281/zenodo.24989368}.
+\doi{10.5281/zenodo.24989368}{The Chen--Lih--Wu conjecture for maximum degree five}, Zenodo (2026).
 
 \bibitem{PWclw}
 Q. Peng and P. Wu,
-\emph{Proof of the Chen--Lih--Wu Conjecture on Equitable Coloring},
-Zenodo (2026),
-\doi{10.5281/zenodo.25153755}{doi:10.5281/zenodo.25153755}.
+\doi{10.5281/zenodo.25153755}{Proof of the Chen--Lih--Wu Conjecture on Equitable Coloring}, Zenodo (2026).
 
 \bibitem{WPore}
 P. Wu and Q. Peng,
-\emph{Proof of the Kierstead--Kostochka Ore-Type Equitable Coloring Conjecture},
-Zenodo (2026),
-\doi{10.5281/zenodo.25160806}{doi:10.5281/zenodo.25160806}.
+\doi{10.5281/zenodo.25160806}{Proof of the Kierstead--Kostochka Ore-Type Equitable Coloring Conjecture}, Zenodo (2026).
 
 \bibitem{WPfast}
 P. Wu and Q. Peng,
-\emph{A deterministic subcubic algorithm for Hajnal--Szemer\'edi
-equitable coloring}, Zenodo (2026),
-\doi{10.5281/zenodo.25141386}{doi:10.5281/zenodo.25141386}.
+\doi{10.5281/zenodo.25141386}{A deterministic subcubic algorithm for Hajnal--Szemer\'edi
+equitable coloring}, Zenodo (2026).
 
 \bibitem{WPbounded}
 P. Wu and Q. Peng,
-\emph{Uniform polynomial-time equitable coloring for bounded-clique
-graphs at exact maximum-degree and Ore thresholds}, Zenodo (2026),
-\doi{10.5281/zenodo.25155498}{doi:10.5281/zenodo.25155498}.
+\doi{10.5281/zenodo.25155498}{Uniform polynomial-time equitable coloring for bounded-clique
+graphs at exact maximum-degree and Ore thresholds}, Zenodo (2026).
 
 \end{thebibliography}
 \end{document}

@@ -2996,50 +2996,60 @@ def _make_fixed_delta():
         F = leaves(t)
         H = [j for j in F if j != i]
         X = A[i]
+        one_checks(g, A, L, F)
+        # A path whose far end hits X only once removes a double.
+        # Recompute the paths after each such switch. Only double ends
+        # may be used in the subsequent simultaneous choice.
         while True:
-            one_checks(g, A, L, F)
-            rows = {v: g[v] & X for v in L if len(g[v] & X) == 2}
-            m = matching(rows)
-            free = set(rows)-set(m.values())
-            need(free, "no deficiency")
-            queue = deque()
-            seen = set()
-            def enqueue(v, a, l, mat):
-                if v in rows and v not in seen:
-                    seen.add(v)
-                    queue.append((v, a, l, mat))
-            for v in sorted(free):
-                enqueue(v, A, L, m)
-            restart = None
-            while queue and restart is None:
-                v, a, l, mat = queue.popleft()
-                for j in [-1]+H:
-                    Z, b, w = l, a, v
-                    if j != -1:
-                        K = next(C for C in components(ind(g, a[j] | l)) if v in C)
-                        b = list(a)
-                        b[j] = a[j] ^ K
-                        Z = l ^ K
-                        need(len(l) == len(Z), "unbalanced path")
-                        one_checks(g, b, Z, F)
-                        ends = [w for w in sorted(K & a[j]) if len(g[w] & l) == 1]
-                        need(len(ends) == 1, "path endpoint")
-                        w = ends[0]
-                        if len(g[w] & X) != 2:
-                            restart = b, Z
-                            break
-                    for x in sorted(g[w] & X):
-                        if x not in mat:
-                            restart = b, Z
-                            break
-                        nxt = dict(mat)
-                        nxt[x] = w
-                        enqueue(mat[x], b, Z, nxt)
-                    if restart:
+            choices = {v: {x: None for x in sorted(g[v] & X)}
+                       for v in sorted(L) if len(g[v] & X) == 2}
+            single = None
+            for j in H:
+                for K in components(ind(g, A[j] | L)):
+                    starts = sorted(K & L & choices.keys())
+                    if not starts:
+                        continue
+                    v, = starts
+                    ends = [w for w in sorted(K & A[j]) if len(g[w] & L) == 1]
+                    need(len(ends) == 1 and len(K & L) == len(K & A[j]), "helper path")
+                    w, = ends
+                    hits = g[w] & X
+                    need(1 <= len(hits) <= 2, "helper contacts")
+                    if len(hits) == 1:
+                        single = j, K
                         break
-            need(restart, "common mates")
-            A, L = restart
-            stats["matching_gain"] += 1
+                    for x in sorted(hits):
+                        choices[v].setdefault(x, (j, K, w))
+                if single:
+                    break
+            if not single:
+                break
+            j, K = single
+            A[j], L = A[j] ^ K, L ^ K
+            stats["single_switch"] += 1
+            one_checks(g, A, L, F)
+        m = matching(choices)
+        need(len(m) == len(choices), "missing representative")
+        stats["one_matching"] += 1
+        assigned = {}
+        for x, v in sorted(m.items()):
+            plan = choices[v][x]
+            if plan is None:
+                assigned[v] = x
+                continue
+            j, K, w = plan
+            current = next(C for C in components(ind(g, A[j] | L)) if v in C)
+            need(current == K and w in A[j] and v in L, "changed helper path")
+            A[j] = A[j] ^ K
+            L = L ^ K
+            stats["contact_switch"] += 1
+            assigned[w] = x
+            # This also catches new branches or second long-class ends
+            # before any further path is used.
+            one_checks(g, A, L, F)
+        need(set(assigned) == {v for v in L if len(g[v] & X) == 2}
+             and all(x in g[v] for v, x in assigned.items()), "lost matching")
+        raise Rejected("unresolved matched target")
 
 
     def phase(g, A, B, b):
@@ -3455,8 +3465,62 @@ def _make_fixed_delta():
                 col[vs_list[i]] = c_id
         return col
 
+    def one_matching_cases():
+        # Each leaf has a surplus K_{2,t} and isolated matched edges.
+        # At X take t=4 and one isolated vertex. No single export
+        # balances a leaf with L. Alternating the extra contacts changes
+        # whether switching a helper removes or replaces a double.
+        for h in (1, 2, 3):
+            for extra in (False, True):
+                # The long class has 4 + 3h + (2h+2) vertices.
+                r, s = h+3, 5*h+5
+                n = r*s
+                g = graph(n)
+                S = set(range(s-1))
+                L = set(range(n-s-1, n))
+                parts = [set(range(s-1+i*s, s-1+(i+1)*s)) for i in range(h+1)]
+                singles = []
+                root_contacts = sorted(L)
+                for i, U in enumerate(parts):
+                    vs = sorted(U)
+                    block = sorted(L)[:4] if not i else sorted(L)[3*i+1:3*i+4]
+                    for u in vs[:2]:
+                        for v in block:
+                            add(g, u, v)
+                    A = vs[3:] if not i else vs[2:]
+                    singles.append(A)
+                    for u, v in zip(A, sorted(L-set(block))):
+                        add(g, u, v)
+                        root_contacts.append(u)
+                for idx, v in enumerate(root_contacts):
+                    add(g, v, idx % len(S))
+                for i, A in enumerate(singles):
+                    for j, B in enumerate(singles[:i]):
+                        for t in range(max(len(A), len(B))):
+                            add(g, A[t % len(A)], B[(t+i-1) % len(B)])
+                if extra:
+                    # Every endpoint at a helper serving a
+                    # target double sees X twice.
+                    for i in range(1, h+1):
+                        for t in range(4):
+                            w = singles[i][t]
+                            if len(g[w] & parts[0]) == 1:
+                                goal = next(x for x in sorted(parts[0])
+                                            if len(g[x]) < r and x not in g[w]
+                                            and x not in sorted(parts[0])[:3])
+                                add(g, w, goal)
+                c = [S]+parts+[L]
+                admissible(g, r)
+                validate(g, c, "near")
+                kind = "contact_switch" if extra else "single_switch"
+                count = stats[kind]
+                validate(g, repair(g, c))
+                need(stats[kind] > count, "unreached path alternative")
+
+
     def run_suite():
         specific()
+        one_matching_cases()
         for b in range(2, 7):
             for wall in (True, False):
                 stress_load(b, wall)
@@ -3474,7 +3538,8 @@ def _make_fixed_delta():
                     ids += 1
         rc = random_cases()
         for key in ("entered_many", "entered_few", "entered_replay_pin", "convex",
-                    "cleaned", "deleted", "entered_boundary", "b1"):
+                    "cleaned", "deleted", "entered_boundary", "b1",
+                    "contact_switch", "single_switch"):
             need(stats[key] > 0, "fixed_delta coverage " + key)
         rejected = []
         def chk(reason, fn):
